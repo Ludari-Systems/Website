@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ludari.at</title>
+    <meta property="og:title" content="Ludari Website">
+    <meta property="og:description" content="Tauche ein in die Welt von Ludari! Erlebe Abenteuer, baue gigantische Strukturen und werde Teil unserer Community.">
+    <meta property="og:image" content="https://ludari.at/header.png">
+    <meta property="og:url" content="https://ludari.at">
+    <meta property="og:type" content="website">
+    <meta name="description" content="Ludari ist ein Minecraft-Server mit einer aktiven Community. Hier findest du die neuesten Updates und Events.">
+    <meta name="keywords" content="Minecraft, Ludari, Server, Community, Events, Spielen">  
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body class="index-page">
+<div class="menu-container">
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <nav class="menu">
+        <ul>
+            <li><a href="index.html">Startseite</a></li>
+            <li><a href="about.html">Über den Server</a></li>
+            <li><a href="regeln.html">Regeln</a></li>
+            <li><a href="contact.html">Kontakt</a></li>
+            <li><a href="partner.html">Partner</a></li>
+        </ul>
+    </nav>
+</div>
+    <header>
+        <img src="header.png" alt="Ludari Header" class="header-image">
+    </header>
+<div class="welcome-message">
+    <div class="text-box">
+        <h2 id="typing-text"></h2>
+    </div>
+</div>
+
+<div class="content-container">
+    <div class="status-box">
+        <h2>Ludari Netzwerk:</h2>
+        <div id="server-status" class="status offline">Lade Serverstatus...</div>
+        <div id="player-count"></div>
+        <div id="server-version"></div>
+    </div>
+    <div class="info-box">
+        <div class="countdown-section">
+            <h2>Server-Eröffnung in:</h2>
+            <div id="countdown">
+                <span id="days">0</span> Tage
+                <span id="hours">0</span> Stunden
+                <span id="minutes">0</span> Minuten
+                <span id="seconds">0</span> Sekunden
+            </div>
+        </div>
+        
+        <h2>Ludari Netzwerk CHANGELOGs</h2>
+        <div class="changelog-container">
+            <ul id="changelog-list"></ul>
+        </div>
+        <div class="ip-discord-section">
+            <p>Ludari Server-Netzwerk IP:</p>
+            <div class="ip-box" onclick="copyToClipboard('ludari.at')">ludari.at</div>
+            <p>Ludari Discord:</p>
+            <div class="discord-box" onclick="window.open('https://discord.ludari.at','_blank')">Discord</div>
+        </div>
+    </div>
+    <div class="discord-members-box">
+        <h2>Discord Mitglieder:</h2>
+        <div id="discord-members-total">Derzeit nicht Verfügbar</div>
+        <h3>Online Mitglieder:</h3>
+        <div id="discord-members-online">Derzeit nicht Verfügbar</div>
+    </div>
+</div>
+
+<div id="copy-message" class="copy-message"></div>
+
+</div>
+<div class="team-section">
+        <h1>Unser Team</h1><br>
+<br>
+        <div class="team-member" data-delay="100">
+            <img src="skin_redseb.png" alt="RedSeb Skin" class="skin-head">
+            <h3>RedSeb</h3>
+            <p>Server Owner</p>
+        </div>
+        <div class="team-member" data-delay="100">
+            <img src="skin_creeper.png" alt="Eichensetzling Skin" class="skin-head">
+            <h3>Creeper_9190</h3>
+            <p>Server Techniker</p>
+        </div>
+        <div class="team-member" data-delay="100">
+            <img src="skin_hunter.png" alt="Hunter Skin" class="skin-head">
+            <h3>EllejTheBuilder</h3>
+            <p>Admin Leitung</p>
+        </div>
+        <div class="team-member" data-delay="100">
+            <img src="skin_fluff-nicklas.png" alt="Fluff_Nicklas Skin" class="skin-head">
+            <h3>Fluff_Nicklas</h3>
+            <p>Administrator</p>
+        </div>
+        <div class="team-member" data-delay="100">
+            <img src="skin_skymax801.png" alt="Skymaxs Skin" class="skin-head">
+            <h3>Skymax801</h3>
+            <p>Administrator</p>
+        </div>
+        <div class="team-member" data-delay="100">
+            <img src="skin_spider.png" alt="Spiders Skin" class="skin-head">
+            <h3>_Sp1d3R_</h3>
+            <p>Moderator</p>
+        <div class="team-member" data-delay="100">
+            <img src="skin_lupis.png" alt="lupis Skin" class="skin-head">
+            <h3>LupisMars</h3>
+            <p>Moderator</p>
+        </div>
+        <div class="team-member" data-delay="100">
+            <img src="skin_enderlin.png" alt="enderlins Skin" class="skin-head">
+            <h3>EnderLin</h3>
+            <p>Moderator</p>
+        </div>
+        <div class="team-member" data-delay="100">
+            <img src="skin_simple.png" alt="simples Skin" class="skin-head">
+            <h3>Lord_Simple</h3>
+            <p>Moderator</p>
+        </div>
+    </div>
+    <div class="team-section">
+        <h2>OG | Ehemalige Team Member</h2>
+        <div class="team-member" data-delay="500">
+            <img src="skin_pottkartoffel.png" alt="Pottis Skin" class="skin-head">
+            <h3>Pottkartoffel</h3>
+            <p>Ehemaliger Owner</p>
+        </div>
+<footer>
+    <div class="footer-content">
+        <div class="footer-left">
+            &copy; 2025 Ludari Minecraft Server | Alle Rechte vorbehalten
+        </div>
+    </div>
+</footer>
+    <script src="script.js"></script>
+</body>
+<?php include($_SERVER['DOCUMENT_ROOT'] . "/forum/cookie_notice.php"); ?>
+</html>

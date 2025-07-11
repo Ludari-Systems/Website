@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Seite nicht gefunden | Ludari.at</title>
+    <meta property="og:title" content="404 - Seite nicht gefunden | Ludari Website">
+    <meta property="og:description" content="Hoppla! Die von dir gesuchte Seite auf Ludari.at wurde leider nicht gefunden.">
+    <meta property="og:image" content="https://ludari.at/header.png">
+    <meta property="og:url" content="https://ludari.at/404.html">
+    <meta property="og:type" content="website">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:200;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body class="error-page">
+    <div class="menu-container">
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+        <nav class="menu">
+            <ul>
+                <li><a href="index.html">Startseite</a></li>
+                <li><a href="about.html">Über den Server</a></li>
+                <li><a href="regeln.html">Regeln</a></li>
+                <li><a href="contact.html">Kontakt</a></li>
+                <li><a href="partner.html">Partner</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <header>
+        <h1>404 - Nicht gefunden</h1>
+        <img src="header.png" alt="Ludari Header" class="header-image">
+    </header>
+
+    <div class="container-background">
+        <div class="not-found-content">
+            <p><strong>Uups! Da ist wohl etwas schiefgelaufen.</strong></p>
+            <p>Die Seite, die du suchst, existiert auf Ludari.at leider nicht oder wurde verschoben.</p>
+            <img src="404.png" alt="Seite nicht gefunden" class="not-found-image">
+            <p>Keine Sorge, du bist nicht allein! Vielleicht hilft dir dieser Link weiter:</p>
+            <a href="index.html" class="not-found-button">Zur Startseite</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-left">
+                &copy; 2025 Ludari Minecraft Server | Alle Rechte vorbehalten
+            </div>
+        </div>
+    </footer>
+    <script src="script.js" defer></script>
+</body>
+</html>

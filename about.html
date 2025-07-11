@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ludari.at</title>
+    <meta property="og:title" content="Ludari Website">
+    <meta property="og:description" content="Tauche ein in die Welt von Ludari! Erlebe Abenteuer, baue gigantische Strukturen und werde Teil unserer Community.">
+    <meta property="og:image" content="https://ludari.at/header.png">
+    <meta property="og:url" content="https://ludari.at">
+    <meta property="og:type" content="website">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:200;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body class="about-page">
+<div class="menu-container">
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <nav class="menu">
+        <ul>
+            <li><a href="index.html">Startseite</a></li>
+            <li><a href="about.html">Über den Server</a></li>
+            <li><a href="regeln.html">Regeln</a></li>
+            <li><a href="contact.html">Kontakt</a></li>
+            <li><a href="partner.html">Partner</a></li>
+        </ul>
+    </nav>
+</div>
+    <header>
+        <h1>Über Ludari</h1>
+        <img src="header.png" alt="Ludari Header" class="header-image">
+    </header>
+    <div class="container-background">
+        <h2>Was ist Ludari?</h2>
+        <p>Ludari ist ein einzigartiger Minecraft-Server, der sich auf Abenteuer, Community und Spaß konzentriert. Unser Server bietet eine Vielzahl von Features, darunter:</p>
+        <ul>
+            <li>Spannende Abenteuerwelten</li>
+            <li>Gigantische Bauprojekte</li>
+            <li>Regelmäßige Events und Wettbewerbe</li>
+            <li>Aktive und freundliche Community</li>
+        </ul>
+        <h3>Unsere Mission</h3>
+        <p>Unser Ziel ist es, eine sichere und unterhaltsame Umgebung für alle Spieler zu schaffen, in der Kreativität und Teamwork im Mittelpunkt stehen.</p>
+    </div>
+
+    <div class="ludari-maps-section">
+        <h2>Ludari Server Maps</h2>
+        <p>Hier findest du vergangene Server-Maps von Ludari zum Download. Tauche ein in die Geschichte unserer Welten!</p>
+        <div id="ludariMapDownloads" class="ludari-map-downloads-list">
+            <p>Lade unsere alten Server-Maps herunter und erkunde vergangene Abenteuer!</p>
+        </div>
+    </div>
+
+    <div id="ludariEmailModal" class="ludari-modal-overlay">
+        <div class="ludari-modal-content">
+            <span class="ludari-modal-close" onclick="closeLudariEmailModal()">&times;</span>
+            <h3>Download Bestätigung</h3>
+            <p>Um die Map herunterzuladen, gib bitte deine E-Mail-Adresse ein. Du erhältst dann einen Bestätigungslink per E-Mail.</p>
+            <input type="email" id="ludariDownloadEmailInput" placeholder="Deine E-Mail-Adresse">
+            <button onclick="requestLudariDownloadLink()">Link anfordern</button>
+            <p id="ludariEmailMessage" class="ludari-message-text"></p>
+        </div>
+    </div>
+
+<div class="blackboard-container">
+    <h2>Schwarzes Brett</h2>
+    <div class="messages-list" id="messagesList">
+        <!-- Nachrichten werden hier geladen -->
+        <p class="text-center text-gray-500" id="loadingMessage">Nachrichten werden geladen...</p>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-left">
+            &copy; 2025 Ludari Minecraft Server | Alle Rechte vorbehalten
+        </div>
+    </div>
+</footer>
+<script src="script.js" defer></script>
+</body>
+</html>
