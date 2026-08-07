@@ -11,9 +11,9 @@
     <meta property="og:type" content="website">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link rel="icon" type="image/png" href="media/favicon.png">
+    <link rel="icon" type="image/png" href="media/favicon.ico">
 </head>
-<body class="about-page" style="background-image: url('media/main3.png'); background-size: cover; background-position: center;">
+<body class="about-page" style="background-image: url('media/main4.png'); background-size: cover; background-position: center;">
 <div class="menu-container">
     <div class="hamburger" onclick="toggleMenu()">☰</div>
     <nav class="menu">
@@ -21,7 +21,6 @@
             <li><a href="index.html">Startseite</a></li>
             <li><a href="about.html">Über den Server</a></li>
             <li><a href="regeln.html">Regeln</a></li>
-            <li><a href="contact.html">Kontakt</a></li>
             <li><a href="partner.html">Partner</a></li>
         </ul>
     </nav>
@@ -29,22 +28,24 @@
 
     <header>
         <h1>Unsere Partner</h1>
-        <img src="media/header.png" alt="Ludari Header" class="header-image">
+        <a href="/">
+			<img src="header.png" alt="Ludari Header" class="header-image">
+		</a>
     </header>
 
     <div class="container-background">
         <p>Hier findest du eine Liste unserer Partner-Server. Diese Server unterstützen uns und wir sie im Gegenzug.</p>
-   </div>
         
-<ul id="partner-list">
+        <ul id="partner-list">
             </ul>
     </div>
-<br>
-<br>
+
 <footer>
     <div class="footer-content">
         <div class="footer-left">
-            &copy; 2025 Ludari Minecraft Server | Alle Rechte vorbehalten
+            &copy; 2024-<span id="current-year"></span> Ludari Systems | Alle Rechte vorbehalten |
+			<a href="impressum/index.html">Impressum</a> |
+			<a href="impressum/datenschutz.html">Datenschutz</a>
         </div>
     </div>
 </footer>
