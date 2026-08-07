@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ludari.at</title>
+    <meta property="og:title" content="Ludari Website">
+    <meta property="og:description" content="Ludari - Tauche ein in eine Welt voller Fantasie - Ludari.at">
+    <meta property="og:image" content="https://ludari.at/media/header.png">
+    <meta property="og:url" content="https://ludari.at">
+    <meta property="og:type" content="website">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="media/favicon.ico">
+</head>
+<body class="index-page">
+<!-- Hamburger-Menü -->
+<div class="menu-container">
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <nav class="menu">
+        <ul>
+            <li><a href="index.html">Startseite</a></li>
+            <li><a href="about.html">Über den Server</a></li>
+            <li><a href="regeln.html">Regeln</a></li>
+            <li><a href="partner.html">Partner</a></li>
+        </ul>
+    </nav>
+</div>
+<header>
+    <a href="/">
+        <img src="media/header.png" alt="Ludari Header" class="header-image">
+    </a>
+</header>
+<div class="welcome-message">
+    <div class="text-box">
+        <h2 id="typing-text"></h2>
+    </div>
+</div>
+
+<div class="content-container">
+    <div class="status-box">
+        <h2>Ludari.at</h2>
+        <div id="server-status" class="status offline">Lade Serverstatus...</div>
+        <div id="player-count"></div>
+        <div id="server-version"></div>
+    </div>
+
+    <div class="info-box">
+        <h2>Ludari Community Dashboard</h2>
+        <div class="ip-discord-section">
+            <p>Ludari IP Adresse:</p>
+            <div class="ip-box" onclick="copyToClipboard('ludari.at')">ludari.at</div>
+            
+            <p>Ludari Discord:</p>
+            <div class="discord-box" onclick="window.open('https://discord.ludari.at','_blank')">Discord</div>
+            
+            <p>Ludwin Bot einladen:</p>
+            <div class="discord-box" onclick="window.open('https://discord.com/oauth2/authorize?client_id=1340709366663221440&permissions=8&scope=bot+applications.commands','_blank')">Bot hinzufügen</div>
+        </div>
+	<div class="team-section">
+        	<h2>Unser Team</h2>
+        	<div class="team-member" data-delay="100">
+					<a href="https://redseb.ludari.at/" target="_blank" rel="noopener noreferrer">
+						<img src="/php/avatar.php?user=Red_Seb" alt="RedSeb Skin" class="skin-head">
+					</a>
+            		<h3>RedSeb</h3>
+            		<p>CEO, Owner & Head of Ludari</p>
+        	</div>
+			<div class="team-member" data-delay="100">
+            		<img src="/php/avatar.php?user=ANNONNbdf" alt="ANNONNbdf Skin" class="skin-head">
+            		<h3>ANNONNbdf</h3>
+            		<p>Organisation</p>
+        	</div>
+	</div>    
+</div>
+<div class="discord-members-box">
+    <h2>Discord Online</h2>
+    <div id="discord-members-online" class="discord-status">Lädt...</div>
+</div>
+</div>
+<footer>
+    <div class="footer-content">
+        <div class="footer-left">
+            &copy; 2024-<span id="current-year"></span> Ludari Systems | Alle Rechte vorbehalten |
+			<a href="impressum/index.html">Impressum</a> |
+			<a href="impressum/datenschutz.html">Datenschutz</a>
+        </div>
+    </div>
+</footer>
+    <script src="script.js"></script>
+        <div class="confetti-container" id="confetti"></div>
+</body>
+</html>
