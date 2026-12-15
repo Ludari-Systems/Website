@@ -14,181 +14,173 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=20261215">
+    <link rel="stylesheet" href="/styles.css?v=20261216">
     <link rel="icon" type="image/x-icon" href="/media/favicon.ico">
 </head>
 <body class="index-page">
 
-<div class="menu-container">
-    <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-menu">☰</button>
+<div class="menu-container site-nav">
+    <a class="nav-logo" href="/" aria-label="Ludari Startseite"><img src="/media/header.png" alt="Ludari"></a>
     <nav class="menu" id="main-menu" aria-label="Hauptmenü">
         <ul>
-            <li><a href="/">Startseite</a></li>
-            <li><a href="/about.html">Über den Server</a></li>
+            <li><a href="/">Start</a></li>
+            <li><a href="/about.html">Über uns</a></li>
             <li><a href="/regeln.html">Regeln</a></li>
-            <li><a href="/partner.html">Partner</a></li>
             <li><a href="/ludwin.html">Ludwin Bot</a></li>
-            <li><a href="/stats/">Server Stats</a></li>
+            <li><a href="/partner.html">Partner</a></li>
+            <li><a href="/stats/">Stats</a></li>
         </ul>
     </nav>
+    <a class="nav-cta" href="https://discord.ludari.at" target="_blank" rel="noopener">Discord joinen</a>
+    <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-menu">☰</button>
 </div>
 
-<header>
-    <a href="/">
-        <img src="/media/header.png" alt="Ludari Header" class="header-image">
-    </a>
+<header class="home-hero">
+    <div class="home-hero-inner">
+        <div class="live-pill" id="live-pill" hidden>
+            <span id="mc-status-dot" class="status-dot"></span>
+            <span id="mc-status-text">Server wird geprüft…</span>
+        </div>
+        <h1 class="visually-hidden">Ludari – Minecraft-Netzwerk aus Österreich</h1>
+        <img src="/media/header.png" alt="Ludari" class="hero-logo">
+        <p class="hero-lead">Das Minecraft-Netzwerk aus Österreich 🇦🇹 SMP, Create, Attack und eine Community, die wirklich zockt.</p>
+        <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="copyToClipboard('ludari.at')">📋 IP kopieren <code>ludari.at</code></button>
+            <a class="btn btn-ghost" href="https://discord.ludari.at" target="_blank" rel="noopener">💬 Discord joinen</a>
+        </div>
+    </div>
 </header>
 
-<div class="welcome-message">
-    <div class="glass-panel text-box" style="display: inline-block; padding: 15px 30px; margin-bottom: 10px;">
-        <h2 id="typing-text"></h2>
-    </div>
-</div>
+<main class="home">
 
-<div class="dashboard-wrapper">
-    
-    <div class="stats-row">
-        <div class="glass-panel stat-card mc-widget">
-            <div class="mc-widget-header">
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <img id="mc-server-icon" src="/media/favicon.ico" alt="Icon" class="mc-favicon">
-                    <h3 style="margin: 0; color: var(--accent-green);">MC Status</h3>
-                </div>
-                <div class="mc-status-badge">
-                    <div id="mc-status-dot" class="status-dot"></div>
-                    <span id="mc-status-text">Lade...</span>
-                </div>
-            </div>
-            
-            <div class="mc-stats-grid">
-                <div class="mc-stat-box">
-                    <span class="mc-stat-title">Spieler</span>
-                    <div id="mc-players" class="mc-stat-value">- / -</div>
-                </div>
-                <div class="mc-stat-box">
-                    <span class="mc-stat-title">Version</span>
-                    <div id="mc-version" class="mc-stat-value">Lädt...</div>
-                </div>
-            </div>
-
-            <div class="mc-motd-box" id="mc-motd">
-                Verbinde zum Ludari-Netzwerk... ⏳
-            </div>
+    <div class="home-stats" id="home-stats">
+        <div class="home-stat" data-stat="players">
+            <small>Spieler online</small>
+            <b id="mc-players">–</b>
         </div>
-
-        <div class="glass-panel stat-card">
-            <h3>Discord Status</h3>
-            <div id="discord-members-online" class="discord-status">Lädt...</div>
+        <div class="home-stat" data-stat="discord">
+            <small>Discord online</small>
+            <b id="discord-members-online">–</b>
+        </div>
+        <div class="home-stat" data-stat="version">
+            <small>Version</small>
+            <b id="mc-version">–</b>
         </div>
     </div>
 
-    <div class="glass-panel main-dashboard">
-        <h2>Ludari Community Dashboard</h2>
-        <p>Willkommen im offiziellen Ludari Hub. Verbinde dich mit dem Server, joine der Community oder lade dir unseren Bot ein!</p>
-        
-        <div class="action-grid">
-            <button type="button" class="action-btn ip-btn" onclick="copyToClipboard('ludari.at')">📋 IP: ludari.at</button>
-            <a class="action-btn discord-btn" href="https://discord.ludari.at" target="_blank" rel="noopener">💬 Discord joinen</a>
-            <a class="action-btn bot-btn" href="/ludwin.html">🤖 Ludwin Bot</a>
+    <section class="home-section">
+        <div class="eyebrow">Was dich erwartet</div>
+        <h2>Mehr als nur ein Server</h2>
+        <p class="section-lead">Alles rund um Ludari an einem Ort, vom Discord-Bot bis zum Passwort-Generator.</p>
+        <div class="feature-grid">
+            <a class="feature-tile" href="/ludwin.html">
+                <span class="tile-icon">🤖</span>
+                <h3>Ludwin Bot</h3>
+                <p>Economy, Bingo-Minigame und Live-Leaderboard für deinen Discord.</p>
+                <span class="tile-more">Mehr erfahren →</span>
+            </a>
+            <a class="feature-tile" href="/about.html#maps">
+                <span class="tile-icon">🗺️</span>
+                <h3>Alte Maps</h3>
+                <p>Lad dir vergangene Ludari-Welten runter und schwelg in Erinnerungen.</p>
+                <span class="tile-more">Zu den Maps →</span>
+            </a>
+            <a class="feature-tile" href="/regeln.html">
+                <span class="tile-icon">📖</span>
+                <h3>Regelwerk</h3>
+                <p>Kurz reinschauen, bevor du joinst. Fair Play first.</p>
+                <span class="tile-more">Regeln lesen →</span>
+            </a>
+            <a class="feature-tile" href="https://pw.ludari.at/" target="_blank" rel="noopener">
+                <span class="tile-icon">🔐</span>
+                <h3>PassGen</h3>
+                <p>Brauchst du ein richtig sicheres Passwort? Unser Generator regelt das.</p>
+                <span class="tile-more">Passwort generieren →</span>
+            </a>
+            <a class="feature-tile" href="/LudariKI.html" target="_blank" rel="noopener">
+                <span class="tile-icon">🌍</span>
+                <h3>Globe</h3>
+                <p>Der Ludari-Globus, auch als Bildschirmschoner nutzbar.</p>
+                <span class="tile-more">Globus öffnen →</span>
+            </a>
+            <a class="feature-tile" href="/partner.html">
+                <span class="tile-icon">🤝</span>
+                <h3>Partner</h3>
+                <p>Server und Projekte, mit denen wir zusammenarbeiten.</p>
+                <span class="tile-more">Partner ansehen →</span>
+            </a>
         </div>
+    </section>
 
-        <div class="quick-links">
-            <a href="/regeln.html">📖 Regelwerk lesen</a>
-            <a href="/about.html#maps">🗺️ Alte Maps laden</a>
-            <a href="/partner.html">🤝 Unsere Partner</a>
-        </div>
-    </div>
-
-    <div class="glass-panel team-panel">
-        <h2>Unser Team</h2>
-        <div class="team-grid">
-            <div class="team-member-card">
-                <img src="/php/avatar.php?user=Red_Seb" alt="RedSeb Skin" class="skin-head">
-                <h3>RedSeb</h3>
-                <p>CEO, Owner & Head of Ludari</p>
+    <section class="home-section home-split">
+        <div>
+            <div class="eyebrow">News</div>
+            <h2>Was gerade läuft</h2>
+            <div class="home-news">
+                <article class="home-news-item">
+                    <time datetime="2026-10-10">10<span>Okt</span></time>
+                    <div>
+                        <h3>Ludari Attack 2</h3>
+                        <p>Plugins & Server sind in Entwicklung.</p>
+                    </div>
+                </article>
+                <article class="home-news-item">
+                    <time datetime="2026-09-04">04<span>Sep</span></time>
+                    <div>
+                        <h3>Ludari Create 2 in Entwicklung</h3>
+                        <p>Die Server-Infrastruktur steht und die ersten 3D-Assets sind im Blockbench fertig. Macht euch ready für das krasseste Create-Erlebnis!</p>
+                    </div>
+                </article>
+                <article class="home-news-item">
+                    <time datetime="2026-07">Jul<span>2026</span></time>
+                    <div>
+                        <h3>Neuer Passwort-Generator</h3>
+                        <p>Unser eigenes Web-Tool ist live. Check es unter <a href="https://pw.ludari.at/" target="_blank" rel="noopener">pw.ludari.at</a> ab.</p>
+                    </div>
+                </article>
             </div>
-            <div class="team-member-card">
-                <img src="/php/avatar.php?user=ANNONNbdf" alt="ANNONNbdf Skin" class="skin-head">
-                <h3>ANNONNbdf</h3>
-                <p>Organisation</p>
-            </div>
-			<div class="team-member-card" data-delay="100">
-				<img src="/php/avatar.php?user=Fluff_Nicklas" alt="Fluff Skin" class="skin-head">
-				<h3>Fluff_Nicklas</h3>
-				<p>Administration</p>
-			</div>
         </div>
-    </div>
-
-<div class="glass-panel tools-panel">
-    <h2>🛠️ Ludari Tools</h2>
-    <p>Die nützlichsten Web-Helferlein direkt aus der Ludari-Küche.</p>
-    
-    <div class="tools-grid">
-        <a href="https://pw.ludari.at/" target="_blank" rel="noopener" class="tool-card">
-            <h3>🔐 PassGen</h3>
-            <p>Brauchst du ein 100% sicheres Passwort? Unser interner Generator regelt das für dich.</p>
-        </a>
-        
-		<a href="/LudariKI.html" target="_blank" rel="noopener" class="tool-card">
-            <h3>🌍 Globe</h3>
-            <p>Der Ludari Globus – kann auch als Screensaver/Bildschirmschoner verwendet werden.</p>
-        </a>
-		
-        <div class="tool-card disabled" aria-disabled="true">
-            <h3>⏳ Coming Soon...</h3>
-            <p>Wir kochen gerade an weiteren krassen Tools. Stay tuned!</p>
-        </div>
-    </div>
-</div>
-
-<div class="glass-panel hype-panel">
-    <h2 class="glitch-text">CLASSIFIED PROJECT</h2>
-    <p class="hype-hint">Something big is coming to Ludari...</p>
-    
-    <div id="hype-countdown" class="countdown-box">
-        <div class="time-box"><span id="cd-days">00</span><small>Tage</small></div>
-        <div class="time-box"><span id="cd-hours">00</span><small>Std</small></div>
-        <div class="time-box"><span id="cd-mins">00</span><small>Min</small></div>
-        <div class="time-box"><span id="cd-secs">00</span><small>Sek</small></div>
-    </div>
-</div>
-
-    <div class="glass-panel news-panel">
-        <h2>Neuigkeiten & Updates</h2>
-        <div class="news-feed">
-            
-			<div class="news-item">
-                <div class="news-meta">
-                    <span class="news-badge badge-update">Update</span>
-                    <span class="news-date">10. Okt 2026</span>
+        <div>
+            <div class="eyebrow">Team</div>
+            <h2>Die Leute dahinter</h2>
+            <div class="home-team">
+                <div class="home-member">
+                    <span class="member-avatar" data-initials="RS"><img src="/php/avatar.php?user=Red_Seb" alt="" loading="lazy" onerror="this.remove()"></span>
+                    <div><h3>RedSeb</h3><p>CEO, Owner & Head of Ludari</p></div>
                 </div>
-                <h3>Ludari Attack 2</h3>
-                <p>Plugins & Server sind in Entwicklung.</p>
-            </div>
-			
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="news-badge badge-update">Update</span>
-                    <span class="news-date">04. Sep 2026</span>
+                <div class="home-member">
+                    <span class="member-avatar" data-initials="AN"><img src="/php/avatar.php?user=ANNONNbdf" alt="" loading="lazy" onerror="this.remove()"></span>
+                    <div><h3>ANNONNbdf</h3><p>Organisation</p></div>
                 </div>
-                <h3>Ludari Create 2 in Entwicklung</h3>
-                <p>Die Server-Infrastruktur steht und die ersten 3D-Assets sind im Blockbench fertig. Macht euch ready für das krasseste Create-Erlebnis!</p>
-            </div>
-
-            <div class="news-item news-item--tool">
-                <div class="news-meta">
-                    <span class="news-badge badge-info">Tool</span>
-                    <span class="news-date">Juli 2026</span>
+                <div class="home-member">
+                    <span class="member-avatar" data-initials="FN"><img src="/php/avatar.php?user=Fluff_Nicklas" alt="" loading="lazy" onerror="this.remove()"></span>
+                    <div><h3>Fluff_Nicklas</h3><p>Administration</p></div>
                 </div>
-                <h3>Neuer Passwort-Generator</h3>
-                <p>Wir haben ein eigenes Web-Tool gelauncht! Brauchst du ein 100% sicheres Passwort? Check unser neues Tool unter pw.ludari.at ab.</p>
             </div>
-
         </div>
-    </div>
+    </section>
 
-</div>
+    <section class="home-section hype-panel">
+        <div class="eyebrow">Geheimprojekt</div>
+        <h2 class="glitch-text">Something big is coming</h2>
+        <p class="hype-hint">Im Hintergrund wird an etwas Neuem gebaut…</p>
+        <div id="hype-countdown" class="countdown-box">
+            <div class="time-box"><span id="cd-days">00</span><small>Tage</small></div>
+            <div class="time-box"><span id="cd-hours">00</span><small>Std</small></div>
+            <div class="time-box"><span id="cd-mins">00</span><small>Min</small></div>
+            <div class="time-box"><span id="cd-secs">00</span><small>Sek</small></div>
+        </div>
+    </section>
+
+    <section class="home-section join-banner">
+        <div>
+            <div class="eyebrow">Ready?</div>
+            <h2>Spring rein, wir sehen uns ingame 🎮</h2>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="copyToClipboard('ludari.at')">📋 IP kopieren <code>ludari.at</code></button>
+    </section>
+
+</main>
 
 <footer>
     <div class="footer-content">
@@ -198,6 +190,6 @@
     </div>
 </footer>
 
-<script src="/script.js?v=20261215" defer></script>
+<script src="/script.js?v=20261216" defer></script>
 </body>
 </html>

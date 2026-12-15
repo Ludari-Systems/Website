@@ -15,24 +15,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=20261215" />
+    <link rel="stylesheet" href="/styles.css?v=20261216" />
     <link rel="icon" type="image/x-icon" href="/media/favicon.ico" />
 </head>
 
 <body class="legal-page">
 
-    <div class="menu-container">
-    <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-menu">☰</button>
+<div class="menu-container site-nav">
+    <a class="nav-logo" href="/" aria-label="Ludari Startseite"><img src="/media/header.png" alt="Ludari"></a>
     <nav class="menu" id="main-menu" aria-label="Hauptmenü">
         <ul>
-            <li><a href="/">Startseite</a></li>
-            <li><a href="/about.html">Über den Server</a></li>
+            <li><a href="/">Start</a></li>
+            <li><a href="/about.html">Über uns</a></li>
             <li><a href="/regeln.html">Regeln</a></li>
-            <li><a href="/partner.html">Partner</a></li>
             <li><a href="/ludwin.html">Ludwin Bot</a></li>
-            <li><a href="/stats/">Server Stats</a></li>
+            <li><a href="/partner.html">Partner</a></li>
+            <li><a href="/stats/">Stats</a></li>
         </ul>
     </nav>
+    <a class="nav-cta" href="https://discord.ludari.at" target="_blank" rel="noopener">Discord joinen</a>
+    <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-menu">☰</button>
 </div>
 
 <header>
@@ -109,6 +111,6 @@
     </div>
 </footer>
 
-    <script src="/script.js?v=20261215" defer></script>
+    <script src="/script.js?v=20261216" defer></script>
 </body>
 </html>
