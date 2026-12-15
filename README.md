@@ -43,7 +43,8 @@
 ├── 📄 script.js           # Live-Status, API-Fetches & Dynamics
 ├── 📄 styles.css          # Styling & Design System
 ├── 📂 media/              # Bilder, Logos & Assets
-└── 📂 .github/workflows/  # Auto-Deploy auf den Webserver
+├── 📂 deploy/             # Auto-Deploy Script für den Server
+└── 📂 .github/workflows/  # Sicherheitscheck gegen Zugangsdaten im Repo
 ```
 
 > 🔒 **Nicht im Repo:** `php/` (API-Endpoints mit Zugangsdaten), `cache/` und `stats/` liegen nur am Server
@@ -53,39 +54,26 @@
 
 ## 🚀 Auto-Deploy auf den nginx-Server
 
-Jeder Push auf `main` lädt die Website automatisch per **rsync über SSH** auf den Webserver
-(`.github/workflows/deploy.yml`). Es werden nur geänderte Dateien übertragen, und es wird **nichts gelöscht**:
-`php/`, `cache/`, `stats/` und alles andere, was nur am Server liegt, bleibt unangetastet.
-Manuell starten geht auch: *Actions → Deploy to Webserver → Run workflow*.
+Der Server **holt sich Updates selbst** von GitHub (Pull-Prinzip): Ein Cronjob prüft alle 2 Minuten,
+ob es auf `main` was Neues gibt, und kopiert es dann in den Web-Ordner (`deploy/ludari-deploy.sh`).
 
-### Einmaliges Setup
+- 🔓 Kein offener Port, keine SSH-Keys, keine GitHub-Secrets nötig
+- 🔒 Der Server lädt **nie** etwas zu GitHub hoch – `php/`, `cache/` und `stats/` bleiben nur am Server
+- 🧹 Es wird nichts gelöscht, was nur am Server liegt (z. B. `LudariKI.html`)
+- 🛡️ Doppelter Check: GitHub Action *Sicherheitscheck* + das Deploy-Script brechen ab, falls Zugangsdaten im Repo landen
 
-1. **Eigenen Deploy-User anlegen** (als root am Server, **nicht** root selbst fürs Deploy verwenden):
-   ```bash
-   adduser --disabled-password --gecos "" deploy
-   usermod -aG www-data deploy
-   find /var/www/ludari -path /var/www/ludari/php -prune -o -exec chmod g+w {} +
-   find /var/www/ludari -path /var/www/ludari/php -prune -o -type d -exec chmod g+s {} +
-   ```
-   Dann als `deploy` den Key erzeugen (`su - deploy`):
-   ```bash
-   ssh-keygen -t ed25519 -f ~/.ssh/ludari_deploy -N "" -C "github-deploy"
-   cat ~/.ssh/ludari_deploy.pub >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys
-   ```
-   > ⚠️ Den privaten Key (`~/.ssh/ludari_deploy`) nur direkt ins GitHub-Secret kopieren – nirgendwo sonst posten.
-2. **Host-Fingerprint holen** (auf deinem PC):
-   ```bash
-   ssh-keyscan -p 22 DEIN-SERVER
-   ```
-3. **Secrets in GitHub eintragen** unter *Settings → Secrets and variables → Actions*:
+### Einmaliges Setup am Server (als root)
 
-   | Secret | Inhalt |
-   |---|---|
-   | `DEPLOY_HOST` | Server-Adresse (IP oder Domain) |
-   | `DEPLOY_USER` | SSH-User |
-   | `DEPLOY_PATH` | Web-Root, z. B. `/var/www/ludari.at` |
-   | `DEPLOY_SSH_KEY` | Inhalt von `~/.ssh/ludari_deploy` (privater Key) |
-   | `DEPLOY_KNOWN_HOSTS` | Ausgabe von `ssh-keyscan` |
-   | `DEPLOY_PORT` | *(optional)* SSH-Port, Standard `22` |
+```bash
+apt install -y git rsync
+adduser --disabled-password --gecos "" deploy
+usermod -aG www-data deploy
+find /var/www/ludari -path /var/www/ludari/php -prune -o -exec chmod g+w {} +
+find /var/www/ludari -path /var/www/ludari/php -prune -o -type d -exec chmod g+s {} +
+curl -fsSL https://raw.githubusercontent.com/Ludari-Systems/Website/main/deploy/ludari-deploy.sh -o /home/deploy/ludari-deploy.sh
+chown deploy:deploy /home/deploy/ludari-deploy.sh && chmod 755 /home/deploy/ludari-deploy.sh
+su - deploy -c '/home/deploy/ludari-deploy.sh --force'
+(crontab -u deploy -l 2>/dev/null; echo '*/2 * * * * /home/deploy/ludari-deploy.sh >> /home/deploy/deploy.log 2>&1') | crontab -u deploy -
+```
 
-Solange die Secrets fehlen, wird der Deploy einfach übersprungen. Nichts geht kaputt.
+Log anschauen: `tail -f /home/deploy/deploy.log`
