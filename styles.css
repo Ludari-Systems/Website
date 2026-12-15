@@ -2798,3 +2798,174 @@ body.stats-page { --accent-green: var(--accent-pink); }
 .admin-badge.is-danger { background: rgba(255, 80, 80, 0.2); }
 @media (max-width: 700px) { .admin-user-actions { justify-content: flex-start; max-width: none; } }
 .mc-serverbar * { font-family: inherit; }
+
+/* ==========================================================================
+   Design V3.1: Pixel-Schrift + pixelige Boxen im Minecraft-Stil
+   ========================================================================== */
+
+:root {
+    --font-pixel: "Pixelify Sans", "Montserrat", sans-serif;
+    --px: 4px;
+    /* Ecken stufig abschneiden wie bei Minecraft-GUIs */
+    --pixel-corners: polygon(
+        0 var(--px), var(--px) var(--px), var(--px) 0,
+        calc(100% - var(--px)) 0, calc(100% - var(--px)) var(--px), 100% var(--px),
+        100% calc(100% - var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - var(--px)) 100%,
+        var(--px) 100%, var(--px) calc(100% - var(--px)), 0 calc(100% - var(--px))
+    );
+    /* MC-Bevel: oben/links heller, unten/rechts dunkler */
+    --pixel-bevel:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.10),
+        inset -2px -2px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Schrift ---------- */
+h1, h2, h3, h4,
+.btn, .btn *,
+.nav-cta,
+.site-nav .menu li a,
+.action-btn,
+.quick-links a,
+.mc-stat-title,
+.home-stat b,
+.time-box span, .time-box small,
+.news-badge,
+.home-news-item time, .home-news-item time *,
+.stats-kpi-value, .stats-kpi-label,
+.lb-rank, .lb-coins, .lb-name,
+.player-stat-val, .more-stat-value,
+.back-to-stats-btn,
+.ludari-map-item button,
+.not-found-button,
+.copy-message {
+    font-family: var(--font-pixel);
+    letter-spacing: 0.5px;
+}
+
+h1, h2, h3, h4 { font-weight: 700; }
+.home-section > h2, .main-dashboard h2, .team-panel h2, .news-panel h2, .tools-panel h2 { font-size: 30px; }
+.glitch-text { letter-spacing: 3px; }
+
+/* ---------- Pixelige Boxen ---------- */
+.glass-panel,
+.container,
+.container-background,
+.rule-box,
+.not-found-content,
+.ludari-maps-section,
+.tool-card,
+.team-member-card,
+.feature-card,
+.news-item,
+.home-news-item,
+.command-item,
+.lb-item,
+.server-item,
+.ludari-map-item,
+.stats-kpi-box,
+.player-stat-box,
+.more-stat-card,
+.fav-column,
+.stats-event-item,
+.ludari-player-chip,
+.mc-stat-box,
+.mc-motd-box,
+.time-box,
+.mc-serverbar,
+.quick-links a,
+.action-btn,
+.btn,
+.nav-cta,
+.hamburger,
+.back-to-stats-btn,
+.stats-search-input,
+.ludari-map-item button,
+.not-found-button,
+.copy-message,
+.site-nav .menu {
+    border-radius: 0 !important;
+    clip-path: var(--pixel-corners);
+}
+
+.glass-panel,
+.rule-box,
+.not-found-content,
+.ludari-maps-section,
+.tool-card,
+.team-member-card,
+.feature-card,
+.news-item,
+.home-news-item,
+.command-item,
+.lb-item,
+.server-item,
+.ludari-map-item,
+.stats-kpi-box,
+.player-stat-box,
+.more-stat-card,
+.fav-column,
+.stats-event-item,
+.ludari-player-chip,
+.mc-stat-box,
+.mc-motd-box,
+.time-box {
+    box-shadow: var(--pixel-bevel);
+}
+
+/* Glow-Rahmen gehen mit clip-path verloren: als harte Innenlinie */
+.home .hype-panel {
+    box-shadow: inset 0 0 0 2px var(--accent-pink), var(--pixel-bevel);
+    border-color: transparent;
+}
+
+/* Buttons: Bevel + harte Kante unten (Schatten nach innen, weil clip-path außen abschneidet) */
+.btn,
+.nav-cta {
+    border: 0;
+    padding-bottom: 19px;
+    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.35), inset 0 -5px 0 rgba(0, 0, 0, 0.35);
+}
+
+.nav-cta { padding: 8px 16px 11px; }
+
+.btn:hover,
+.nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.45), inset 0 -5px 0 rgba(0, 0, 0, 0.35);
+}
+
+.btn:active,
+.nav-cta:active {
+    transform: translateY(2px);
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.btn-primary:hover, .btn-primary:active,
+.btn-primary { box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.4), inset 0 -5px 0 #9c3c99; }
+
+.btn-ghost { box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.12), inset 0 -5px 0 rgba(0, 0, 0, 0.5); }
+
+.btn-primary code { border-radius: 0; }
+
+.member-avatar,
+.skin-head,
+.mc-favicon,
+.victim-head,
+.chip-head,
+.lb-avatar,
+.stats-lb-avatar,
+.mc-serverbar .status-dot { border-radius: 0 !important; }
+
+.news-badge,
+.home-news-item time,
+.mc-status-badge { border-radius: 0; }
+
+@media (max-width: 600px) {
+    .home-section > h2, .main-dashboard h2, .team-panel h2, .news-panel h2, .tools-panel h2 { font-size: 24px; }
+    :root { --px: 3px; }
+}
+
+.nav-login, .nav-login *, .nav-user, .nav-user * { font-family: var(--font-pixel); letter-spacing: 0.5px; }
+.home-stat b { font-size: 30px; }
+@media (max-width: 600px) { .home-stat b { font-size: 21px; } }
+.nav-login, .nav-user-button { border-radius: 0 !important; clip-path: var(--pixel-corners); }
