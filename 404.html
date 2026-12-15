@@ -10,48 +10,47 @@
     <meta property="og:url" content="https://ludari.at/404.html">
     <meta property="og:type" content="website">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:200;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" type="image/png" href="media/favicon.ico">
 </head>
 <body class="error-page">
-    <div class="menu-container">
-        <div class="hamburger" onclick="toggleMenu()">☰</div>
-        <nav class="menu">
-            <ul>
-                <li><a href="index.html">Startseite</a></li>
-                <li><a href="about.html">Über den Server</a></li>
-                <li><a href="regeln.html">Regeln</a></li>
-                <li><a href="contact.html">Kontakt</a></li>
-                <li><a href="partner.html">Partner</a></li>
-            </ul>
-        </nav>
-    </div>
+<div class="menu-container">
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <nav class="menu">
+        <ul>
+            <li><a href="index.html">Startseite</a></li>
+            <li><a href="about.html">Über den Server</a></li>
+            <li><a href="regeln.html">Regeln</a></li>
+            <li><a href="partner.html">Partner</a></li>
+			<li><a href="ludwin.html">Ludwin Showcase</a></li>
+			<li><a href="/stats/">Server Stats</a></li>
+        </ul>
+    </nav>
+</div>
 <header>
     <a href="/">
         <img src="media/header.png" alt="Ludari Header" class="header-image">
     </a>
 </header>
-
-    <div class="container-background">
-        <div class="not-found-content">
-            <p><strong>Uups! Da ist wohl etwas schiefgelaufen.</strong></p>
-            <p>Die Seite, die du suchst, existiert auf Ludari.at leider nicht oder wurde verschoben.</p>
-            <img src="media/404.png" alt="Seite nicht gefunden" class="not-found-image">
-            <p>Keine Sorge, du bist nicht allein! Vielleicht hilft dir dieser Link weiter:</p>
-            <a href="index.html" class="not-found-button">Zur Startseite</a>
-        </div>
+<div class="dashboard-wrapper">
+    <div class="glass-panel not-found-content">
+        <h1>404</h1>
+        <p><strong>Uups! Da ist wohl etwas schiefgelaufen.</strong></p>
+        <p>Die Seite, die du suchst, existiert auf Ludari.at leider nicht oder wurde verschoben.</p>
+        <img src="media/404.png" alt="Seite nicht gefunden" class="not-found-image">
+        <p>Keine Sorge, du bist nicht allein! Vielleicht hilft dir dieser Link weiter:</p>
+        <a href="index.html" class="action-btn bot-btn" style="text-decoration: none; display: inline-block;">Zur Startseite</a>
     </div>
-
-    <footer>
+</div>
+<footer>
     <div class="footer-content">
         <div class="footer-left">
             &copy; 2024-<span id="current-year"></span> Ludari Systems | Alle Rechte vorbehalten |
-			<a href="impressum/index.html">Impressum</a> |
-			<a href="impressum/datenschutz.html">Datenschutz</a>
+            <a href="impressum/index.html">Impressum</a> |
+            <a href="impressum/datenschutz.html">Datenschutz</a>
         </div>
-     </div>
-    </footer>
-    <script src="script.js" defer></script>
+    </div>
+</footer>
+<script src="script.js" defer></script>
 </body>
 </html>
