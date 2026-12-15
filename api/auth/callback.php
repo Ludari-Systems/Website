@@ -6,6 +6,15 @@ require __DIR__ . '/../lib/bootstrap.php';
 ludari_session_start();
 $config = ludari_config();
 
+// Egal was schiefgeht: nie eine weiße Seite, sondern zurück mit Fehlermeldung
+set_exception_handler(function (Throwable $e): void {
+    error_log('Ludari: Login-Fehler: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+    if (!headers_sent()) {
+        header('Location: /?login=fehler', true, 302);
+    }
+    exit;
+});
+
 $return = ludari_safe_return($_SESSION['oauth_return'] ?? '/');
 $expected = $_SESSION['oauth_state'] ?? '';
 $started = (int) ($_SESSION['oauth_started'] ?? 0);
