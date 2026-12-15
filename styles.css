@@ -2019,3 +2019,9 @@ body.legal-page { --page-bg: url('media/main.png'); }
     .legal-content section { padding: 20px 18px; }
     .legal-content section h2 { font-size: 19px; }
 }
+
+.legal-content section p + p,
+.legal-content section ul + p,
+.legal-content section p + ul {
+    margin-top: 14px;
+}
