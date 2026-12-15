@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ludari.at - Server Stats</title>
+    <meta property="og:title" content="Ludari Attack 2 - Live Stats">
+    <meta property="og:description" content="Live-Statistiken, Spielerprofile und Bestenlisten auf Ludari.at">
+    <meta property="og:image" content="https://ludari.at/media/header.png">
+    <meta property="og:url" content="https://ludari.at/stats/">
+    <meta property="og:type" content="website">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" type="image/png" href="/media/favicon.ico">
+</head>
+<body class="stats-page">
+
+<div class="menu-container">
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <nav class="menu">
+        <ul>
+            <li><a href="/index.html">Startseite</a></li>
+            <li><a href="/stats/">Server Stats</a></li>
+            <li><a href="/about.html">Über den Server</a></li>
+            <li><a href="/regeln.html">Regeln</a></li>
+            <li><a href="/partner.html">Partner</a></li>
+            <li><a href="/ludwin.html">Ludwin Showcase</a></li>
+        </ul>
+    </nav>
+</div>
+
+<header>
+    <a href="/">
+        <img src="/media/header.png" alt="Ludari Header" class="header-image">
+    </a>
+</header>
+
+<div class="welcome-message">
+    <div class="glass-panel text-box" style="display: inline-block; padding: 15px 30px; margin-bottom: 10px;">
+        <h2 id="page-top-title" style="font-size: 20px; font-weight: 500; letter-spacing: 2px;">
+            📊 LUDARI ATTACK 2 — LIVE SERVER STATISTIKEN
+        </h2>
+    </div>
+</div>
+
+<div class="dashboard-wrapper" id="overview-view">
+
+    <div id="offline-alert-banner" class="glass-panel victim-panel" style="display: none; border-left-color: #ff4444; background: rgba(40, 15, 20, 0.75);">
+        <div class="victim-left">
+            <div style="font-size: 32px;">🔴</div>
+            <div class="victim-text">
+                <h3 style="color: #ff4444;">Server aktuell Offline</h3>
+                <p style="color: var(--text-muted); font-size: 15px;">Der Minecraft-Server ist momentan nicht erreichbar. Du siehst den zuletzt gespeicherten Stand der Statistiken.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-panel main-dashboard" style="padding: 30px 25px;">
+        <div class="mc-widget-header" style="margin-bottom: 20px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <img src="/media/favicon.ico" alt="Icon" class="mc-favicon">
+                <h3 style="margin: 0; color: var(--accent-green); font-size: 22px;">Live Übersicht</h3>
+            </div>
+            <div class="mc-status-badge">
+                <div id="stats-status-dot" class="status-dot" style="background-color: #4ade80; box-shadow: 0 0 12px rgba(74, 222, 128, 0.8);"></div>
+                <span id="stats-status-label">Live Synchronisiert</span>
+            </div>
+        </div>
+
+        <div class="stats-top-grid">
+            <div class="stats-kpi-box green-accent">
+                <span class="stats-kpi-value" id="stat-online">0</span>
+                <span class="stats-kpi-label">Spieler Online</span>
+            </div>
+            <div class="stats-kpi-box pink-accent">
+                <span class="stats-kpi-value" id="stat-blocks">0</span>
+                <span class="stats-kpi-label">Blöcke Abgebaut (Gesamt)</span>
+            </div>
+            <div class="stats-kpi-box green-accent">
+                <span class="stats-kpi-value" id="stat-hours">0</span>
+                <span class="stats-kpi-label">Stunden Gespielt (Gesamt)</span>
+            </div>
+            <div class="stats-kpi-box pink-accent">
+                <span class="stats-kpi-value" id="stat-deaths">0</span>
+                <span class="stats-kpi-label">Tode Gesamt</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-panel victim-panel funfact-panel" id="funfact-box">
+        <div class="victim-left">
+            <img id="funfact-avatar" src="/php/avatar.php?user=Red_Seb" alt="Spieler" class="victim-head" title="Spielerprofil öffnen">
+            <div class="victim-text">
+                <h3 id="funfact-category">💡 Wusstest du schon?</h3>
+                <p id="funfact-message">Lade spannende Fakten vom Server...</p>
+            </div>
+        </div>
+        <span id="funfact-badge" class="news-badge funfact-next-badge" onclick="rotateFunFacts()" title="Klicken für nächsten Fun Fact">
+            🎲 Nächster Fact
+        </span>
+    </div>
+
+    <div class="glass-panel victim-panel" id="victim-box">
+        <div class="victim-left">
+            <img id="victim-avatar" src="/php/avatar.php?user=Red_Seb" alt="Victim" class="victim-head">
+            <div class="victim-text">
+                <h3>💀 Neustes Opfer auf dem Server</h3>
+                <p id="victim-message">Noch niemand ist bisher gestorben.</p>
+            </div>
+        </div>
+        <span id="victim-time" class="news-badge" style="background: rgba(255, 68, 68, 0.2); border: 1px solid #ff4444; color: #ff4444;">
+            -
+        </span>
+    </div>
+
+    <div class="glass-panel team-panel" style="padding: 30px 25px;">
+        <h2 style="margin-bottom: 5px;">🟢 Gerade Online (<span id="online-count-title">0</span>)</h2>
+        <p style="color: var(--text-muted); font-size: 14px;">Klicke auf einen Spieler, um sein vollständiges Profil zu öffnen.</p>
+        <div class="online-chips-wrap" id="online-players-list"></div>
+    </div>
+
+    <div class="glass-panel news-panel" style="padding: 30px 25px;">
+        <h2 style="margin-bottom: 5px;">⚡ Letzte Server-Events</h2>
+        <p style="color: var(--text-muted); font-size: 14px; text-align: center;">Die aktuellsten Fortschritte, Challenges und Tode.</p>
+        <div class="stats-events-grid" id="events-grid"></div>
+    </div>
+
+    <div class="stats-search-bar">
+        <h2 style="font-size: 24px; margin: 0;">🏆 Bestenlisten</h2>
+        <input type="text" id="player-search-input" class="stats-search-input" placeholder="🔍 Spielername + Enter zum Öffnen...">
+    </div>
+    <div class="stats-lb-grid" id="leaderboards-grid"></div>
+
+</div>
+
+<div class="dashboard-wrapper" id="player-profile-view" style="display: none;">
+
+    <button class="back-to-stats-btn" onclick="closePlayerProfile()">
+        ← Zurück zur Gesamtübersicht
+    </button>
+
+    <div class="glass-panel player-profile-hero">
+        <div class="player-hero-info">
+            <span class="player-hero-tag">Teilnehmer · Ludari Attack 2</span>
+            <h1 class="player-hero-name" id="prof-name">SPIELER</h1>
+            <div class="player-hero-status" id="prof-status">
+                <span class="status-dot" style="background: #4ade80;"></span>
+                <span>Gerade live auf dem Server</span>
+            </div>
+        </div>
+        <img id="prof-3d-skin" src="https://mc-heads.net/body/Red_Seb/180" alt="3D Skin" class="player-3d-skin">
+    </div>
+
+    <div class="glass-panel main-dashboard" style="padding: 30px 25px; text-align: left;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; flex-wrap: wrap;">
+            <h2 style="margin: 0; font-size: 24px;">📊 Haupt-Statistiken</h2>
+            <span id="prof-total-players-label" style="color: var(--text-muted); font-size: 14px;">Ranking auf dem Server</span>
+        </div>
+        <div class="player-main-stats-grid" id="prof-main-stats-grid"></div>
+
+        <h3 style="margin: 35px 0 10px 0; font-size: 18px; color: var(--accent-pink); text-transform: uppercase; letter-spacing: 1px;">
+            🔢 Noch mehr Zahlen
+        </h3>
+        <div class="player-more-stats-grid" id="prof-more-stats-grid"></div>
+    </div>
+
+    <div class="glass-panel main-dashboard" style="padding: 30px 25px; text-align: left;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; flex-wrap: wrap;">
+            <h2 style="margin: 0; font-size: 24px;">⭐ Lieblinge</h2>
+            <span style="color: var(--text-muted); font-size: 14px;">Was dieser Spieler am meisten abbaut, nutzt und erlebt</span>
+        </div>
+        <div class="favorites-grid" id="prof-favorites-grid"></div>
+    </div>
+
+    <div class="glass-panel news-panel" style="padding: 30px 25px;">
+        <h2 style="margin-bottom: 5px;">⚡ Zuletzt passiert</h2>
+        <p style="color: var(--text-muted); font-size: 14px; text-align: center;">Die letzten Fortschritte und Tode dieses Spielers.</p>
+        <div class="stats-events-grid" id="prof-events-grid"></div>
+    </div>
+
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-left">
+            &copy; 2024-<span id="current-year"></span> Ludari Systems | Alle Rechte vorbehalten |
+            <a href="/impressum/index.html">Impressum</a> |
+            <a href="/impressum/datenschutz.html">Datenschutz</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.querySelector(".menu").classList.toggle("active");
+}
+const yearEl = document.getElementById('current-year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+let latestStatsData = null;
+let lastPingOnline = true;
+let isServerCurrentlyOnline = false;
+let lastRenderedSignature = null;
+let currentFactIndex = 0;
+let globalFunFacts = [];
+
+function parseStatValue(valStr) {
+    if (valStr === null || valStr === undefined) return 0;
+    const s = String(valStr).trim();
+    if (!s) return 0;
+
+    if (!s.includes('km') && (s.includes('d ') || s.includes('h ') || s.endsWith('m') || s.endsWith('h'))) {
+        let totalMinutes = 0;
+        const dMatch = s.match(/(\d+)\s*d/i);
+        const hMatch = s.match(/(\d+)\s*h/i);
+        const mMatch = s.match(/(\d+)\s*m/i);
+        if (dMatch) totalMinutes += parseInt(dMatch[1], 10) * 1440;
+        if (hMatch) totalMinutes += parseInt(hMatch[1], 10) * 60;
+        if (mMatch) totalMinutes += parseInt(mMatch[1], 10);
+        return totalMinutes;
+    }
+
+    const cleaned = s.replace(/\./g, '').replace(',', '.').replace(/[^0-9.-]/g, '');
+    return parseFloat(cleaned) || 0;
+}
+
+function calculateLiveRank(statTitle, myValueStr, allPlayersList, sectionKey) {
+    const myVal = parseStatValue(myValueStr);
+    if (myVal <= 0) return 'Noch nichts';
+    const total = allPlayersList.length || 1;
+    let betterCount = 0;
+
+    allPlayersList.forEach(other => {
+        const list = other[sectionKey] || [];
+        const match = list.find(s => s.title === statTitle);
+        if (match && parseStatValue(match.value) > myVal) {
+            betterCount++;
+        }
+    });
+
+    return `Platz ${betterCount + 1} von ${total}`;
+}
+
+function generateRichFunFacts(data) {
+    const facts = [];
+    const playersMap = data.players || {};
+    const playerNames = Object.keys(playersMap);
+
+    if (Array.isArray(data.funFacts)) {
+        data.funFacts.forEach(f => {
+            if (typeof f === 'object' && f !== null && f.player && f.text) {
+                facts.push(f);
+            }
+        });
+        if (facts.length > 0) return facts;
+    }
+
+    playerNames.forEach(pName => {
+        const p = playersMap[pName];
+        if (!p) return;
+
+        const findMain = (kw) => (p.mainStats || []).find(s => s.title.includes(kw));
+        const stDia = findMain('Diamanten');
+        const stCoins = findMain('Großverdiener');
+        const stDeaths = findMain('Tode');
+        const stMined = findMain('Blöcke abgebaut');
+
+        if (stDia && parseStatValue(stDia.value) > 0) {
+            facts.push({ player: pName, badge: '💎 Diamantenbank', text: `{player} besitzt bereits <strong>${stDia.value} Diamanten</strong> im Tresor!` });
+        }
+        if (stCoins && parseStatValue(stCoins.value) > 0) {
+            facts.push({ player: pName, badge: '🪙 Großverdiener', text: `{player} hat aktuell <strong>${stCoins.value}</strong> auf dem Bankkonto!` });
+        }
+        if (stDeaths && parseStatValue(stDeaths.value) > 0) {
+            facts.push({ player: pName, badge: '💀 Respawn-Profi', text: `{player} ist bisher <strong>${stDeaths.value}-mal</strong> gestorben.` });
+        }
+        if (stMined && parseStatValue(stMined.value) >= 100) {
+            facts.push({ player: pName, badge: '⛏️ Abrissbirne', text: `{player} hat sich durch <strong>${stMined.value} Blöcke</strong> gegraben!` });
+        }
+    });
+
+    for (let i = facts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [facts[i], facts[j]] = [facts[j], facts[i]];
+    }
+
+    if (facts.length === 0) {
+        facts.push({
+            player: 'Red_Seb',
+            badge: 'Ludari Attack 2',
+            text: `Klicke auf einen Spielernamen wie {player}, um alle Detail-Statistiken und Top-10-Lieblinge zu öffnen!`
+        });
+    }
+    return facts;
+}
+
+function showFunFact(index) {
+    if (!globalFunFacts || globalFunFacts.length === 0) return;
+    const fact = globalFunFacts[index % globalFunFacts.length];
+    const msgEl = document.getElementById('funfact-message');
+    const avatarEl = document.getElementById('funfact-avatar');
+    const catEl = document.getElementById('funfact-category');
+
+    if (!msgEl) return;
+
+    const pName = fact.player || 'Red_Seb';
+    if (avatarEl) {
+        avatarEl.src = `/php/avatar.php?user=${encodeURIComponent(pName)}`;
+        avatarEl.onclick = () => openPlayerProfile(pName);
+    }
+    if (catEl) {
+        catEl.textContent = `💡 Wusstest du schon? · ${fact.badge || 'Fun Fact'}`;
+    }
+
+    const safeName = pName.replace(/'/g, "\\'");
+    const clickableName = `<span class="fact-player-link" onclick="openPlayerProfile('${safeName}')">${pName}</span>`;
+    msgEl.innerHTML = (fact.text || '').replace(/\{player\}/g, clickableName);
+}
+
+function rotateFunFacts() {
+    if (!globalFunFacts || globalFunFacts.length === 0) return;
+    const boxEl = document.getElementById('funfact-box');
+    if (boxEl) boxEl.style.opacity = '0.4';
+
+    setTimeout(() => {
+        currentFactIndex = (currentFactIndex + 1) % globalFunFacts.length;
+        showFunFact(currentFactIndex);
+        if (boxEl) boxEl.style.opacity = '1';
+    }, 200);
+}
+
+setInterval(rotateFunFacts, 8000);
+
+function openPlayerProfile(playerName) {
+    if (!playerName) return;
+    const url = new URL(window.location);
+    url.searchParams.set('player', playerName);
+    window.history.pushState({}, '', url);
+    updateActiveView();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function closePlayerProfile() {
+    const url = new URL(window.location);
+    url.searchParams.delete('player');
+    window.history.pushState({}, '', url);
+    updateActiveView();
+}
+
+window.addEventListener('popstate', updateActiveView);
+
+function updateActiveView() {
+    const params = new URLSearchParams(window.location.search);
+    const selectedPlayer = params.get('player');
+    const overviewEl = document.getElementById('overview-view');
+    const profileEl = document.getElementById('player-profile-view');
+    const topTitle = document.getElementById('page-top-title');
+
+    if (selectedPlayer && latestStatsData) {
+        overviewEl.style.display = 'none';
+        profileEl.style.display = 'flex';
+        topTitle.textContent = `👤 SPIELERPROFIL — ${selectedPlayer.toUpperCase()}`;
+        renderPlayerProfile(selectedPlayer, latestStatsData);
+    } else {
+        overviewEl.style.display = 'flex';
+        profileEl.style.display = 'none';
+        topTitle.textContent = '📊 LUDARI ATTACK 2 — LIVE SERVER STATISTIKEN';
+    }
+}
+
+function setServerVisualState(isOnline) {
+    const dot = document.getElementById('stats-status-dot');
+    const label = document.getElementById('stats-status-label');
+    const offlineBanner = document.getElementById('offline-alert-banner');
+
+    if (isOnline) {
+        dot.style.backgroundColor = '#4ade80';
+        dot.style.boxShadow = '0 0 12px rgba(74, 222, 128, 0.8)';
+        label.textContent = 'Server Online · Live';
+        label.style.color = 'var(--text-main)';
+        offlineBanner.style.display = 'none';
+    } else {
+        dot.style.backgroundColor = '#ff4444';
+        dot.style.boxShadow = '0 0 12px rgba(255, 68, 68, 0.8)';
+        label.textContent = 'Server Offline';
+        label.style.color = '#ff4444';
+        offlineBanner.style.display = 'flex';
+    }
+}
+
+function renderLudariStats(data, pingOnline) {
+    latestStatsData = data;
+    lastPingOnline = pingOnline;
+
+    const nowSec = Math.floor(Date.now() / 1000);
+    const cacheFresh = data.lastUpdated ? (nowSec - data.lastUpdated < 120) : true;
+    const isOnline = (data.serverOnline !== false) && cacheFresh && (pingOnline !== false);
+
+    isServerCurrentlyOnline = isOnline;
+    setServerVisualState(isOnline);
+
+    const sig = `${data.lastUpdated}_${isOnline}`;
+    if (lastRenderedSignature === sig) {
+        updateActiveView();
+        return;
+    }
+    lastRenderedSignature = sig;
+
+    const wasEmpty = globalFunFacts.length === 0;
+    globalFunFacts = generateRichFunFacts(data);
+    if (wasEmpty && globalFunFacts.length > 0) {
+        currentFactIndex = 0;
+        showFunFact(0);
+    }
+
+    const playersMap = data.players || {};
+    const allPlayerObjs = Object.values(playersMap);
+
+    let totalBlocksAll = 0;
+    let totalMinutesAll = 0;
+    let totalDeathsAll = 0;
+
+    if (allPlayerObjs.length > 0) {
+        allPlayerObjs.forEach(p => {
+            if (!p || !Array.isArray(p.mainStats)) return;
+            const stPlay = p.mainStats.find(s => s.title.includes('Spielzeit'));
+            const stDeaths = p.mainStats.find(s => s.title.includes('Tode'));
+            const stBlocks = p.mainStats.find(s => s.title.includes('Blöcke'));
+
+            if (stPlay) totalMinutesAll += parseStatValue(stPlay.value);
+            if (stDeaths) totalDeathsAll += parseStatValue(stDeaths.value);
+            if (stBlocks) totalBlocksAll += parseStatValue(stBlocks.value);
+        });
+    }
+
+    const totalHoursAll = totalMinutesAll / 60;
+    const hoursDisplay = totalMinutesAll > 0
+        ? (totalHoursAll >= 10 ? Math.round(totalHoursAll).toLocaleString('de-DE') : totalHoursAll.toFixed(1).replace('.', ','))
+        : (data.overview?.hoursPlayed || '0');
+    const blocksDisplay = totalBlocksAll > 0
+        ? Math.round(totalBlocksAll).toLocaleString('de-DE')
+        : (data.overview?.totalBlocks || '0');
+    const deathsDisplay = totalDeathsAll > 0
+        ? Math.round(totalDeathsAll).toLocaleString('de-DE')
+        : (data.overview?.totalDeaths || 0);
+
+    const onlineCount = isOnline ? (data.overview?.online || 0) : 0;
+    document.getElementById('stat-online').textContent = onlineCount;
+    document.getElementById('stat-blocks').textContent = blocksDisplay;
+    document.getElementById('stat-hours').textContent = hoursDisplay;
+    document.getElementById('stat-deaths').textContent = deathsDisplay;
+
+    if (data.latestVictim && data.latestVictim.player) {
+        const vPlayer = data.latestVictim.player;
+        const vBox = document.getElementById('victim-box');
+        vBox.classList.add('stats-clickable-player');
+        vBox.onclick = () => openPlayerProfile(vPlayer);
+        document.getElementById('victim-avatar').src = `/php/avatar.php?user=${encodeURIComponent(vPlayer)}`;
+        document.getElementById('victim-message').innerHTML = data.latestVictim.message;
+        document.getElementById('victim-time').textContent = data.latestVictim.timeAgo;
+    }
+
+    const onlineList = document.getElementById('online-players-list');
+    const onlineTitleEl = document.querySelector('.team-panel h2');
+
+    const livePlayers = (isOnline && data.onlinePlayers) ? data.onlinePlayers : [];
+    const allKnownPlayers = Object.keys(playersMap);
+
+    if (livePlayers.length > 0) {
+        if (onlineTitleEl) onlineTitleEl.innerHTML = `🟢 Gerade Online (<span id="online-count-title">${livePlayers.length}</span>)`;
+        onlineList.innerHTML = livePlayers.map(p => `
+            <div class="ludari-player-chip stats-clickable-player" onclick="openPlayerProfile('${p.name}')">
+                <img loading="lazy" decoding="async" src="/php/avatar.php?user=${encodeURIComponent(p.name)}" alt="${p.name}" class="chip-head">
+                <span class="chip-name">${p.name}</span>
+            </div>
+        `).join('');
+    } else if (allKnownPlayers.length > 0) {
+        if (onlineTitleEl) onlineTitleEl.innerHTML = `👥 Bekannte Spieler (<span id="online-count-title">${allKnownPlayers.length}</span>)`;
+        onlineList.innerHTML = allKnownPlayers.map(name => `
+            <div class="ludari-player-chip stats-clickable-player" onclick="openPlayerProfile('${name}')" style="opacity: 0.85;">
+                <img loading="lazy" decoding="async" src="/php/avatar.php?user=${encodeURIComponent(name)}" alt="${name}" class="chip-head">
+                <span class="chip-name">${name}</span>
+            </div>
+        `).join('');
+    } else {
+        if (onlineTitleEl) onlineTitleEl.innerHTML = `🟢 Gerade Online (<span id="online-count-title">0</span>)`;
+        onlineList.innerHTML = `<p style="color: var(--text-muted); margin-top: 10px;">Aktuell ist kein Spieler registriert oder online.</p>`;
+    }
+
+    const eventsGrid = document.getElementById('events-grid');
+    if (!data.recentEvents || data.recentEvents.length === 0) {
+        eventsGrid.innerHTML = `<p style="color: var(--text-muted); text-align: center; grid-column: 1 / -1;">Noch keine Events aufgezeichnet.</p>`;
+    } else {
+        eventsGrid.innerHTML = data.recentEvents.slice(0, 8).map(ev => {
+            const typeClass = ev.type === 'death' ? 'death-event' : (ev.type === 'challenge' ? 'challenge-event' : '');
+            return `
+                <div class="stats-event-item stats-clickable-player ${typeClass}" onclick="openPlayerProfile('${ev.player}')">
+                    <img loading="lazy" decoding="async" src="/php/avatar.php?user=${encodeURIComponent(ev.player)}" alt="${ev.player}" class="stats-event-head">
+                    <div class="stats-event-content">
+                        <span><strong>${ev.player}</strong> ${ev.text}</span>
+                        <small style="color: var(--text-muted); font-size: 12px;">${ev.time}</small>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    renderLeaderboards(data.leaderboards || []);
+    updateActiveView();
+}
+
+function renderLeaderboards(leaderboards) {
+    const lbGrid = document.getElementById('leaderboards-grid');
+
+    lbGrid.innerHTML = leaderboards.map(lb => {
+        const sortedEntries = [...(lb.entries || [])].sort((a, b) => {
+            return parseStatValue(b.value) - parseStatValue(a.value);
+        });
+
+        const topEntries = sortedEntries.slice(0, 10);
+
+        return `
+            <div class="glass-panel stats-lb-card ${lb.accent === 'green' ? 'green-card' : 'pink-card'}">
+                <div class="stats-lb-card-header">
+                    <div>
+                        <h3>${lb.title}</h3>
+                        <span class="stats-lb-subtitle">${lb.subtitle}</span>
+                    </div>
+                </div>
+                <div class="leaderboard-list">
+                    ${topEntries.length === 0 
+                        ? `<p style="color: var(--text-muted); font-size: 14px;">Noch keine Daten vorhanden.</p>`
+                        : topEntries.map((entry, idx) => {
+                            const rankNum = idx + 1;
+                            const rankClass = rankNum <= 3 ? `rank-${rankNum}` : 'rank-other';
+                            const rankDisplay = rankNum === 1 ? '👑' : `#${rankNum}`;
+                            return `
+                                <div class="lb-item stats-clickable-player" onclick="openPlayerProfile('${entry.name}')">
+                                    <div class="lb-rank ${rankClass}">${rankDisplay}</div>
+                                    <img loading="lazy" decoding="async" src="/php/avatar.php?user=${encodeURIComponent(entry.name)}" alt="${entry.name}" class="stats-lb-avatar">
+                                    <div class="lb-info">
+                                        <span class="lb-name">${entry.name}</span>
+                                    </div>
+                                    <div class="stats-lb-value">${entry.value}</div>
+                                </div>
+                            `;
+                        }).join('')}
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+document.getElementById('player-search-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        const query = e.target.value.trim();
+        if (!query || !latestStatsData || !latestStatsData.players) return;
+
+        const matchedName = Object.keys(latestStatsData.players).find(
+            name => name.toLowerCase() === query.toLowerCase() || name.toLowerCase().includes(query.toLowerCase())
+        );
+
+        if (matchedName) {
+            openPlayerProfile(matchedName);
+            e.target.value = '';
+        } else {
+            alert(`Spieler "${query}" wurde nicht gefunden!`);
+        }
+    }
+});
+
+function renderPlayerProfile(playerName, data) {
+    const playersMap = data.players || {};
+    const allPlayersList = Object.values(playersMap);
+    const actualKey = Object.keys(playersMap).find(k => k.toLowerCase() === playerName.toLowerCase()) || playerName;
+    const pData = playersMap[actualKey];
+
+    document.getElementById('prof-name').textContent = actualKey;
+    document.getElementById('prof-3d-skin').src = `https://mc-heads.net/body/${encodeURIComponent(actualKey)}/180`;
+
+    const isPlayerOnline = (data.onlinePlayers || []).some(p => p.name.toLowerCase() === actualKey.toLowerCase());
+    const statusEl = document.getElementById('prof-status');
+    if (isPlayerOnline) {
+        statusEl.innerHTML = `<span class="status-dot" style="background: #4ade80; box-shadow: 0 0 10px #4ade80;"></span><span style="color: #4ade80;">Gerade auf dem Server online</span>`;
+    } else {
+        statusEl.innerHTML = `<span class="status-dot" style="background: #888;"></span><span style="color: var(--text-muted);">Gerade nicht auf dem Server</span>`;
+    }
+
+    const totalPlayers = allPlayersList.length || 1;
+    document.getElementById('prof-total-players-label').textContent = `Verglichen mit ${totalPlayers} Spielern`;
+
+    const mainGrid = document.getElementById('prof-main-stats-grid');
+    const moreGrid = document.getElementById('prof-more-stats-grid');
+    const favGrid = document.getElementById('prof-favorites-grid');
+    const evGrid = document.getElementById('prof-events-grid');
+
+    if (!pData) {
+        mainGrid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1;">Für diesen Spieler liegen noch keine Detail-Daten vor.</p>`;
+        moreGrid.innerHTML = '';
+        favGrid.innerHTML = '';
+        evGrid.innerHTML = '';
+        return;
+    }
+
+    mainGrid.innerHTML = (pData.mainStats || []).map((st, i) => {
+        const liveRank = calculateLiveRank(st.title, st.value, allPlayersList, 'mainStats');
+        return `
+            <div class="player-stat-box ${i % 2 === 1 ? 'pink-top' : ''}">
+                <span class="player-stat-title">${st.title}</span>
+                <span class="player-stat-val">${st.value}</span>
+                <span class="player-stat-rank">${liveRank}</span>
+            </div>
+        `;
+    }).join('');
+
+    moreGrid.innerHTML = (pData.moreStats || []).map(st => {
+        const liveRank = calculateLiveRank(st.title, st.value, allPlayersList, 'moreStats');
+        return `
+            <div class="more-stat-card">
+                <span class="more-stat-label">${st.title}</span>
+                <span class="more-stat-value">${st.value}</span>
+                <span class="more-stat-rank">${liveRank}</span>
+            </div>
+        `;
+    }).join('');
+
+    const favCols = [
+        { title: "⛏️ Meist abgebaut", list: pData.favorites?.mined || [], green: true },
+        { title: "🛠️ Meist genutzt", list: pData.favorites?.used || [], green: false },
+        { title: "⚔️ Meist erledigt", list: pData.favorites?.killed || [], green: true },
+        { title: "💀 Todesursachen", list: pData.favorites?.killedBy || [], green: false }
+    ];
+
+    favGrid.innerHTML = favCols.map(col => `
+        <div class="fav-column ${col.green ? 'green-fav' : ''}">
+            <h3>${col.title}</h3>
+            ${col.list.length === 0 
+                ? `<p style="color: var(--text-muted); font-size: 13px;">Noch keine Daten</p>`
+                : col.list.map((item, idx) => `
+                    <div class="fav-row">
+                        <span class="fav-item-name"><strong style="margin-right: 6px; color: var(--text-muted);">#${idx + 1}</strong>${item.name}</span>
+                        <span class="fav-item-count">${item.count}</span>
+                    </div>
+                `).join('')}
+        </div>
+    `).join('');
+
+    const playerEvents = (data.recentEvents || []).filter(ev => ev.player.toLowerCase() === actualKey.toLowerCase());
+    if (playerEvents.length === 0) {
+        evGrid.innerHTML = `<p style="color: var(--text-muted); text-align: center; grid-column: 1 / -1;">Noch keine Events für ${actualKey} aufgezeichnet.</p>`;
+    } else {
+        evGrid.innerHTML = playerEvents.map(ev => {
+            const typeClass = ev.type === 'death' ? 'death-event' : (ev.type === 'challenge' ? 'challenge-event' : '');
+            return `
+                <div class="stats-event-item ${typeClass}">
+                    <img loading="lazy" decoding="async" src="/php/avatar.php?user=${encodeURIComponent(ev.player)}" alt="${ev.player}" class="stats-event-head">
+                    <div class="stats-event-content">
+                        <span><strong>${ev.player}</strong> ${ev.text}</span>
+                        <small style="color: var(--text-muted); font-size: 12px;">${ev.time}</small>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+}
+
+async function fetchAndUpdateStats() {
+    let pingOnline = null;
+    try {
+        const statusRes = await fetch('/php/mcstatus.php', { cache: 'no-store' });
+        if (statusRes.ok) {
+            const statusData = await statusRes.json();
+            pingOnline = Boolean(statusData.online);
+        }
+    } catch (e) {}
+
+    try {
+        const res = await fetch('/php/stats_cache.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('Keine stats_cache.json');
+        const data = await res.json();
+        renderLudariStats(data, pingOnline);
+    } catch (e) {
+        setServerVisualState(false);
+    }
+}
+
+fetchAndUpdateStats();
+setInterval(fetchAndUpdateStats, 15000);
+</script>
+</body>
+</html>
