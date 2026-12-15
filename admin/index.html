@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f0f13">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Admin-Panel von Ludari.at">
+    <title>Admin-Panel | Ludari.at</title>
+    <meta property="og:title" content="Ludari Website">
+    <meta property="og:description" content="Ludari - Tauche ein in eine Welt voller Fantasie - Ludari.at">
+    <meta property="og:image" content="https://ludari.at/media/header.png">
+    <meta property="og:url" content="https://ludari.at">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=20261216b" />
+    <link rel="stylesheet" href="/styles.css?v=20261217b">
+    <link rel="icon" type="image/x-icon" href="/media/favicon.ico">
+</head>
+<body class="about-page admin-page">
+<div class="menu-container site-nav">
+    <a class="nav-logo" href="/" aria-label="Ludari Startseite"><img src="/media/header.png" alt="Ludari"></a>
+    <nav class="menu" id="main-menu" aria-label="Hauptmenü">
+        <ul>
+            <li><a href="/">Start</a></li>
+            <li><a href="/about.html">Über uns</a></li>
+            <li><a href="/regeln.html">Regeln</a></li>
+            <li><a href="/ludwin.html">Ludwin Bot</a></li>
+            <li><a href="/partner.html">Partner</a></li>
+            <li><a href="/maps/">Maps</a></li>
+            <li><a href="/stats/">Stats</a></li>
+        </ul>
+    </nav>
+    <div class="nav-auth" id="nav-auth" hidden></div>
+    <a class="nav-cta" href="https://discord.ludari.at" target="_blank" rel="noopener">Discord joinen</a>
+    <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-menu">☰</button>
+</div>
+<header>
+    <a href="/">
+        <img src="/media/header.png" alt="Ludari Header" class="header-image">
+    </a>
+</header>
+<main class="dashboard-wrapper admin-wrapper">
+    <section class="glass-panel admin-panel" id="admin-app">
+        <h1 class="admin-title">Admin-Panel</h1>
+        <p id="admin-status" class="admin-status">Lade…</p>
+
+        <nav class="admin-tabs" id="admin-tabs" role="tablist" hidden>
+            <button type="button" role="tab" data-tab="countdown" data-roles="admin">⏳ Countdown</button>
+            <button type="button" role="tab" data-tab="news" data-roles="team admin">📰 News</button>
+            <button type="button" role="tab" data-tab="downloads" data-roles="admin">📊 Downloads</button>
+        </nav>
+
+        <div class="admin-tab" id="tab-countdown" hidden>
+            <h2>Countdown auf der Startseite</h2>
+            <p class="admin-help">Ohne Datum zeigt die Startseite den Standby-Text. Uhrzeit ist Wiener Zeit.</p>
+            <form id="form-countdown" class="admin-form">
+                <label>Zieldatum und Uhrzeit
+                    <input type="datetime-local" name="countdown_target">
+                </label>
+                <label>Überschrift
+                    <input type="text" name="hype_title" maxlength="120" placeholder="Something big is coming">
+                </label>
+                <label>Hinweistext
+                    <textarea name="hype_hint" maxlength="300" rows="2"></textarea>
+                </label>
+                <label>Text, wenn der Countdown abgelaufen ist
+                    <input type="text" name="hype_done_text" maxlength="120" placeholder="ONLINE! Join NOW!">
+                </label>
+                <div class="admin-actions">
+                    <button type="submit" class="btn btn-primary">Speichern</button>
+                    <button type="button" class="btn btn-ghost" id="countdown-clear">Datum entfernen (Standby)</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="admin-tab" id="tab-news" hidden>
+            <h2 id="news-form-title">Neue News</h2>
+            <form id="form-news" class="admin-form">
+                <input type="hidden" name="id">
+                <label>Titel
+                    <input type="text" name="title" maxlength="120" required>
+                </label>
+                <label>Datum
+                    <input type="date" name="published_at" required>
+                </label>
+                <label>Text <small>(Links so: [Text](https://…))</small>
+                    <textarea name="body" maxlength="2000" rows="4" required></textarea>
+                </label>
+                <div class="admin-checks">
+                    <label><input type="checkbox" name="is_visible" checked> Sichtbar</label>
+                    <label><input type="checkbox" name="is_pinned"> Oben anpinnen</label>
+                </div>
+                <div class="admin-actions">
+                    <button type="submit" class="btn btn-primary">Speichern</button>
+                    <button type="button" class="btn btn-ghost" id="news-cancel" hidden>Abbrechen</button>
+                </div>
+            </form>
+            <h2>Alle News</h2>
+            <div id="news-list" class="admin-list"></div>
+        </div>
+
+        <div class="admin-tab" id="tab-downloads" hidden>
+            <div class="admin-tiles" id="dl-tiles"></div>
+            <h2>Pro Map</h2>
+            <div class="admin-table-wrap"><table class="admin-table" id="dl-per-map"></table></div>
+            <h2>Downloads pro Woche</h2>
+            <div id="dl-weekly" class="admin-bars"></div>
+            <h2>Letzte Downloads</h2>
+            <div class="admin-table-wrap"><table class="admin-table" id="dl-recent"></table></div>
+        </div>
+    </section>
+</main>
+<div id="admin-toast" class="login-notice" role="status" hidden></div>
+<footer>
+    <div class="footer-content">
+        &copy; 2024-<span id="current-year"></span> Ludari Systems · Alle Rechte vorbehalten ·
+        <a href="/impressum/">Impressum</a> ·
+        <a href="/impressum/datenschutz.html">Datenschutz</a>
+    </div>
+</footer>
+<script src="/auth.js?v=20261217b" defer></script>
+<script src="/script.js?v=20261217b" defer></script>
+<script src="/admin/admin.js?v=20261217b" defer></script>
+</body>
+</html>

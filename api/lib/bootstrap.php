@@ -237,3 +237,47 @@ function ludari_audit(?int $userId, string $action, ?string $target = null, ?arr
         error_log('Ludari: Audit-Log fehlgeschlagen: ' . $e->getMessage());
     }
 }
+
+// Für JSON-Endpoints: eingeloggt + passende Rolle, sonst 401/403
+function ludari_require_role(array $roles): array
+{
+    $user = ludari_current_user();
+    if ($user === null) {
+        ludari_json(['success' => false, 'message' => 'Bitte einloggen.'], 401);
+    }
+    if (!in_array($user['role'], $roles, true)) {
+        ludari_json(['success' => false, 'message' => 'Keine Berechtigung.'], 403);
+    }
+    return $user;
+}
+
+// JSON-Body eines POST-Requests lesen
+function ludari_json_body(): array
+{
+    $data = json_decode((string) file_get_contents('php://input'), true);
+    return is_array($data) ? $data : [];
+}
+
+// Wiener Ortszeit "2027-01-01T18:00" -> ISO mit Offset, sonst null
+function ludari_vienna_iso(?string $local): ?string
+{
+    if ($local === null || $local === '') {
+        return null;
+    }
+    $dt = DateTimeImmutable::createFromFormat('!Y-m-d\TH:i', substr($local, 0, 16), new DateTimeZone('Europe/Vienna'));
+    return $dt ? $dt->format(DATE_ATOM) : null;
+}
+
+const LUDARI_HYPE_KEYS = ['countdown_target', 'hype_title', 'hype_hint', 'hype_done_text'];
+
+function ludari_settings(array $keys): array
+{
+    $in = implode(',', array_fill(0, count($keys), '?'));
+    $stmt = ludari_db()->prepare("SELECT setting_key, setting_value FROM site_settings WHERE setting_key IN ($in)");
+    $stmt->execute($keys);
+    $out = array_fill_keys($keys, null);
+    foreach ($stmt->fetchAll() as $row) {
+        $out[$row['setting_key']] = $row['setting_value'];
+    }
+    return $out;
+}
