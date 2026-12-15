@@ -29,7 +29,7 @@ fi
 git reset --quiet --hard FETCH_HEAD
 
 # Sicherheitscheck: Server-only Dateien dürfen nie aus dem Repo kommen
-if git ls-files | grep -qE '^(php|cache|stats)/|(^|/)\.env$|config\.local\.php$'; then
+if git ls-files | grep -qE '^(php|cache)/|(^|/)\.env$|config\.local\.php$'; then
     log "ABBRUCH: verbotene Dateien im Repo gefunden – nichts deployed."
     exit 1
 fi
@@ -37,7 +37,7 @@ fi
 rsync -rl --checksum --omit-dir-times --no-perms --no-owner --no-group \
     --exclude '.git/' --exclude '.github/' --exclude 'deploy/' \
     --exclude 'README.md' --exclude '.gitignore' \
-    --exclude 'php/' --exclude 'cache/' --exclude 'stats/' \
+    --exclude 'php/' --exclude 'cache/' \
     "$REPO_DIR/" "$WEB_DIR/"
 
 echo "$NEW_COMMIT" > "$STATE_FILE"

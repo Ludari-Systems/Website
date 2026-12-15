@@ -1,7 +1,6 @@
 # Server-only: enthält Zugangsdaten / generierte Daten -> niemals committen
 php/
 cache/
-stats/
 .env
 *.env
 config.local.php
