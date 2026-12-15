@@ -58,7 +58,8 @@ jobs:
           PORT: ${{ secrets.DEPLOY_PORT || '22' }}
         run: |
           # Kein --delete: Dateien, die nur am Server liegen (php/, cache/, stats/, LudariKI.html, ...) bleiben unangetastet.
-          rsync -avz --checksum \
+          # Läuft als eingeschränkter "deploy"-User: keine Owner/Gruppen/Zeitstempel setzen, Vergleich per Checksumme.
+          rsync -rlvz --checksum --omit-dir-times --no-perms --no-owner --no-group \
             --exclude '.git/' --exclude '.github/' --exclude 'README.md' --exclude '.gitignore' \
             --exclude 'php/' --exclude 'cache/' --exclude 'stats/' \
             -e "ssh -i ~/.ssh/deploy_key -p $PORT -o StrictHostKeyChecking=yes" \

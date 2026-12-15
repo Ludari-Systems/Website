@@ -60,11 +60,19 @@ Manuell starten geht auch: *Actions → Deploy to Webserver → Run workflow*.
 
 ### Einmaliges Setup
 
-1. **Deploy-Key am Server anlegen** (eigener User mit Schreibrechten nur aufs Web-Verzeichnis ist am sichersten):
+1. **Eigenen Deploy-User anlegen** (als root am Server, **nicht** root selbst fürs Deploy verwenden):
+   ```bash
+   adduser --disabled-password --gecos "" deploy
+   usermod -aG www-data deploy
+   find /var/www/ludari -path /var/www/ludari/php -prune -o -exec chmod g+w {} +
+   find /var/www/ludari -path /var/www/ludari/php -prune -o -type d -exec chmod g+s {} +
+   ```
+   Dann als `deploy` den Key erzeugen (`su - deploy`):
    ```bash
    ssh-keygen -t ed25519 -f ~/.ssh/ludari_deploy -N "" -C "github-deploy"
-   cat ~/.ssh/ludari_deploy.pub >> ~/.ssh/authorized_keys
+   cat ~/.ssh/ludari_deploy.pub >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys
    ```
+   > ⚠️ Den privaten Key (`~/.ssh/ludari_deploy`) nur direkt ins GitHub-Secret kopieren – nirgendwo sonst posten.
 2. **Host-Fingerprint holen** (auf deinem PC):
    ```bash
    ssh-keyscan -p 22 DEIN-SERVER
