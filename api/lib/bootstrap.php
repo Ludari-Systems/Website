@@ -135,7 +135,7 @@ function ludari_current_user(): ?array
     }
     $stmt = ludari_db()->prepare(
         'SELECT id, discord_id, discord_name, display_name, avatar_hash, role,
-                minecraft_name, is_banned
+                minecraft_uuid, minecraft_name, minecraft_linked_at, is_banned, created_at
          FROM users WHERE id = ?'
     );
     $stmt->execute([$id]);

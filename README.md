@@ -38,6 +38,7 @@
 ├── 📄 partner.html        # Partner-Übersicht
 ├── 📄 ludwin.html         # Ludwin Bot Showcase (Features, Commands, Leaderboard)
 ├── 📂 maps/               # Alte Server-Maps zum Download (nur mit Discord-Login)
+├── 📂 profil/             # Eigenes Profil: MC-Account verknüpfen, Stats, Downloads
 ├── 📄 404.html            # Custom 404 Fehlerseite
 ├── 📄 wartung.html        # Wartungsseite
 ├── 📂 impressum/          # Impressum & Datenschutz

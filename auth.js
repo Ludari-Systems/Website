@@ -56,6 +56,7 @@
         head.append(el("strong", {}, user.name));
         head.append(el("small", {}, "@" + user.username));
         menu.append(head);
+        menu.append(el("a", { href: "/profil/" }, "👤 Mein Profil"));
         menu.append(el("a", { href: "/maps/" }, "🗺️ Maps herunterladen"));
         if (user.role === "admin" || user.role === "team") {
             menu.append(el("a", { href: "/admin/" }, "🛠️ Admin-Panel"));

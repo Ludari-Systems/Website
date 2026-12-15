@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f0f13">
+    <meta name="description" content="Dein Ludari-Profil: Minecraft-Account verknüpfen, Stats und Downloads.">
+    <meta name="robots" content="noindex">
+    <title>Mein Profil | Ludari.at</title>
+    <meta property="og:title" content="Ludari Website">
+    <meta property="og:description" content="Ludari - Tauche ein in eine Welt voller Fantasie - Ludari.at">
+    <meta property="og:image" content="https://ludari.at/media/header.png">
+    <meta property="og:url" content="https://ludari.at">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=20261218b" />
+    <link rel="stylesheet" href="/styles.css?v=20261218c">
+    <link rel="icon" type="image/x-icon" href="/media/favicon.ico">
+</head>
+<body class="about-page profile-page">
+<div class="menu-container site-nav">
+    <a class="nav-logo" href="/" aria-label="Ludari Startseite"><img src="/media/header.png" alt="Ludari"></a>
+    <nav class="menu" id="main-menu" aria-label="Hauptmenü">
+        <ul>
+            <li><a href="/">Start</a></li>
+            <li><a href="/about.html">Über uns</a></li>
+            <li><a href="/regeln.html">Regeln</a></li>
+            <li><a href="/ludwin.html">Ludwin Bot</a></li>
+            <li><a href="/partner.html">Partner</a></li>
+            <li><a href="/maps/">Maps</a></li>
+            <li><a href="/stats/">Stats</a></li>
+        </ul>
+    </nav>
+    <div class="nav-auth" id="nav-auth" hidden></div>
+    <a class="nav-cta" href="https://discord.ludari.at" target="_blank" rel="noopener">Discord joinen</a>
+    <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-menu">☰</button>
+</div>
+<header>
+    <a href="/">
+        <img src="/media/header.png" alt="Ludari Header" class="header-image">
+    </a>
+</header>
+<main class="dashboard-wrapper profile-wrapper" id="profile-app">
+    <section class="glass-panel profile-panel" id="profile-guest" hidden>
+        <h1>👤 Dein Profil</h1>
+        <p>Log dich mit Discord ein, dann kannst du hier deinen Minecraft-Account verknüpfen und deine Stats und Downloads sehen.</p>
+        <a class="btn btn-primary" id="profile-login" href="/api/auth/login.php?return=%2Fprofil%2F">🎮 Mit Discord einloggen</a>
+    </section>
+
+    <section class="glass-panel profile-panel profile-hero" id="profile-hero" hidden>
+        <img class="profile-avatar" id="profile-avatar" alt="" width="96" height="96">
+        <div class="profile-hero-text">
+            <h1 id="profile-name">…</h1>
+            <p class="profile-meta">
+                <span id="profile-username"></span>
+                <span class="profile-role" id="profile-role"></span>
+            </p>
+            <p class="profile-meta" id="profile-since"></p>
+        </div>
+    </section>
+
+    <section class="glass-panel profile-panel" id="profile-mc" hidden>
+        <h2>⛏️ Minecraft-Account</h2>
+        <div id="mc-linked" hidden>
+            <div class="profile-mc-card">
+                <img class="profile-mc-head" id="mc-head" alt="" width="72" height="72">
+                <div>
+                    <strong class="profile-mc-name" id="mc-name"></strong>
+                    <p class="profile-meta" id="mc-since"></p>
+                </div>
+            </div>
+            <div class="profile-actions">
+                <a class="btn btn-primary" id="mc-stats-link" href="/stats/">📊 Alle meine Stats</a>
+                <button type="button" class="btn btn-ghost" id="mc-unlink">Verknüpfung lösen</button>
+            </div>
+        </div>
+        <div id="mc-unlinked" hidden>
+            <p>Verknüpf deinen Minecraft-Account, dann siehst du hier deinen Skin und deine Server-Stats. So geht's:</p>
+            <ol class="profile-steps">
+                <li>Code holen</li>
+                <li>Auf <code>ludari.at</code> joinen</li>
+                <li>Im Chat <code>/link CODE</code> eingeben, fertig ✨</li>
+            </ol>
+            <div class="profile-code" id="mc-code-box" hidden>
+                <span class="profile-code-label">Dein Code</span>
+                <button type="button" class="profile-code-value" id="mc-code" title="Befehl kopieren"></button>
+                <span class="profile-meta">Klick drauf zum Kopieren · gültig noch <span id="mc-code-timer"></span></span>
+                <span class="profile-meta profile-waiting">⏳ Warte auf deinen <code>/link</code> im Spiel…</span>
+            </div>
+            <div class="profile-actions">
+                <button type="button" class="btn btn-primary" id="mc-get-code">🔗 Code holen</button>
+            </div>
+        </div>
+        <p class="profile-msg" id="mc-msg" role="status"></p>
+    </section>
+
+    <section class="glass-panel profile-panel" id="profile-stats" hidden>
+        <h2>📊 Deine Server-Stats</h2>
+        <div class="profile-stats-grid" id="stats-grid"></div>
+    </section>
+
+    <section class="glass-panel profile-panel" id="profile-downloads" hidden>
+        <h2>🗺️ Deine Map-Downloads</h2>
+        <ul class="profile-downloads" id="downloads-list"></ul>
+    </section>
+</main>
+<footer>
+    <div class="footer-content">
+        &copy; 2024-<span id="current-year"></span> Ludari Systems · Alle Rechte vorbehalten ·
+        <a href="/impressum/">Impressum</a> ·
+        <a href="/impressum/datenschutz.html">Datenschutz</a>
+    </div>
+</footer>
+<script src="/auth.js?v=20261218c" defer></script>
+<script src="/script.js?v=20261218a" defer></script>
+<script src="/profil/profil.js?v=20261218c" defer></script>
+</body>
+</html>
