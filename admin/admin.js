@@ -5,6 +5,42 @@
     const $ = (sel) => document.querySelector(sel);
     let csrf = "";
     let newsCache = [];
+    // Vorschau-Sprache im Admin-Panel (startet mit der Sprache der Website)
+    let previewLang = window.ludariI18n && window.ludariI18n.lang === "en" ? "en" : "de";
+    const newsLangOverride = new Map(); // News-ID -> "de"/"en", wenn einzeln umgeschaltet
+
+    // Wie auf der Startseite: EN nur, wenn das Feld befüllt ist, sonst Deutsch
+    function pick(obj, key, lang) {
+        const en = lang === "en" ? obj[key + "_en"] : null;
+        const useEn = Boolean(en && String(en).trim());
+        return { text: useEn ? en : (obj[key] || ""), fallback: lang === "en" && !useEn };
+    }
+
+    // [Text](https://...) als Link anzeigen, alles andere als reiner Text
+    function bodyNodes(text) {
+        const frag = document.createDocumentFragment();
+        const re = /\[([^\]]{1,200})\]\((https:\/\/[^\s)]{1,500})\)/g;
+        let last = 0;
+        let m;
+        while ((m = re.exec(text)) !== null) {
+            frag.append(document.createTextNode(text.slice(last, m.index)));
+            frag.append(el("a", { href: m[2], target: "_blank", rel: "noopener" }, m[1]));
+            last = re.lastIndex;
+        }
+        frag.append(document.createTextNode(text.slice(last)));
+        return frag;
+    }
+
+    // Schalter 🇩🇪 / 🇬🇧
+    function langSwitch(current, onChange, label) {
+        const wrap = el("div", { class: "admin-lang-switch", role: "group", "aria-label": label || "Vorschau-Sprache" });
+        [["de", "🇩🇪 DE"], ["en", "🇬🇧 EN"]].forEach(([code, text]) => {
+            const b = el("button", { type: "button", class: "admin-lang-btn", "aria-pressed": String(code === current) }, text);
+            b.addEventListener("click", () => { if (code !== current) onChange(code); });
+            wrap.append(b);
+        });
+        return wrap;
+    }
 
     function el(tag, attrs, text) {
         const node = document.createElement(tag);
@@ -81,7 +117,34 @@
             f.hype_title_en.value = settings.hype_title_en || "";
             f.hype_hint_en.value = settings.hype_hint_en || "";
             f.hype_done_text_en.value = settings.hype_done_text_en || "";
+            renderCountdownPreview();
         } catch (e) { toast(e.message, true); }
+    }
+
+    let countdownLang = previewLang;
+    function renderCountdownPreview() {
+        const box = $("#countdown-preview");
+        if (!box) return;
+        const f = $("#form-countdown");
+        const values = {
+            title: f.hype_title.value, title_en: f.hype_title_en.value,
+            hint: f.hype_hint.value, hint_en: f.hype_hint_en.value,
+            done: f.hype_done_text.value, done_en: f.hype_done_text_en.value,
+        };
+        const head = el("div", { class: "admin-preview-head" });
+        head.append(el("strong", {}, "👀 Vorschau"), langSwitch(countdownLang, (code) => { countdownLang = code; renderCountdownPreview(); }, "Countdown-Vorschau Sprache"));
+        const card = el("div", { class: "admin-preview-card" });
+        let anyFallback = false;
+        [["title", "Überschrift", "Something big is coming"], ["hint", "Hinweistext", ""], ["done", "Nach Ablauf", "ONLINE! Join NOW!"]].forEach(([key, label, placeholder]) => {
+            const r = pick(values, key, countdownLang);
+            anyFallback = anyFallback || (r.fallback && r.text.trim() !== "");
+            const row = el("p", { class: "admin-preview-row" });
+            row.append(el("small", {}, label + (r.fallback && r.text.trim() ? " · 🇩🇪 Fallback" : "")));
+            row.append(el("span", {}, r.text.trim() || placeholder || "–"));
+            card.append(row);
+        });
+        box.replaceChildren(head, card);
+        if (anyFallback) box.append(el("p", { class: "admin-help" }, "⚠️ Ohne englischen Text sehen englische Besucher hier die deutsche Version."));
     }
 
     async function saveSettings(clearDate) {
@@ -110,6 +173,17 @@
         f.is_visible.checked = true;
         $("#news-form-title").textContent = "Neue News";
         $("#news-cancel").hidden = true;
+        updateNewsEnHint();
+    }
+
+    // Nur Titel oder nur Text auf Englisch = gemischte News auf der Website
+    function updateNewsEnHint() {
+        const f = $("#form-news");
+        const hint = $("#news-en-partial");
+        if (!hint) return;
+        const t = f.title_en.value.trim() !== "";
+        const b = f.body_en.value.trim() !== "";
+        hint.hidden = t === b;
     }
 
     function editNews(item) {
@@ -124,7 +198,22 @@
         f.is_pinned.checked = item.is_pinned === 1 || item.is_pinned === "1";
         $("#news-form-title").textContent = "News bearbeiten";
         $("#news-cancel").hidden = false;
+        updateNewsEnHint();
         f.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderNewsToolbar() {
+        const bar = $("#news-preview-lang");
+        if (!bar) return;
+        bar.replaceChildren(
+            el("span", { class: "admin-help" }, "Vorschau:"),
+            langSwitch(previewLang, (code) => {
+                previewLang = code;
+                newsLangOverride.clear();
+                renderNewsToolbar();
+                renderNews(newsCache);
+            }, "Sprache der News-Vorschau")
+        );
     }
 
     function renderNews(list) {
@@ -136,16 +225,27 @@
             return;
         }
         list.forEach((item) => {
-            const row = el("div", { class: "admin-item" });
+            const hasEn = Boolean((item.title_en && String(item.title_en).trim()) || (item.body_en && String(item.body_en).trim()));
+            const lang = newsLangOverride.get(String(item.id)) || previewLang;
+            const title = pick(item, "title", lang);
+            const body = pick(item, "body", lang);
+            const row = el("div", { class: "admin-item", lang });
             const main = el("div", { class: "admin-item-main" });
             const head = el("div", { class: "admin-item-head" });
-            head.append(el("strong", {}, item.title));
+            head.append(el("strong", {}, title.text));
             if (String(item.is_pinned) === "1") head.append(el("span", { class: "admin-badge" }, "📌 angepinnt"));
             if (String(item.is_visible) !== "1") head.append(el("span", { class: "admin-badge is-muted" }, "versteckt"));
-            if (item.title_en || item.body_en) head.append(el("span", { class: "admin-badge" }, "🇬🇧 EN"));
+            if (!hasEn) head.append(el("span", { class: "admin-badge is-muted" }, "nur 🇩🇪"));
             main.append(head);
             main.append(el("small", {}, fmtDate(item.published_at) + (item.author ? " · " + item.author : "")));
-            main.append(el("p", {}, item.body));
+            const p = el("p");
+            p.append(bodyNodes(body.text));
+            main.append(p);
+            if (lang === "en" && hasEn && (title.fallback || body.fallback)) {
+                main.append(el("small", { class: "admin-warn" }, "⚠️ " + (title.fallback ? "Titel" : "Text") + " fehlt auf Englisch, da wird Deutsch gezeigt."));
+            } else if (lang === "en" && !hasEn) {
+                main.append(el("small", { class: "admin-warn" }, "Keine englische Version, englische Besucher sehen Deutsch."));
+            }
 
             const actions = el("div", { class: "admin-item-actions" });
             const edit = el("button", { type: "button", class: "btn btn-ghost btn-small" }, "Bearbeiten");
@@ -165,6 +265,19 @@
                     toast("News gelöscht 🗑️");
                 } catch (e) { toast(e.message, true); }
             });
+            if (hasEn) {
+                const other = lang === "en" ? "de" : "en";
+                const toggle = el("button", {
+                    type: "button",
+                    class: "btn btn-ghost btn-small admin-lang-toggle",
+                    title: other === "en" ? "Englische Version ansehen" : "Deutsche Version ansehen",
+                }, other === "en" ? "🇬🇧 EN" : "🇩🇪 DE");
+                toggle.addEventListener("click", () => {
+                    newsLangOverride.set(String(item.id), other);
+                    renderNews(newsCache);
+                });
+                actions.append(toggle);
+            }
             actions.append(edit, del);
             row.append(main, actions);
             wrap.append(row);
@@ -176,6 +289,7 @@
             const data = await api("/api/admin/news.php");
             const missing = $("#news-en-missing");
             if (missing) missing.hidden = data.en_ready !== false;
+            renderNewsToolbar();
             renderNews(data.news);
         } catch (e) { toast(e.message, true); }
     }
@@ -391,6 +505,8 @@
         $("#countdown-clear").addEventListener("click", () => saveSettings(true));
         $("#form-news").addEventListener("submit", saveNews);
         $("#news-cancel").addEventListener("click", resetNewsForm);
+        ["title_en", "body_en"].forEach((n) => $("#form-news")[n].addEventListener("input", updateNewsEnHint));
+        $("#form-countdown").addEventListener("input", renderCountdownPreview);
         $("#user-search").addEventListener("input", () => renderUsers(usersCache));
         resetNewsForm();
         setupTabs(role);

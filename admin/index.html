@@ -13,9 +13,9 @@
     <meta property="og:url" content="https://ludari.at">
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="/fonts/fonts.css?v=20261218b" />
-    <link rel="stylesheet" href="/styles.css?v=20261219b">
+    <link rel="stylesheet" href="/styles.css?v=20261220a">
     <link rel="icon" type="image/x-icon" href="/media/favicon.ico">
-    <script src="/i18n.js?v=20261219a"></script>
+    <script src="/i18n.js?v=20261220a"></script>
 </head>
 <body class="about-page admin-page">
 <div class="menu-container site-nav">
@@ -85,6 +85,7 @@
                     <button type="button" class="btn btn-ghost" id="countdown-clear">Datum entfernen (Standby)</button>
                 </div>
             </form>
+            <div class="admin-preview" id="countdown-preview"></div>
         </div>
 
         <div class="admin-tab" id="tab-news" hidden>
@@ -109,6 +110,7 @@
                     <label>Text (EN) <small>(Links so: [Text](https://…))</small>
                         <textarea name="body_en" maxlength="2000" rows="4"></textarea>
                     </label>
+                    <p class="admin-help admin-warn" id="news-en-partial" hidden>⚠️ Bitte Titel <b>und</b> Text auf Englisch ausfüllen, sonst sehen englische Besucher eine gemischte News.</p>
                 </fieldset>
                 <div class="admin-checks">
                     <label><input type="checkbox" name="is_visible" checked> Sichtbar</label>
@@ -119,7 +121,10 @@
                     <button type="button" class="btn btn-ghost" id="news-cancel" hidden>Abbrechen</button>
                 </div>
             </form>
-            <h2>Alle News</h2>
+            <div class="admin-list-head">
+                <h2>Alle News</h2>
+                <div class="admin-list-tools" id="news-preview-lang"></div>
+            </div>
             <div id="news-list" class="admin-list"></div>
         </div>
 
@@ -150,6 +155,6 @@
 </footer>
 <script src="/auth.js?v=20261219a" defer></script>
 <script src="/script.js?v=20261219b" defer></script>
-<script src="/admin/admin.js?v=20261219b" defer></script>
+<script src="/admin/admin.js?v=20261220a" defer></script>
 </body>
 </html>
