@@ -28,6 +28,16 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.check.outputs.skip != 'true'
 
+      - name: Sicherheitscheck – keine Zugangsdaten im Repo
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          bad=$(git ls-files | grep -E '^(php|cache|stats)/|(^|/)\.env$|\.env$|config\.local\.php$|\.(pem|key)$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Diese Dateien dürfen nicht im Repo sein (Zugangsdaten?):"
+            echo "$bad"
+            exit 1
+          fi
+
       - name: Setup SSH
         if: steps.check.outputs.skip != 'true'
         env:
