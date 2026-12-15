@@ -12,7 +12,7 @@
     <meta property="og:url" content="https://ludari.at/impressum/datenschutz.html" />
     <meta property="og:type" content="website" />
     <link rel="stylesheet" href="/fonts/fonts.css?v=20261216b" />
-    <link rel="stylesheet" href="/styles.css?v=20261216c" />
+    <link rel="stylesheet" href="/styles.css?v=20261217a" />
     <link rel="icon" type="image/x-icon" href="/media/favicon.ico" />
 </head>
 <body class="legal-page">
@@ -26,9 +26,11 @@
             <li><a href="/regeln.html">Regeln</a></li>
             <li><a href="/ludwin.html">Ludwin Bot</a></li>
             <li><a href="/partner.html">Partner</a></li>
+            <li><a href="/maps/">Maps</a></li>
             <li><a href="/stats/">Stats</a></li>
         </ul>
     </nav>
+    <div class="nav-auth" id="nav-auth" hidden></div>
     <a class="nav-cta" href="https://discord.ludari.at" target="_blank" rel="noopener">Discord joinen</a>
     <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-menu">☰</button>
 </div>
@@ -85,7 +87,7 @@
                 Auf einzelnen Unterseiten werden Bilder direkt von Servern Dritter in Ihren Browser geladen. Dabei wird technisch bedingt Ihre IP-Adresse an den jeweiligen Anbieter übermittelt:
             </p>
             <ul>
-                <li><strong>Server Stats:</strong> Spieler-Skins werden über den Dienst mc-heads.net angezeigt.</li>
+                <li><strong>Server Stats:</strong> Spieler-Skins werden über den Dienst mcheads.org (api.mcheads.org) angezeigt.</li>
                 <li><strong>Ludwin Bot:</strong> Das Server-Icon wird vom Content-Delivery-Network von Discord (cdn.discordapp.com, Discord Inc., USA) geladen.</li>
             </ul>
             <p>
@@ -94,9 +96,22 @@
         </section>
 
         <section>
-            <h2>Map-Downloads (Anfrage per E-Mail)</h2>
+            <h2>Benutzerkonto mit Discord-Login</h2>
             <p>
-                Wenn Sie über unsere Website einen Download-Link für eine Server-Map anfordern, verarbeiten wir die von Ihnen angegebene E-Mail-Adresse, um Ihnen den Download-Link zuzusenden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Erfüllung Ihrer Anfrage). Ihre E-Mail-Adresse wird nicht an Dritte weitergegeben und nach Zweckerfüllung gelöscht, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
+                Sie können sich freiwillig mit Ihrem Discord-Account auf unserer Website anmelden. Dabei werden Sie zu Discord (Discord Inc., USA) weitergeleitet und bestätigen dort die Anmeldung. Wir erhalten von Discord ausschließlich Ihre Discord-ID, Ihren Benutzernamen, Ihren Anzeigenamen und Ihr Profilbild. Ihre E-Mail-Adresse und Ihr Passwort erhalten wir nicht.
+            </p>
+            <p>
+                Wir speichern diese Angaben zusammen mit dem Zeitpunkt Ihrer ersten und letzten Anmeldung sowie Ihrer Rolle auf der Website (z. B. Teammitglied). Ihr Profilbild wird direkt von Discord (cdn.discordapp.com) geladen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung des von Ihnen gewünschten Benutzerkontos). Ihr Konto können Sie jederzeit über eine Nachricht an die unten genannte E-Mail-Adresse löschen lassen; Konten ohne Anmeldung seit 24 Monaten löschen wir automatisch. Weitere Informationen finden Sie in der <a href="https://discord.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Discord</a>.
+            </p>
+        </section>
+
+        <section>
+            <h2>Map-Downloads</h2>
+            <p>
+                Unsere alten Server-Maps können nur mit einem Benutzerkonto heruntergeladen werden. Bei jedem Download speichern wir, welche Map Sie wann heruntergeladen haben, und verknüpfen das mit Ihrem Konto. Wir nutzen diese Angaben für eine interne Download-Statistik. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung des Downloads) sowie unser berechtigtes Interesse an einer Übersicht über die Nutzung unserer Maps (Art. 6 Abs. 1 lit. f DSGVO).
+            </p>
+            <p>
+                Früher wurden Download-Links per E-Mail verschickt. Die dabei angegebenen E-Mail-Adressen und Download-Zeitpunkte bewahren wir für die Download-Statistik auf und löschen sie spätestens 24 Monate nach dem jeweiligen Download. Sie werden nicht an Dritte weitergegeben.
             </p>
         </section>
 
@@ -110,7 +125,7 @@
         <section>
             <h2>Cookies</h2>
             <p>
-                Diese Website verwendet keine Cookies oder Tracking-Technologien.
+                Diese Website verwendet keine Tracking-Technologien. Wenn Sie sich mit Discord anmelden, setzen wir ein technisch notwendiges Sitzungs-Cookie (<code>ludari_sid</code>), damit Sie eingeloggt bleiben. Es enthält nur eine zufällige Kennung, ist bis zu 30 Tage gültig und wird beim Logout gelöscht. Rechtsgrundlage ist § 165 Abs. 3 TKG 2021 (unbedingt erforderlich für den von Ihnen gewünschten Dienst). Ohne Anmeldung werden keine Cookies gesetzt.
             </p>
         </section>
 
@@ -152,6 +167,7 @@
         <a href="/impressum/datenschutz.html">Datenschutz</a>
     </div>
 </footer>
-<script src="/script.js?v=20261216" defer></script>
+<script src="/auth.js?v=20261217a" defer></script>
+<script src="/script.js?v=20261217a" defer></script>
 </body>
 </html>

@@ -1,5 +1,7 @@
 const PHP_BASE = "php/";
 
+redirectOldMapsAnchor();
+
 document.addEventListener("DOMContentLoaded", function () {
     markActiveNavLink();
     setupMenu();
@@ -69,7 +71,6 @@ document.addEventListener("DOMContentLoaded", function () {
     fetchServerStatus();
     loadPartners();
     loadLudariMaps();
-    setupEmailModalOutsideClick();
 	loadBotServers();
 	loadLeaderboard();
 });
@@ -303,8 +304,7 @@ function loadPartners() {
         .catch(error => console.error("Fehler beim Laden der Partner:", error));
 }
 
-let currentLudariMapIdToDownload = null;
-
+// Maps-Seite (/maps/): Liste laden, Download nur mit Discord-Login
 async function loadLudariMaps() {
     const mapDownloadsDiv = document.getElementById('ludariMapDownloads');
     if (!mapDownloadsDiv) return;
@@ -312,107 +312,57 @@ async function loadLudariMaps() {
     mapDownloadsDiv.innerHTML = '<p>Lade Maps...</p>';
 
     try {
-        const response = await fetch(`${PHP_BASE}get_maps.php`);
+        const [response, auth] = await Promise.all([
+            fetch('/api/maps/list.php'),
+            window.ludariAuth || Promise.resolve({ logged_in: false })
+        ]);
         const result = await response.json();
+        const loggedIn = Boolean(auth && auth.logged_in);
 
-        if (result.success) {
-            const maps = result.maps;
-            if (maps.length > 0) {
-                mapDownloadsDiv.innerHTML = '<h3>Verfügbare Maps:</h3>';
-                maps.forEach(map => {
-                    const mapElement = document.createElement('div');
-                    mapElement.classList.add('ludari-map-item');
-
-                    mapElement.innerHTML = `
-                        <h4>${escapeHtml(map.map_name)}</h4>
-                        <div class="map-meta-info" style="font-size: 0.9em; color: var(--text-muted); margin-bottom: 8px;">
-                            <span><strong>MC Version:</strong> ${escapeHtml(map.mc_version || 'N/A')}</span> | 
-                            <span><strong>Größe:</strong> ${escapeHtml(map.file_size || 'N/A')}</span>
-                        </div>
-                        <p>${escapeHtml(map.description || 'Keine Beschreibung vorhanden.')}</p>
-                        <button onclick="openLudariEmailModal(${Number(map.id) || 0})">Download</button>
-                    `;
-                    mapDownloadsDiv.appendChild(mapElement);
-                });
-            } else {
-                mapDownloadsDiv.innerHTML = '<p>Aktuell sind keine Maps zum Download verfügbar.</p>';
-            }
-        } else {
-            mapDownloadsDiv.innerHTML = `<p style="color: #ff4444;">Fehler beim Laden der Maps: ${escapeHtml(result.message)}</p>`;
+        if (!result.success) {
+            mapDownloadsDiv.innerHTML = '<p class="maps-error">Die Maps konnten gerade nicht geladen werden. Versuch es später nochmal.</p>';
+            return;
         }
-    } catch (error) {
-        mapDownloadsDiv.innerHTML = '<p style="color: #ff4444;">Netzwerkfehler. Bitte versuche es später erneut.</p>';
-    }
-}
 
-function openLudariEmailModal(mapId) {
-    currentLudariMapIdToDownload = mapId;
-    const emailModal = document.getElementById('ludariEmailModal');
-    const emailMessage = document.getElementById('ludariEmailMessage');
-    const emailInput = document.getElementById('ludariDownloadEmailInput');
-    if (!emailModal) return;
-
-    emailModal.style.display = 'block';
-    emailMessage.textContent = '';
-    emailInput.value = '';
-}
-
-function closeLudariEmailModal() {
-    const emailModal = document.getElementById('ludariEmailModal');
-    if (emailModal) emailModal.style.display = 'none';
-}
-
-function setupEmailModalOutsideClick() {
-    const ludariEmailModal = document.getElementById('ludariEmailModal');
-    if (!ludariEmailModal) return;
-
-    window.addEventListener('click', (event) => {
-        if (event.target === ludariEmailModal) {
-            closeLudariEmailModal();
+        const maps = result.maps || [];
+        if (maps.length === 0) {
+            mapDownloadsDiv.innerHTML = '<p>Aktuell sind keine Maps zum Download verfügbar.</p>';
+            return;
         }
-    });
-}
 
-async function requestLudariDownloadLink() {
-    const emailInput = document.getElementById('ludariDownloadEmailInput');
-    const emailMessage = document.getElementById('ludariEmailMessage');
-    const email = emailInput.value.trim();
+        const loginHref = window.ludariLoginUrl ? window.ludariLoginUrl() : '/api/auth/login.php?return=%2Fmaps%2F';
+        mapDownloadsDiv.innerHTML = loggedIn
+            ? ''
+            : `<p class="maps-login-hint">🔒 Zum Herunterladen brauchst du einen Ludari-Account. Einfach <a href="${escapeHtml(loginHref)}">mit Discord einloggen</a>, das dauert nur ein paar Sekunden.</p>`;
 
-    if (!email || !currentLudariMapIdToDownload) {
-        emailMessage.style.color = '#ff4444';
-        emailMessage.textContent = 'Bitte gib eine gültige E-Mail ein.';
-        return;
-    }
+        maps.forEach(map => {
+            const mapElement = document.createElement('div');
+            mapElement.classList.add('ludari-map-item');
+            const id = Number(map.id) || 0;
+            const action = loggedIn
+                ? `<a class="map-download-btn" href="/api/maps/download.php?id=${id}">⬇️ Download</a>`
+                : `<a class="map-download-btn is-locked" href="${escapeHtml(loginHref)}">🔒 Einloggen zum Download</a>`;
 
-    if (!/\S+@\S+\.\S+/.test(email)) {
-        emailMessage.style.color = '#ff4444';
-        emailMessage.textContent = 'Bitte gib eine gültige E-Mail ein (z.B. user@example.com).';
-        return;
-    }
-
-    emailMessage.style.color = 'orange';
-    emailMessage.textContent = 'Sende Anfrage... Bitte warten.';
-
-    try {
-        const response = await fetch(`${PHP_BASE}request_download.php`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: `map_id=${currentLudariMapIdToDownload}&email=${encodeURIComponent(email)}`
+            mapElement.innerHTML = `
+                <h4>${escapeHtml(map.map_name)}</h4>
+                <div class="map-meta-info">
+                    <span><strong>MC Version:</strong> ${escapeHtml(map.mc_version || 'N/A')}</span> |
+                    <span><strong>Größe:</strong> ${escapeHtml(map.file_size || 'N/A')}</span>
+                </div>
+                <p>${escapeHtml(map.description || 'Keine Beschreibung vorhanden.')}</p>
+                ${action}
+            `;
+            mapDownloadsDiv.appendChild(mapElement);
         });
-        const result = await response.json();
-
-        if (result.success) {
-            emailMessage.style.color = 'var(--accent-green)';
-            emailMessage.textContent = result.message;
-        } else {
-            emailMessage.style.color = '#ff4444';
-            emailMessage.textContent = result.message;
-        }
     } catch (error) {
-        emailMessage.style.color = '#ff4444';
-        emailMessage.textContent = 'Netzwerkfehler beim Senden.';
+        mapDownloadsDiv.innerHTML = '<p class="maps-error">Netzwerkfehler. Bitte versuche es später erneut.</p>';
+    }
+}
+
+// Alte Links auf about.html#maps zur neuen Maps-Seite schicken
+function redirectOldMapsAnchor() {
+    if (/\/about(\.html)?$/.test(window.location.pathname) && window.location.hash === '#maps') {
+        window.location.replace('/maps/');
     }
 }
 
