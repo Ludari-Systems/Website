@@ -90,6 +90,13 @@ if (!$user || (int) $user['is_banned'] === 1) {
     ludari_login_failed($return, 'gesperrt');
 }
 
+// Löschfristen nebenbei durchsetzen (zusätzlich zum Cronjob), Login darf daran nie scheitern
+try {
+    ludari_retention_cleanup();
+} catch (Throwable $e) {
+    error_log('Ludari: Aufräumen fehlgeschlagen: ' . $e->getMessage());
+}
+
 session_regenerate_id(true);
 $_SESSION['user_id'] = (int) $user['id'];
 $_SESSION['login_at'] = time();

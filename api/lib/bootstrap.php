@@ -298,3 +298,42 @@ function ludari_settings(array $keys): array
     }
     return $out;
 }
+
+// Löschfristen laut Datenschutzerklärung (24 Monate).
+// Läuft nach jedem Login (api/auth/callback.php) und per Cronjob (api/cron/cleanup.php).
+const LUDARI_RETENTION_MONTHS = 24;
+
+function ludari_retention_cleanup(): array
+{
+    $db = ludari_db();
+    $months = LUDARI_RETENTION_MONTHS;
+
+    // Konten ohne Login seit 24 Monaten (Admins nie automatisch).
+    // Downloads/Audit bleiben anonym erhalten (ON DELETE SET NULL).
+    $users = $db->prepare(
+        "DELETE FROM users
+         WHERE role <> 'admin' AND COALESCE(last_login_at, created_at) < NOW() - INTERVAL $months MONTH"
+    );
+    $users->execute();
+
+    // Alte E-Mail-Downloads (vor dem Discord-Login) 24 Monate nach dem Download
+    $emails = $db->prepare(
+        "DELETE FROM download_logs
+         WHERE user_id IS NULL AND user_email IS NOT NULL AND download_time < NOW() - INTERVAL $months MONTH"
+    );
+    $emails->execute();
+
+    // Abgelaufene Minecraft-Link-Codes
+    $codes = $db->prepare('DELETE FROM mc_link_codes WHERE expires_at <= NOW()');
+    $codes->execute();
+
+    $result = [
+        'users' => $users->rowCount(),
+        'email_downloads' => $emails->rowCount(),
+        'link_codes' => $codes->rowCount(),
+    ];
+    if ($result['users'] > 0 || $result['email_downloads'] > 0) {
+        ludari_audit(null, 'cleanup.retention', null, $result);
+    }
+    return $result;
+}

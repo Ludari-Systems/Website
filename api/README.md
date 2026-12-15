@@ -17,6 +17,7 @@ PHP-Endpoints für den Login mit Discord und die Map-Downloads mit Account.
 | `admin/stats.php` | Download-Statistik (nur Admin) |
 | `admin/users.php` | User-Verwaltung: Rolle, sperren, MC lösen, löschen, Downloads pro User (nur Admin) |
 | `profile.php` | Eigenes Profil: Account, MC-Link-Code für `/link`, MC lösen, eigene Downloads |
+| `cron/cleanup.php` | Löschfristen (24 Monate) durchsetzen, nur per Kommandozeile/Cronjob |
 | `lib/bootstrap.php` | Gemeinsame Helfer (Config, DB, Session, CSRF) |
 | `config.sample.php` | Vorlage für `/etc/ludari/config.php` |
 
@@ -47,6 +48,19 @@ location = /api/config.sample.php { return 404; }
 ```
 
 PHP-Dateien unter `/api/` laufen über dieselbe `location ~ \.php$` wie `php/`, da muss nichts dazu.
+
+## Löschfristen (Cronjob)
+
+Die Datenschutzerklärung verspricht: Konten ohne Login seit 24 Monaten und alte E-Mail-Downloads (älter als 24 Monate)
+werden gelöscht. Das passiert nach jedem Login automatisch, zuverlässig aber erst mit einem täglichen Cronjob:
+
+```bash
+echo '15 4 * * * www-data php /var/www/ludari/api/cron/cleanup.php >> /var/log/ludari-cleanup.log 2>&1' > /etc/cron.d/ludari-cleanup
+touch /var/log/ludari-cleanup.log && chown www-data /var/log/ludari-cleanup.log
+```
+
+Admin-Konten werden nie automatisch gelöscht. Im Browser liefert `cron/cleanup.php` nur 404, sperren schadet trotzdem nicht:
+`location ^~ /api/cron/ { return 404; }`
 
 ## Maps aus dem Web-Ordner holen (empfohlen)
 
