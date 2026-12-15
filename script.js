@@ -17,14 +17,12 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!hypePanel) return;
 
     if (!targetDateString) {
+        hypePanel.classList.add("is-standby");
         if(titleEl) {
-            titleEl.innerText = "STANDBY MODE";
-            titleEl.style.color = "var(--text-muted)";
-            titleEl.style.textShadow = "none";
-            titleEl.style.letterSpacing = "2px";
+            titleEl.innerText = "Neues Projekt in Arbeit";
         }
         if(hintEl) {
-            hintEl.innerText = "Aktuell wird im Hintergrund an einem neuen Projekt gearbeitet – noch kein Datum verfügbar!";
+            hintEl.innerText = "Im Hintergrund wird an etwas Neuem gebaut. Ein Datum gibt's noch nicht, stay tuned!";
         }
         if(countdownEl) {
             countdownEl.style.display = "none";
@@ -160,14 +158,24 @@ async function fetchDiscordMembers() {
         const data = await response.json();
 
         if (typeof data.online_members === 'number') {
-            onlineEl.textContent = data.online_members + " online";
+            onlineEl.textContent = data.online_members;
+            setStatVisible(onlineEl, true);
         } else {
-            onlineEl.textContent = "Fehler";
+            setStatVisible(onlineEl, false);
         }
     } catch (err) {
         console.error("Discord Fetch Error:", err);
-        onlineEl.textContent = "N/A";
+        setStatVisible(onlineEl, false);
     }
+}
+
+// Stat-Kachel ausblenden, wenn keine Daten da sind (statt "N/A" oder Fehlertext)
+function setStatVisible(valueEl, visible) {
+    const box = valueEl && valueEl.closest(".home-stat");
+    if (!box) return;
+    box.hidden = !visible;
+    const row = box.parentElement;
+    if (row) row.hidden = !row.querySelector(".home-stat:not([hidden])");
 }
 
 function toggleMenu(forceOpen) {
@@ -202,7 +210,7 @@ function markActiveNavLink() {
 }
 
 function setupReveal() {
-    const panels = document.querySelectorAll(".dashboard-wrapper > .glass-panel, .dashboard-wrapper > .stats-row");
+    const panels = document.querySelectorAll(".dashboard-wrapper > .glass-panel, .dashboard-wrapper > .stats-row, .home > .home-section");
     if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const observer = new IntersectionObserver((entries) => {
@@ -224,48 +232,43 @@ function setupReveal() {
 }
 
 function fetchServerStatus() {
+    const pill = document.getElementById('live-pill');
     const statusDot = document.getElementById('mc-status-dot');
     const statusText = document.getElementById('mc-status-text');
     const playersEl = document.getElementById('mc-players');
     const versionEl = document.getElementById('mc-version');
-    const motdEl = document.getElementById('mc-motd');
-    const iconEl = document.getElementById('mc-server-icon');
     if (!statusDot) return;
+
+    const hideStats = () => {
+        if (pill) pill.hidden = true;
+        setStatVisible(playersEl, false);
+        setStatVisible(versionEl, false);
+    };
 
     fetch(`${PHP_BASE}mcstatus.php`)
         .then(response => response.json())
         .then(data => {
+            if (pill) pill.hidden = false;
             if (data.online) {
-                statusDot.style.backgroundColor = '#4ade80';
-                statusDot.style.boxShadow = '0 0 12px rgba(74, 222, 128, 0.8)';
-                statusText.textContent = 'Online';
-                statusText.style.color = 'var(--text-main)';
-                
-                playersEl.textContent = `${data.players} / ${data.maxPlayers}`;
-                versionEl.textContent = data.version;
-                motdEl.textContent = data.motd;
-
-                if (iconEl && data.icon) {
-                    iconEl.src = data.icon;
-                }
+                statusDot.classList.add('is-online');
+                statusDot.classList.remove('is-offline');
+                const players = Number(data.players) || 0;
+                statusText.textContent = players === 1
+                    ? 'Server online · 1 Spieler gerade drauf'
+                    : `Server online · ${players} Spieler gerade drauf`;
+                if (playersEl) playersEl.textContent = data.maxPlayers ? `${players} / ${data.maxPlayers}` : players;
+                if (versionEl) versionEl.textContent = data.version;
+                setStatVisible(playersEl, true);
+                setStatVisible(versionEl, Boolean(data.version));
             } else {
-                statusDot.style.backgroundColor = '#ff4444';
-                statusDot.style.boxShadow = '0 0 12px rgba(255, 68, 68, 0.8)';
-                statusText.textContent = 'Offline';
-                statusText.style.color = '#ff4444';
-                
-                playersEl.textContent = '- / -';
-                versionEl.textContent = 'Unknown';
-                motdEl.textContent = 'Server offline';
+                statusDot.classList.add('is-offline');
+                statusDot.classList.remove('is-online');
+                statusText.textContent = 'Server gerade offline';
+                setStatVisible(playersEl, false);
+                setStatVisible(versionEl, false);
             }
         })
-        .catch(() => {
-            statusDot.style.backgroundColor = '#ff4444';
-            statusText.textContent = 'API Fehler';
-            playersEl.textContent = 'N/A';
-            versionEl.textContent = 'N/A';
-            motdEl.textContent = 'Konnte keine Verbindung zur API herstellen.';
-        });
+        .catch(hideStats);
 }
 
 function loadPartners() {

@@ -9,24 +9,26 @@
     <meta property="og:image" content="https://ludari.at/media/header.png">
     <meta property="og:url" content="https://ludari.at/stats/">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="/fonts/fonts.css?v=20261215b" />
-    <link rel="stylesheet" href="/styles.css?v=20261215b">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=20261216b" />
+    <link rel="stylesheet" href="/styles.css?v=20261216b">
     <link rel="icon" type="image/png" href="/media/favicon.ico">
 </head>
 <body class="stats-page">
 
-<div class="menu-container">
-    <div class="hamburger" onclick="toggleMenu()">☰</div>
-    <nav class="menu">
+<div class="menu-container site-nav">
+    <a class="nav-logo" href="/" aria-label="Ludari Startseite"><img src="/media/header.png" alt="Ludari"></a>
+    <nav class="menu" id="main-menu" aria-label="Hauptmenü">
         <ul>
-            <li><a href="/index.html">Startseite</a></li>
-            <li><a href="/stats/">Server Stats</a></li>
-            <li><a href="/about.html">Über den Server</a></li>
+            <li><a href="/">Start</a></li>
+            <li><a href="/about.html">Über uns</a></li>
             <li><a href="/regeln.html">Regeln</a></li>
+            <li><a href="/ludwin.html">Ludwin Bot</a></li>
             <li><a href="/partner.html">Partner</a></li>
-            <li><a href="/ludwin.html">Ludwin Showcase</a></li>
+            <li><a href="/stats/">Stats</a></li>
         </ul>
     </nav>
+    <a class="nav-cta" href="https://discord.ludari.at" target="_blank" rel="noopener">Discord joinen</a>
+    <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-menu">☰</button>
 </div>
 
 <header>
