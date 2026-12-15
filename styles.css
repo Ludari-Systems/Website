@@ -2969,3 +2969,142 @@ h1, h2, h3, h4 { font-weight: 700; }
 .home-stat b { font-size: 30px; }
 @media (max-width: 600px) { .home-stat b { font-size: 21px; } }
 .nav-login, .nav-user-button { border-radius: 0 !important; clip-path: var(--pixel-corners); }
+
+/* ==========================================================================
+   Regeln-Seite: Inhaltsverzeichnis, Suche, aufklappbare Abschnitte
+   ========================================================================== */
+
+.rules-layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto 60px;
+    padding: 0 20px;
+}
+
+.rules-toc {
+    position: sticky;
+    top: calc(var(--nav-h) + 16px);
+    max-height: calc(100vh - var(--nav-h) - 32px);
+    overflow-y: auto;
+    padding: 22px 18px;
+}
+
+.rules-toc h2 { font-size: 20px; margin-bottom: 12px; }
+.rules-toc ul { list-style: none; }
+.rules-toc > ul > li { margin-bottom: 10px; }
+.rules-toc > ul > li > a { color: var(--text-main); font-family: var(--font-pixel); font-weight: 700; }
+.rules-toc ul ul { margin: 4px 0 0 10px; padding-left: 10px; border-left: 2px solid var(--line); }
+.rules-toc ul ul a { display: block; padding: 2px 0; color: var(--text-muted); font-size: 14px; }
+.rules-toc a:hover { color: var(--accent-pink); }
+
+.rules-main { min-width: 0; }
+
+.rules-toolbar {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+}
+
+.rules-search {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 0;
+    background: rgba(0, 0, 0, 0.35);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 16px;
+    clip-path: var(--pixel-corners);
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.5), inset -2px -2px 0 rgba(255, 255, 255, 0.06);
+}
+
+.rules-search:focus { outline: 2px solid var(--accent-pink); outline-offset: -2px; }
+.rules-toggle { padding: 10px 18px 13px; font-size: 15px; }
+
+.rules-empty { color: var(--text-muted); text-align: center; padding: 20px; }
+
+.rules-layout .rules-container {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rules-layout .rules-column { min-width: 0; }
+
+.rules-section-title {
+    scroll-margin-top: calc(var(--nav-h) + 16px);
+    margin: 30px 0 14px;
+    font-size: 28px;
+}
+
+.rules-section-title[hidden], .rule-box[hidden], .rule-box li[hidden] { display: none; }
+
+details.rule-box {
+    padding: 0;
+    scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+
+details.rule-box > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+details.rule-box > summary::-webkit-details-marker { display: none; }
+details.rule-box > summary h3 { margin: 0; font-size: 19px; }
+
+details.rule-box > summary::after {
+    content: "+";
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    font-family: var(--font-pixel);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent-pink);
+    background: rgba(0, 0, 0, 0.3);
+    clip-path: var(--pixel-corners);
+}
+
+details.rule-box[open] > summary::after { content: "−"; }
+details.rule-box > summary:hover { background: rgba(255, 255, 255, 0.04); }
+details.rule-box > ul { padding: 0 20px 18px 40px; }
+
+@media (max-width: 900px) {
+    .rules-layout { grid-template-columns: 1fr; gap: 14px; }
+
+    /* Mobil: Inhalt als waagrechte Sprungleiste */
+    .rules-toc {
+        position: static;
+        max-height: none;
+        padding: 12px;
+        overflow-x: auto;
+    }
+    .rules-toc h2, .rules-toc ul ul { display: none; }
+    .rules-toc > ul { display: flex; gap: 8px; }
+    .rules-toc > ul > li { margin: 0; flex: none; }
+    .rules-toc > ul > li > a {
+        display: block;
+        padding: 8px 12px;
+        font-size: 14px;
+        background: rgba(0, 0, 0, 0.3);
+        clip-path: var(--pixel-corners);
+        white-space: nowrap;
+    }
+    .rules-toolbar { flex-wrap: wrap; }
+    .rules-toggle { width: 100%; }
+    .rules-section-title { font-size: 23px; }
+}
