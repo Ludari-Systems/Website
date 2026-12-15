@@ -11,6 +11,10 @@ PHP-Endpoints für den Login mit Discord und die Map-Downloads mit Account.
 | `auth/me.php` | Login-Status + CSRF-Token für `/auth.js` |
 | `maps/list.php` | Öffentliche Map-Liste aus `downloads` (ohne Dateipfade) |
 | `maps/download.php` | Download nur mit Login, schreibt in `download_logs` |
+| `site.php` | Öffentlich: Countdown-Einstellungen + sichtbare News für die Startseite |
+| `admin/settings.php` | Countdown/Hype-Texte lesen und speichern (nur Admin) |
+| `admin/news.php` | News anlegen, bearbeiten, löschen (Team + Admin) |
+| `admin/stats.php` | Download-Statistik (nur Admin) |
 | `lib/bootstrap.php` | Gemeinsame Helfer (Config, DB, Session, CSRF) |
 | `config.sample.php` | Vorlage für `/etc/ludari/config.php` |
 

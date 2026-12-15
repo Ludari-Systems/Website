@@ -57,6 +57,9 @@
         head.append(el("small", {}, "@" + user.username));
         menu.append(head);
         menu.append(el("a", { href: "/maps/" }, "🗺️ Maps herunterladen"));
+        if (user.role === "admin" || user.role === "team") {
+            menu.append(el("a", { href: "/admin/" }, "🛠️ Admin-Panel"));
+        }
 
         const logout = el("button", { type: "button", class: "nav-user-logout" }, "🚪 Logout");
         logout.addEventListener("click", async () => {

@@ -7,63 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setupMenu();
     setupReveal();
 
-	 // COUNTDOWN
-	function startHypeCountdown() {
-    const targetDateString = null; //YYYY-MM-DDTHH:MM:SS
-
-    const hypePanel = document.querySelector('.hype-panel');
-    const titleEl = document.querySelector('.glitch-text');
-    const hintEl = document.querySelector('.hype-hint');
-    const countdownEl = document.getElementById("hype-countdown");
-
-    if (!hypePanel) return;
-
-    if (!targetDateString) {
-        hypePanel.classList.add("is-standby");
-        if(titleEl) {
-            titleEl.innerText = "Neues Projekt in Arbeit";
-        }
-        if(hintEl) {
-            hintEl.innerText = "Im Hintergrund wird an etwas Neuem gebaut. Ein Datum gibt's noch nicht, stay tuned!";
-        }
-        if(countdownEl) {
-            countdownEl.style.display = "none";
-        }
-        return;
-    }
-
-    const targetDate = new Date(targetDateString).getTime();
-    
-    const cdInterval = setInterval(() => {
-        const now = new Date().getTime();
-        const distance = targetDate - now;
-
-        if (distance < 0) {
-            clearInterval(cdInterval);
-            if (countdownEl) {
-                countdownEl.innerHTML = "<h3 style='color: var(--accent-green); font-size: 24px; font-weight: bold;'>ONLINE! Join NOW!</h3>";
-            }
-            return;
-        }
-
-        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        const secs = Math.floor((distance % (1000 * 60)) / 1000);
-
-        const dEl = document.getElementById("cd-days");
-        const hEl = document.getElementById("cd-hours");
-        const mEl = document.getElementById("cd-mins");
-        const sEl = document.getElementById("cd-secs");
-
-        if(dEl) dEl.innerText = days.toString().padStart(2, '0');
-        if(hEl) hEl.innerText = hours.toString().padStart(2, '0');
-        if(mEl) mEl.innerText = mins.toString().padStart(2, '0');
-        if(sEl) sEl.innerText = secs.toString().padStart(2, '0');
-    }, 1000);
-}
-	
-	startHypeCountdown();
+    loadHomeContent();
     typeText();
     setCurrentYear();
     fetchDiscordMembers();
@@ -74,6 +18,120 @@ document.addEventListener("DOMContentLoaded", function () {
 	loadBotServers();
 	loadLeaderboard();
 });
+
+// ---------- Startseite: Countdown + News aus dem Admin-Panel ----------
+async function loadHomeContent() {
+    if (!document.querySelector('.hype-panel') && !document.querySelector('.home-news')) return;
+    let data = null;
+    try {
+        const res = await fetch('/api/site.php');
+        if (res.ok) data = await res.json();
+    } catch (err) {
+        console.error('Startseiten-Daten:', err);
+    }
+    startHypeCountdown(data && data.success ? data.hype : null);
+    if (data && data.success && Array.isArray(data.news) && data.news.length) {
+        renderHomeNews(data.news);
+    }
+}
+
+const NEWS_MONTHS = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+
+// Text sicher einsetzen, nur [Text](https://...) wird zum Link
+function newsBodyToNodes(text) {
+    const frag = document.createDocumentFragment();
+    const re = /\[([^\]]{1,200})\]\((https:\/\/[^\s)]{1,500})\)/g;
+    let last = 0;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+        frag.append(document.createTextNode(text.slice(last, m.index)));
+        const a = document.createElement('a');
+        a.href = m[2];
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = m[1];
+        frag.append(a);
+        last = re.lastIndex;
+    }
+    frag.append(document.createTextNode(text.slice(last)));
+    return frag;
+}
+
+function renderHomeNews(items) {
+    const wrap = document.querySelector('.home-news');
+    if (!wrap) return;
+    wrap.replaceChildren();
+    items.forEach(item => {
+        const article = document.createElement('article');
+        article.className = 'home-news-item';
+        const [y, mo, d] = String(item.date).split('-');
+        const time = document.createElement('time');
+        time.dateTime = item.date;
+        time.append(document.createTextNode(d));
+        const span = document.createElement('span');
+        span.textContent = NEWS_MONTHS[Number(mo) - 1] || y;
+        time.append(span);
+        const body = document.createElement('div');
+        const h3 = document.createElement('h3');
+        h3.textContent = (item.pinned ? '📌 ' : '') + item.title;
+        const p = document.createElement('p');
+        p.append(newsBodyToNodes(String(item.body)));
+        body.append(h3, p);
+        article.append(time, body);
+        wrap.append(article);
+    });
+}
+
+function startHypeCountdown(cfg) {
+    cfg = cfg || {};
+    const hypePanel = document.querySelector('.hype-panel');
+    const titleEl = document.querySelector('.glitch-text');
+    const hintEl = document.querySelector('.hype-hint');
+    const countdownEl = document.getElementById("hype-countdown");
+
+    if (!hypePanel) return;
+
+    const target = cfg.countdown_target ? new Date(cfg.countdown_target).getTime() : NaN;
+
+    if (isNaN(target)) {
+        hypePanel.classList.add("is-standby");
+        if (titleEl) titleEl.innerText = cfg.title || "Neues Projekt in Arbeit";
+        if (hintEl) hintEl.innerText = cfg.hint || "Im Hintergrund wird an etwas Neuem gebaut. Ein Datum gibt's noch nicht, stay tuned!";
+        if (countdownEl) countdownEl.style.display = "none";
+        return;
+    }
+
+    if (titleEl && cfg.title) titleEl.innerText = cfg.title;
+    if (hintEl && cfg.hint) hintEl.innerText = cfg.hint;
+
+    const showDone = () => {
+        if (!countdownEl) return;
+        const h3 = document.createElement('h3');
+        h3.className = 'countdown-done';
+        h3.textContent = cfg.done_text || "ONLINE! Join NOW!";
+        countdownEl.replaceChildren(h3);
+    };
+
+    const tick = () => {
+        const distance = target - Date.now();
+        if (distance < 0) {
+            clearInterval(cdInterval);
+            showDone();
+            return;
+        }
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((distance % (1000 * 60)) / 1000);
+        const set = (id, v) => { const e = document.getElementById(id); if (e) e.innerText = String(v).padStart(2, '0'); };
+        set("cd-days", days);
+        set("cd-hours", hours);
+        set("cd-mins", mins);
+        set("cd-secs", secs);
+    };
+    const cdInterval = setInterval(tick, 1000);
+    tick();
+}
 
 function setCurrentYear() {
     const yearEl = document.getElementById('current-year');
