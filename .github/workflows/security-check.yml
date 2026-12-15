@@ -1,0 +1,25 @@
+name: Sicherheitscheck
+
+# Schlägt fehl, wenn Server-only Dateien (Zugangsdaten!) im Repo landen.
+# Das Deploy-Script am Server (deploy/ludari-deploy.sh) macht denselben Check nochmal.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keine Zugangsdaten im Repo
+        run: |
+          bad=$(git ls-files | grep -E '^(php|cache|stats)/|(^|/)\.env$|config\.local\.php$|\.(pem|key)$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Diese Dateien dürfen nicht im Repo sein (Zugangsdaten?):"
+            echo "$bad"
+            exit 1
+          fi
+          echo "Alles sauber ✅"
