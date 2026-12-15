@@ -2859,3 +2859,33 @@ body.stats-page { --accent-green: var(--accent-pink); }
     .admin-tiles { grid-template-columns: 1fr; }
     .admin-bar-row { grid-template-columns: 110px 1fr 32px; }
 }
+
+/* Admin: User-Verwaltung */
+.admin-search {
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(0, 0, 0, 0.35);
+    color: var(--text-main);
+    font: inherit;
+}
+.admin-select {
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #15151c;
+    color: var(--text-main);
+    font: inherit;
+    font-size: 14px;
+    color-scheme: dark;
+}
+.admin-user-actions { flex-wrap: wrap; justify-content: flex-end; max-width: 380px; }
+.admin-user-meta { display: block; margin-top: 4px; }
+.admin-user-downloads { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: rgba(0, 0, 0, 0.25); font-size: 14px; }
+.admin-user-downloads p { margin: 2px 0; color: var(--text-muted); }
+.admin-user.is-banned { opacity: 0.65; }
+.admin-badge.is-danger { background: rgba(255, 80, 80, 0.2); }
+@media (max-width: 700px) { .admin-user-actions { justify-content: flex-start; max-width: none; } }

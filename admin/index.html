@@ -13,7 +13,7 @@
     <meta property="og:url" content="https://ludari.at">
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="/fonts/fonts.css?v=20261216b" />
-    <link rel="stylesheet" href="/styles.css?v=20261217b">
+    <link rel="stylesheet" href="/styles.css?v=20261217c">
     <link rel="icon" type="image/x-icon" href="/media/favicon.ico">
 </head>
 <body class="about-page admin-page">
@@ -48,6 +48,7 @@
             <button type="button" role="tab" data-tab="countdown" data-roles="admin">⏳ Countdown</button>
             <button type="button" role="tab" data-tab="news" data-roles="team admin">📰 News</button>
             <button type="button" role="tab" data-tab="downloads" data-roles="admin">📊 Downloads</button>
+            <button type="button" role="tab" data-tab="users" data-roles="admin">👥 User</button>
         </nav>
 
         <div class="admin-tab" id="tab-countdown" hidden>
@@ -108,6 +109,12 @@
             <h2>Letzte Downloads</h2>
             <div class="admin-table-wrap"><table class="admin-table" id="dl-recent"></table></div>
         </div>
+        <div class="admin-tab" id="tab-users" hidden>
+            <h2>User</h2>
+            <p class="admin-help">Eine Rolle, die du hier setzt, überschreibt später der Discord-Team-Sync nicht. Wer niemals rein soll: sperren statt löschen, denn gelöschte User können sich einfach neu anmelden.</p>
+            <input type="search" id="user-search" class="admin-search" placeholder="Suchen nach Name, Discord oder Minecraft…">
+            <div id="user-list" class="admin-list"></div>
+        </div>
     </section>
 </main>
 <div id="admin-toast" class="login-notice" role="status" hidden></div>
@@ -118,8 +125,8 @@
         <a href="/impressum/datenschutz.html">Datenschutz</a>
     </div>
 </footer>
-<script src="/auth.js?v=20261217b" defer></script>
-<script src="/script.js?v=20261217b" defer></script>
-<script src="/admin/admin.js?v=20261217b" defer></script>
+<script src="/auth.js?v=20261217c" defer></script>
+<script src="/script.js?v=20261217c" defer></script>
+<script src="/admin/admin.js?v=20261217c" defer></script>
 </body>
 </html>

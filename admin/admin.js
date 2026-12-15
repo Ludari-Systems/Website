@@ -60,6 +60,7 @@
             if (name === "downloads") loadStats();
             if (name === "news") loadNews();
             if (name === "countdown") loadSettings();
+            if (name === "users") loadUsers();
             history.replaceState(null, "", "#" + name);
         };
         allowed.forEach((b) => b.addEventListener("click", () => show(b.dataset.tab)));
@@ -242,6 +243,118 @@
         } catch (e) { toast(e.message, true); }
     }
 
+
+    // ---------- User ----------
+    const ROLE_LABELS = { user: "User", team: "Team", admin: "Admin" };
+    let usersCache = [];
+    let myId = 0;
+
+    function confirmButton(label, armedLabel, onConfirm, extraClass) {
+        const b = el("button", { type: "button", class: "btn btn-ghost btn-small" + (extraClass ? " " + extraClass : "") }, label);
+        b.addEventListener("click", async () => {
+            if (b.dataset.armed !== "1") {
+                b.dataset.armed = "1";
+                b.textContent = armedLabel;
+                setTimeout(() => { b.dataset.armed = ""; b.textContent = label; }, 4000);
+                return;
+            }
+            b.disabled = true;
+            await onConfirm();
+            b.disabled = false;
+        });
+        return b;
+    }
+
+    async function userAction(body, okText) {
+        try {
+            const data = await api("/api/admin/users.php", body);
+            myId = data.me;
+            renderUsers(data.users);
+            toast(okText);
+        } catch (e) { toast(e.message, true); }
+    }
+
+    function renderUsers(list) {
+        usersCache = list;
+        const q = ($("#user-search").value || "").trim().toLowerCase();
+        const wrap = $("#user-list");
+        wrap.replaceChildren();
+        const shown = list.filter((u) => !q || [u.display_name, u.discord_name, u.minecraft_name, u.discord_id]
+            .some((v) => v && String(v).toLowerCase().includes(q)));
+        if (!shown.length) {
+            wrap.append(el("p", { class: "admin-help" }, q ? "Niemand gefunden." : "Noch keine User."));
+            return;
+        }
+        shown.forEach((u) => {
+            const self = Number(u.id) === myId;
+            const banned = String(u.is_banned) === "1";
+            const row = el("div", { class: "admin-item admin-user" + (banned ? " is-banned" : "") });
+            const main = el("div", { class: "admin-item-main" });
+            const head = el("div", { class: "admin-item-head" });
+            head.append(el("strong", {}, u.display_name || u.discord_name));
+            head.append(el("small", {}, "@" + u.discord_name));
+            if (self) head.append(el("span", { class: "admin-badge" }, "du"));
+            if (banned) head.append(el("span", { class: "admin-badge is-danger" }, "gesperrt"));
+            main.append(head);
+            const meta = [
+                "⛏️ " + (u.minecraft_name || "kein MC-Account"),
+                "⬇️ " + u.downloads + " Downloads",
+                "Dabei seit " + fmtDateTime(u.created_at),
+                "Zuletzt da " + fmtDateTime(u.last_login_at),
+            ];
+            main.append(el("small", { class: "admin-user-meta" }, meta.join(" · ")));
+
+            const dlBox = el("div", { class: "admin-user-downloads", hidden: "" });
+            main.append(dlBox);
+
+            const actions = el("div", { class: "admin-item-actions admin-user-actions" });
+            const roleSel = el("select", { class: "admin-select", "aria-label": "Rolle von " + u.discord_name });
+            Object.entries(ROLE_LABELS).forEach(([value, label]) => {
+                const o = el("option", { value }, label);
+                if (u.role === value) o.selected = true;
+                roleSel.append(o);
+            });
+            if (self) roleSel.disabled = true;
+            roleSel.addEventListener("change", () => userAction({ action: "set_role", id: Number(u.id), role: roleSel.value }, "Rolle geändert ✅"));
+            actions.append(roleSel);
+
+            const dlBtn = el("button", { type: "button", class: "btn btn-ghost btn-small" }, "Downloads");
+            dlBtn.addEventListener("click", async () => {
+                if (!dlBox.hidden) { dlBox.hidden = true; return; }
+                try {
+                    const data = await api("/api/admin/users.php?id=" + encodeURIComponent(u.id));
+                    dlBox.replaceChildren();
+                    if (!data.downloads.length) dlBox.append(el("p", {}, "Noch nichts geladen."));
+                    data.downloads.forEach((d) => dlBox.append(el("p", {}, fmtDateTime(d.download_time) + " · " + d.map_name)));
+                    dlBox.hidden = false;
+                } catch (e) { toast(e.message, true); }
+            });
+            actions.append(dlBtn);
+
+            if (!self) {
+                actions.append(banned
+                    ? confirmButton("Entsperren", "Wirklich entsperren?", () => userAction({ action: "unban", id: Number(u.id) }, "Entsperrt ✅"))
+                    : confirmButton("Sperren", "Wirklich sperren?", () => userAction({ action: "ban", id: Number(u.id) }, "Gesperrt 🔒"), "is-danger"));
+            }
+            if (u.minecraft_name) {
+                actions.append(confirmButton("MC lösen", "Wirklich lösen?", () => userAction({ action: "unlink_mc", id: Number(u.id) }, "Minecraft-Verknüpfung gelöst ✅")));
+            }
+            if (!self) {
+                actions.append(confirmButton("Löschen", "Wirklich löschen?", () => userAction({ action: "delete", id: Number(u.id) }, "User gelöscht 🗑️"), "is-danger"));
+            }
+            row.append(main, actions);
+            wrap.append(row);
+        });
+    }
+
+    async function loadUsers() {
+        try {
+            const data = await api("/api/admin/users.php");
+            myId = data.me;
+            renderUsers(data.users);
+        } catch (e) { toast(e.message, true); }
+    }
+
     // ---------- Start ----------
     document.addEventListener("DOMContentLoaded", async () => {
         const status = $("#admin-status");
@@ -262,6 +375,7 @@
         $("#countdown-clear").addEventListener("click", () => saveSettings(true));
         $("#form-news").addEventListener("submit", saveNews);
         $("#news-cancel").addEventListener("click", resetNewsForm);
+        $("#user-search").addEventListener("input", () => renderUsers(usersCache));
         resetNewsForm();
         setupTabs(role);
     });
