@@ -15,6 +15,7 @@ PHP-Endpoints für den Login mit Discord und die Map-Downloads mit Account.
 | `admin/settings.php` | Countdown/Hype-Texte lesen und speichern (nur Admin) |
 | `admin/news.php` | News anlegen, bearbeiten, löschen (Team + Admin) |
 | `admin/stats.php` | Download-Statistik (nur Admin) |
+| `admin/users.php` | User-Verwaltung: Rolle, sperren, MC lösen, löschen, Downloads pro User (nur Admin) |
 | `lib/bootstrap.php` | Gemeinsame Helfer (Config, DB, Session, CSRF) |
 | `config.sample.php` | Vorlage für `/etc/ludari/config.php` |
 
