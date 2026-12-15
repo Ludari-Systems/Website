@@ -13,7 +13,7 @@
     <meta property="og:url" content="https://ludari.at">
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="/fonts/fonts.css?v=20261218b" />
-    <link rel="stylesheet" href="/styles.css?v=20261219a">
+    <link rel="stylesheet" href="/styles.css?v=20261219b">
     <link rel="icon" type="image/x-icon" href="/media/favicon.ico">
     <script src="/i18n.js?v=20261219a"></script>
 </head>
@@ -68,6 +68,18 @@
                 <label>Text, wenn der Countdown abgelaufen ist
                     <input type="text" name="hype_done_text" maxlength="120" placeholder="ONLINE! Join NOW!">
                 </label>
+                <fieldset class="admin-en">
+                    <legend>🇬🇧 Englische Version <small>(optional, leer = deutscher Text wird gezeigt)</small></legend>
+                    <label>Überschrift (EN)
+                        <input type="text" name="hype_title_en" maxlength="120" placeholder="Something big is coming">
+                    </label>
+                    <label>Hinweistext (EN)
+                        <textarea name="hype_hint_en" maxlength="300" rows="2"></textarea>
+                    </label>
+                    <label>Text nach Ablauf (EN)
+                        <input type="text" name="hype_done_text_en" maxlength="120" placeholder="ONLINE! Join NOW!">
+                    </label>
+                </fieldset>
                 <div class="admin-actions">
                     <button type="submit" class="btn btn-primary">Speichern</button>
                     <button type="button" class="btn btn-ghost" id="countdown-clear">Datum entfernen (Standby)</button>
@@ -88,6 +100,16 @@
                 <label>Text <small>(Links so: [Text](https://…))</small>
                     <textarea name="body" maxlength="2000" rows="4" required></textarea>
                 </label>
+                <fieldset class="admin-en">
+                    <legend>🇬🇧 Englische Version <small>(optional, leer = deutscher Text wird gezeigt)</small></legend>
+                    <p class="admin-help" id="news-en-missing" hidden>⚠️ Am Server fehlt noch das SQL-Update für englische News. Bis dahin bitte leer lassen.</p>
+                    <label>Titel (EN)
+                        <input type="text" name="title_en" maxlength="120">
+                    </label>
+                    <label>Text (EN) <small>(Links so: [Text](https://…))</small>
+                        <textarea name="body_en" maxlength="2000" rows="4"></textarea>
+                    </label>
+                </fieldset>
                 <div class="admin-checks">
                     <label><input type="checkbox" name="is_visible" checked> Sichtbar</label>
                     <label><input type="checkbox" name="is_pinned"> Oben anpinnen</label>
@@ -127,7 +149,7 @@
     </div>
 </footer>
 <script src="/auth.js?v=20261219a" defer></script>
-<script src="/script.js?v=20261219a" defer></script>
-<script src="/admin/admin.js?v=20261217c" defer></script>
+<script src="/script.js?v=20261219b" defer></script>
+<script src="/admin/admin.js?v=20261219b" defer></script>
 </body>
 </html>

@@ -58,6 +58,12 @@ function newsBodyToNodes(text) {
     return frag;
 }
 
+// Bei Englisch die EN-Fassung aus dem Admin-Panel nehmen, sonst Deutsch
+function pickLang(obj, key) {
+    const en = window.ludariI18n && window.ludariI18n.lang === 'en' ? obj[key + '_en'] : null;
+    return en && String(en).trim() ? en : obj[key];
+}
+
 function renderHomeNews(items) {
     const wrap = document.querySelector('.home-news');
     if (!wrap) return;
@@ -74,9 +80,9 @@ function renderHomeNews(items) {
         time.append(span);
         const body = document.createElement('div');
         const h3 = document.createElement('h3');
-        h3.textContent = (item.pinned ? '📌 ' : '') + item.title;
+        h3.textContent = (item.pinned ? '📌 ' : '') + pickLang(item, 'title');
         const p = document.createElement('p');
-        p.append(newsBodyToNodes(String(item.body)));
+        p.append(newsBodyToNodes(String(pickLang(item, 'body'))));
         body.append(h3, p);
         article.append(time, body);
         wrap.append(article);
@@ -85,6 +91,11 @@ function renderHomeNews(items) {
 
 function startHypeCountdown(cfg) {
     cfg = cfg || {};
+    cfg = Object.assign({}, cfg, {
+        title: pickLang(cfg, 'title'),
+        hint: pickLang(cfg, 'hint'),
+        done_text: pickLang(cfg, 'done_text'),
+    });
     const hypePanel = document.querySelector('.hype-panel');
     const titleEl = document.querySelector('.glitch-text');
     const hintEl = document.querySelector('.hype-hint');

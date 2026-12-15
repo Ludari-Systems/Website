@@ -78,6 +78,9 @@
             f.hype_title.value = settings.hype_title || "";
             f.hype_hint.value = settings.hype_hint || "";
             f.hype_done_text.value = settings.hype_done_text || "";
+            f.hype_title_en.value = settings.hype_title_en || "";
+            f.hype_hint_en.value = settings.hype_hint_en || "";
+            f.hype_done_text_en.value = settings.hype_done_text_en || "";
         } catch (e) { toast(e.message, true); }
     }
 
@@ -90,6 +93,9 @@
                 hype_title: f.hype_title.value,
                 hype_hint: f.hype_hint.value,
                 hype_done_text: f.hype_done_text.value,
+                hype_title_en: f.hype_title_en.value,
+                hype_hint_en: f.hype_hint_en.value,
+                hype_done_text_en: f.hype_done_text_en.value,
             });
             toast(clearDate ? "Countdown entfernt, Startseite zeigt Standby ✅" : "Gespeichert ✅ (Startseite in ~1 Min aktuell)");
         } catch (e) { toast(e.message, true); }
@@ -111,6 +117,8 @@
         f.id.value = item.id;
         f.title.value = item.title;
         f.body.value = item.body;
+        f.title_en.value = item.title_en || "";
+        f.body_en.value = item.body_en || "";
         f.published_at.value = item.published_at;
         f.is_visible.checked = item.is_visible === 1 || item.is_visible === "1";
         f.is_pinned.checked = item.is_pinned === 1 || item.is_pinned === "1";
@@ -134,6 +142,7 @@
             head.append(el("strong", {}, item.title));
             if (String(item.is_pinned) === "1") head.append(el("span", { class: "admin-badge" }, "📌 angepinnt"));
             if (String(item.is_visible) !== "1") head.append(el("span", { class: "admin-badge is-muted" }, "versteckt"));
+            if (item.title_en || item.body_en) head.append(el("span", { class: "admin-badge" }, "🇬🇧 EN"));
             main.append(head);
             main.append(el("small", {}, fmtDate(item.published_at) + (item.author ? " · " + item.author : "")));
             main.append(el("p", {}, item.body));
@@ -163,7 +172,12 @@
     }
 
     async function loadNews() {
-        try { renderNews((await api("/api/admin/news.php")).news); } catch (e) { toast(e.message, true); }
+        try {
+            const data = await api("/api/admin/news.php");
+            const missing = $("#news-en-missing");
+            if (missing) missing.hidden = data.en_ready !== false;
+            renderNews(data.news);
+        } catch (e) { toast(e.message, true); }
     }
 
     async function saveNews(event) {
@@ -176,6 +190,8 @@
                 id: isEdit ? Number(f.id.value) : undefined,
                 title: f.title.value,
                 body: f.body.value,
+                title_en: f.title_en.value,
+                body_en: f.body_en.value,
                 published_at: f.published_at.value,
                 is_visible: f.is_visible.checked,
                 is_pinned: f.is_pinned.checked,

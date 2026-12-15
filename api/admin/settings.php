@@ -22,6 +22,9 @@ $values = [
     'hype_title' => mb_substr(trim((string) ($in['hype_title'] ?? '')), 0, 120),
     'hype_hint' => mb_substr(trim((string) ($in['hype_hint'] ?? '')), 0, 300),
     'hype_done_text' => mb_substr(trim((string) ($in['hype_done_text'] ?? '')), 0, 120),
+    'hype_title_en' => mb_substr(trim((string) ($in['hype_title_en'] ?? '')), 0, 120),
+    'hype_hint_en' => mb_substr(trim((string) ($in['hype_hint_en'] ?? '')), 0, 300),
+    'hype_done_text_en' => mb_substr(trim((string) ($in['hype_done_text_en'] ?? '')), 0, 120),
 ];
 
 $stmt = ludari_db()->prepare(
