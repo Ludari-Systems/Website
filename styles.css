@@ -2554,3 +2554,83 @@ body.index-page::before { display: none; }
     .home .hype-panel { text-align: left; }
     .btn { padding: 14px 18px; font-size: 16px; }
 }
+
+/* ==========================================================================
+   Stats-Seite ans Redesign angleichen: Pink statt Grün, ruhigere Kacheln
+   ========================================================================== */
+
+body.stats-page { --accent-green: var(--accent-pink); }
+
+.page-hero {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 20px 8px;
+}
+
+.page-hero h1 {
+    margin: 6px 0 8px;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.page-hero p { max-width: 620px; color: var(--text-muted); }
+
+.stats-page .glass-panel > h2,
+.stats-page .news-panel > h2 { text-align: left; font-size: 24px; }
+
+.stats-page .news-panel > p,
+.stats-page .team-panel > p { text-align: left; margin-bottom: 18px; }
+
+.stats-page .team-panel,
+.stats-page .news-panel,
+.stats-page .main-dashboard { text-align: left; }
+
+.stats-page .mc-widget-header h3 { color: var(--text-main); }
+
+.stats-kpi-box,
+.player-stat-box {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+.stats-kpi-box.green-accent .stats-kpi-value,
+.stats-kpi-box.pink-accent .stats-kpi-value,
+.stats-kpi-value { color: var(--text-main); }
+
+.stats-lb-card-header h3,
+.stats-lb-card.green-card .stats-lb-card-header h3,
+.fav-column h3,
+.fav-column.green-fav h3 { color: var(--text-main); }
+
+.stats-event-item { border-left-color: var(--accent-pink); }
+.stats-event-item.death-event { border-left-color: #f87171; }
+
+.funfact-panel { border-left-color: var(--accent-pink); }
+
+.stats-search-input {
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.stats-search-input:focus { border-color: var(--accent-pink); outline: none; }
+
+@media (max-width: 600px) {
+    .page-hero { padding: 36px 20px 0; }
+}
+
+.page-hero { text-align: left; }
+.stats-kpi-box.green-accent,
+.stats-kpi-box.pink-accent { border-top-color: var(--line); }
+.stats-page .online-chips-wrap { justify-content: flex-start; }
+
+@media (max-width: 600px) {
+    .stats-page .stats-top-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stats-page .stats-kpi-box { padding: 16px 10px; }
+    .stats-page .stats-kpi-value { font-size: 26px; }
+    .stats-page .stats-kpi-label { font-size: 10.5px; }
+}

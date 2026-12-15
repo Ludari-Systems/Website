@@ -24,26 +24,18 @@
             <li><a href="/regeln.html">Regeln</a></li>
             <li><a href="/ludwin.html">Ludwin Bot</a></li>
             <li><a href="/partner.html">Partner</a></li>
-            <li><a href="/stats/">Stats</a></li>
+            <li><a href="/stats/" aria-current="page">Stats</a></li>
         </ul>
     </nav>
     <a class="nav-cta" href="https://discord.ludari.at" target="_blank" rel="noopener">Discord joinen</a>
     <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-menu">☰</button>
 </div>
 
-<header>
-    <a href="/">
-        <img src="/media/header.png" alt="Ludari Header" class="header-image">
-    </a>
+<header class="page-hero">
+    <div class="eyebrow">Ludari Attack 2</div>
+    <h1 id="page-top-title">Live-Statistiken 📊</h1>
+    <p>Spielerzahlen, Bestenlisten und alles, was gerade auf dem Server passiert.</p>
 </header>
-
-<div class="welcome-message">
-    <div class="glass-panel text-box" style="display: inline-block; padding: 15px 30px; margin-bottom: 10px;">
-        <h2 id="page-top-title" style="font-size: 20px; font-weight: 500; letter-spacing: 2px;">
-            📊 LUDARI ATTACK 2 — LIVE SERVER STATISTIKEN
-        </h2>
-    </div>
-</div>
 
 <div class="dashboard-wrapper" id="overview-view">
 
@@ -61,7 +53,7 @@
         <div class="mc-widget-header" style="margin-bottom: 20px;">
             <div style="display: flex; align-items: center; gap: 10px;">
                 <img src="/media/favicon.ico" alt="Icon" class="mc-favicon">
-                <h3 style="margin: 0; color: var(--accent-green); font-size: 22px;">Live Übersicht</h3>
+                <h3 style="margin: 0; font-size: 22px;">Live-Übersicht</h3>
             </div>
             <div class="mc-status-badge">
                 <div id="stats-status-dot" class="status-dot" style="background-color: #4ade80; box-shadow: 0 0 12px rgba(74, 222, 128, 0.8);"></div>
@@ -123,7 +115,7 @@
 
     <div class="glass-panel news-panel" style="padding: 30px 25px;">
         <h2 style="margin-bottom: 5px;">⚡ Letzte Server-Events</h2>
-        <p style="color: var(--text-muted); font-size: 14px; text-align: center;">Die aktuellsten Fortschritte, Challenges und Tode.</p>
+        <p style="color: var(--text-muted); font-size: 14px;">Die aktuellsten Fortschritte, Challenges und Tode.</p>
         <div class="stats-events-grid" id="events-grid"></div>
     </div>
 
@@ -160,7 +152,7 @@
         </div>
         <div class="player-main-stats-grid" id="prof-main-stats-grid"></div>
 
-        <h3 style="margin: 35px 0 10px 0; font-size: 18px; color: var(--accent-pink); text-transform: uppercase; letter-spacing: 1px;">
+        <h3 class="eyebrow" style="margin: 35px 0 12px 0; font-size: 13px;">
             🔢 Noch mehr Zahlen
         </h3>
         <div class="player-more-stats-grid" id="prof-more-stats-grid"></div>
@@ -176,7 +168,7 @@
 
     <div class="glass-panel news-panel" style="padding: 30px 25px;">
         <h2 style="margin-bottom: 5px;">⚡ Zuletzt passiert</h2>
-        <p style="color: var(--text-muted); font-size: 14px; text-align: center;">Die letzten Fortschritte und Tode dieses Spielers.</p>
+        <p style="color: var(--text-muted); font-size: 14px;">Die letzten Fortschritte und Tode dieses Spielers.</p>
         <div class="stats-events-grid" id="prof-events-grid"></div>
     </div>
 
@@ -361,12 +353,12 @@ function updateActiveView() {
     if (selectedPlayer && latestStatsData) {
         overviewEl.style.display = 'none';
         profileEl.style.display = 'flex';
-        topTitle.textContent = `👤 SPIELERPROFIL — ${selectedPlayer.toUpperCase()}`;
+        topTitle.textContent = `Spielerprofil: ${selectedPlayer} 👤`;
         renderPlayerProfile(selectedPlayer, latestStatsData);
     } else {
         overviewEl.style.display = 'flex';
         profileEl.style.display = 'none';
-        topTitle.textContent = '📊 LUDARI ATTACK 2 — LIVE SERVER STATISTIKEN';
+        topTitle.textContent = 'Live-Statistiken 📊';
     }
 }
 
