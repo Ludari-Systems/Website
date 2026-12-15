@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ludari.at</title>
     <meta property="og:title" content="Ludari Website">
-    <meta property="og:description" content="Tauche ein in die Welt von Ludari! Erlebe Abenteuer, baue gigantische Strukturen und werde Teil unserer Community.">
+    <meta property="og:description" content="Ludari - Tauche ein in eine Welt voller Fantasie - Ludari.at">
     <meta property="og:image" content="https://ludari.at/media/header.png">
     <meta property="og:url" content="https://ludari.at">
     <meta property="og:type" content="website">
@@ -14,7 +14,6 @@
     <link rel="icon" type="image/png" href="media/favicon.ico">
 </head>
 <body class="about-page">
-
 <div class="menu-container">
     <div class="hamburger" onclick="toggleMenu()">☰</div>
     <nav class="menu">
@@ -23,37 +22,37 @@
             <li><a href="about.html">Über den Server</a></li>
             <li><a href="regeln.html">Regeln</a></li>
             <li><a href="partner.html">Partner</a></li>
+			<li><a href="ludwin.html">Ludwin Showcase</a></li>
+			<li><a href="/stats/">Server Stats</a></li>
         </ul>
     </nav>
 </div>
-
 <header>
     <a href="/">
         <img src="media/header.png" alt="Ludari Header" class="header-image">
     </a>
 </header>
-
-<div class="container-background">
-    <h2>Was ist Ludari?</h2>
-    <p>Ludari ist ein einzigartiger Minecraft-Server aus Österreich, der sich auf Abenteuer, Community und Spaß konzentriert. Unser Server bietet eine Vielzahl von Features, darunter:</p>
-    <ul>
-        <li>Survival Multiplayer Server - SMP Server</li>
-        <li>Gigantische Bauprojekte</li>
-        <li>Ludari Attack</li>
-        <li>Aktive und freundliche Community</li>
-    </ul>
-    <h3>Unsere Mission</h3>
-    <p>Ludari dient dazu gemeinsam mit Freunden auf einem Server zusammenzukommen oder neue Freunde zu finden.</p>
-</div>
-
-<div class="ludari-maps-section">
-    <h2>Ludari Server Maps</h2>
-    <p>Hier findest du vergangene Server-Maps von Ludari zum Download. Tauche ein in die Geschichte unserer Welten!</p>
-    <div id="ludariMapDownloads" class="ludari-map-downloads-list">
-        <p>Lade unsere alten Server-Maps herunter und erkunde vergangene Abenteuer!</p>
+<div class="dashboard-wrapper">
+    <div class="glass-panel main-dashboard">
+        <h2>Was ist Ludari?</h2>
+        <p>Ludari ist ein einzigartiger Minecraft-Server aus Österreich, der sich auf Abenteuer, Community und Spaß konzentriert. Unser Server bietet eine Vielzahl von Features, darunter:</p>
+        <div class="quick-links" style="border: none; margin-bottom: 20px;">
+            <a href="#">Survival Multiplayer Server - SMP Server</a>
+            <a href="#">Gigantische Bauprojekte</a>
+            <a href="#">Ludari Attack</a>
+            <a href="#">Aktive und freundliche Community</a>
+        </div>
+        <h3>Unsere Mission</h3>
+        <p>Ludari dient dazu gemeinsam mit Freunden auf einem Server zusammenzukommen oder neue Freunde zu finden.</p>
+    </div>
+    <div class="glass-panel ludari-maps-section">
+        <h2>Ludari Server Maps</h2>
+        <p>Hier findest du vergangene Server-Maps von Ludari zum Download. Tauche ein in die Geschichte unserer Welten!</p>
+        <div id="ludariMapDownloads" class="ludari-map-downloads-list">
+            <p>Lade unsere alten Server-Maps herunter und erkunde vergangene Abenteuer!</p>
+        </div>
     </div>
 </div>
-
 <div id="ludariEmailModal" class="ludari-modal-overlay">
     <div class="ludari-modal-content">
         <span class="ludari-modal-close" onclick="closeLudariEmailModal()">&times;</span>
@@ -64,9 +63,6 @@
         <p id="ludariEmailMessage" class="ludari-message-text"></p>
     </div>
 </div>
-
-<br><br>
-
 <footer>
     <div class="footer-content">
         <div class="footer-left">
@@ -76,7 +72,6 @@
         </div>
     </div>
 </footer>
-
 <script src="script.js" defer></script>
 </body>
 </html>
