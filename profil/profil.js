@@ -155,16 +155,42 @@
                 note("Für " + mc.name + " gibt's noch keine Stats. Einfach mal auf dem Server spielen 😉");
                 return;
             }
+            const tr = (text) => (window.ludariI18n ? window.ludariI18n.t(text) : text);
             stats.forEach((st, i) => {
                 const box = document.createElement("div");
-                box.className = "player-stat-box" + (i % 2 === 1 ? " pink-top" : "");
+                box.className = "player-stat-box profile-stat" + (i % 2 === 1 ? " pink-top" : "");
+                // "💎 Diamantenbank" -> Icon + Label getrennt, damit nichts komisch umbricht
+                const fullTitle = String(tr(st.title) || "");
+                const m = fullTitle.match(/^(\S+)\s+(.+)$/);
+                const hasIcon = m && !/[A-Za-zÄÖÜäöüß0-9]/.test(m[1]);
+                const icon = document.createElement("span");
+                icon.className = "profile-stat-icon";
+                icon.setAttribute("aria-hidden", "true");
+                icon.textContent = hasIcon ? m[1] : "📊";
                 const title = document.createElement("span");
                 title.className = "player-stat-title";
-                title.textContent = st.title;
+                title.textContent = hasIcon ? m[2] : fullTitle;
+                title.title = title.textContent;
+                // "4.618 Herzen" -> Zahl groß, Einheit klein daneben
                 const val = document.createElement("span");
                 val.className = "player-stat-val";
-                val.textContent = st.value;
-                box.append(title, val);
+                const raw = String(st.value == null ? "" : st.value).trim();
+                const vm = raw.match(/^([\d.,]+)\s+(\S.*)$/);
+                if (vm) {
+                    const unit = document.createElement("small");
+                    unit.className = "profile-stat-unit";
+                    unit.textContent = vm[2];
+                    val.append(vm[1] + " ", unit);
+                } else {
+                    val.textContent = raw;
+                }
+                box.append(icon, title, val);
+                if (st.rankText) {
+                    const rank = document.createElement("span");
+                    rank.className = "player-stat-rank";
+                    rank.textContent = st.rankText;
+                    box.append(rank);
+                }
                 grid.append(box);
             });
         } catch (e) {
