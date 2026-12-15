@@ -1976,3 +1976,46 @@ footer {
         scroll-behavior: auto !important;
     }
 }
+
+/* Impressum & Datenschutz */
+body.legal-page { --page-bg: url('media/main.png'); }
+
+.legal-title {
+    margin-top: 10px;
+    font-size: 34px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.legal-content {
+    margin: 10px auto 60px;
+    gap: 18px;
+}
+
+.legal-content section {
+    background: var(--glass-bg);
+    backdrop-filter: var(--blur-effect);
+    -webkit-backdrop-filter: var(--blur-effect);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    padding: 28px 30px;
+}
+
+.legal-content section:hover {
+    transform: none;
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+}
+
+.legal-content section p,
+.legal-content section li {
+    color: #d2d2da;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+    .legal-title { font-size: 26px; }
+    .legal-content { padding: 0 14px; }
+    .legal-content section { padding: 20px 18px; }
+    .legal-content section h2 { font-size: 19px; }
+}
