@@ -3202,3 +3202,4 @@ summary h3 .rule-new { margin: 0 0 0 8px; }
 }
 .profile-msg:empty { display: none; }
 .profile-downloads li:last-child { border-bottom: 0; }
+#profile-app [hidden] { display: none !important; }
