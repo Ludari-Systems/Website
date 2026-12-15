@@ -3340,3 +3340,16 @@ html.i18n-pending body { visibility: hidden; }
     color: var(--text-main);
     font-size: 15px;
 }
+
+/* Admin-Panel: englische Felder */
+.admin-en {
+    display: grid;
+    gap: 14px;
+    margin: 4px 0 0;
+    padding: 14px 16px 16px;
+    border: 2px dashed rgba(239, 100, 236, 0.35);
+    border-radius: 0;
+}
+.admin-en legend { padding: 0 6px; font-weight: 700; font-size: 15px; }
+.admin-en legend small { color: var(--text-muted); font-weight: 400; }
+.admin-actions [hidden] { display: none; }

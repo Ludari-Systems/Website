@@ -268,7 +268,24 @@ function ludari_vienna_iso(?string $local): ?string
     return $dt ? $dt->format(DATE_ATOM) : null;
 }
 
-const LUDARI_HYPE_KEYS = ['countdown_target', 'hype_title', 'hype_hint', 'hype_done_text'];
+const LUDARI_HYPE_KEYS = [
+    'countdown_target', 'hype_title', 'hype_hint', 'hype_done_text',
+    'hype_title_en', 'hype_hint_en', 'hype_done_text_en',
+];
+
+// Gibt es die englischen News-Spalten schon? (kommen per SQL-Update dazu)
+function ludari_news_has_en(): bool
+{
+    static $has = null;
+    if ($has === null) {
+        try {
+            $has = (bool) ludari_db()->query("SHOW COLUMNS FROM news LIKE 'title_en'")->fetch();
+        } catch (Throwable $e) {
+            $has = false;
+        }
+    }
+    return $has;
+}
 
 function ludari_settings(array $keys): array
 {
