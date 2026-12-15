@@ -146,9 +146,12 @@ function typeText() {
     const typingTextElement = document.getElementById("typing-text");
     if (!typingTextElement) return;
 
+    // Bei Englisch den übersetzten Satz tippen
+    const text = window.ludariI18n ? window.ludariI18n.t(typingText) : typingText;
+
     function step() {
-        if (typeIndex < typingText.length) {
-            typingTextElement.textContent += typingText.charAt(typeIndex);
+        if (typeIndex < text.length) {
+            typingTextElement.textContent += text.charAt(typeIndex);
             typeIndex++;
             setTimeout(step, 50);
         }
