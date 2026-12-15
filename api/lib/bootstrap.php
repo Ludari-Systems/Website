@@ -174,29 +174,52 @@ function ludari_avatar_url(array $user): ?string
         $user['discord_id'], rawurlencode($user['avatar_hash']), $ext);
 }
 
-// Kleiner HTTP-Client für die Discord-API (curl)
+// Kleiner HTTP-Client für die Discord-API. Nutzt curl, wenn installiert,
+// sonst die eingebauten PHP-Streams (kein Zusatzpaket nötig).
 function ludari_http(string $method, string $url, array $headers = [], ?array $form = null): array
 {
-    $ch = curl_init($url);
-    $opts = [
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT => 10,
-        CURLOPT_HTTPHEADER => array_merge(['Accept: application/json', 'User-Agent: LudariWebsite (https://ludari.at, 1.0)'], $headers),
-        CURLOPT_CUSTOMREQUEST => $method,
-    ];
-    if ($form !== null) {
-        $opts[CURLOPT_POSTFIELDS] = http_build_query($form);
+    $headers = array_merge(['Accept: application/json', 'User-Agent: LudariWebsite (https://ludari.at, 1.0)'], $headers);
+    $payload = $form === null ? null : http_build_query($form);
+
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        $opts = [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 10,
+            CURLOPT_HTTPHEADER => $headers,
+            CURLOPT_CUSTOMREQUEST => $method,
+        ];
+        if ($payload !== null) {
+            $opts[CURLOPT_POSTFIELDS] = $payload;
+        }
+        curl_setopt_array($ch, $opts);
+        $body = curl_exec($ch);
+        $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        $error = curl_error($ch);
+        curl_close($ch);
+    } else {
+        $context = stream_context_create(['http' => [
+            'method' => $method,
+            'header' => implode("\r\n", $headers),
+            'content' => $payload ?? '',
+            'timeout' => 10,
+            'ignore_errors' => true, // auch bei 4xx den Body lesen
+        ]]);
+        $body = @file_get_contents($url, false, $context);
+        $status = 0;
+        foreach ($http_response_header ?? [] as $line) {
+            if (preg_match('#^HTTP/\S+\s+(\d{3})#', $line, $m)) {
+                $status = (int) $m[1]; // letzte Statuszeile zählt (nach Redirects)
+            }
+        }
+        $error = $body === false ? (error_get_last()['message'] ?? 'unbekannt') : '';
     }
-    curl_setopt_array($ch, $opts);
-    $body = curl_exec($ch);
-    $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-    $error = curl_error($ch);
-    curl_close($ch);
+
     if ($body === false) {
         error_log("Ludari: HTTP-Fehler bei $url: $error");
         return [0, null];
     }
-    return [$status, json_decode($body, true)];
+    return [$status, json_decode((string) $body, true)];
 }
 
 function ludari_discord_api(): string
