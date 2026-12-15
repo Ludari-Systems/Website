@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0f0f13">
-    <meta name="description" content="Was ist Ludari? Infos zum Minecraft-Server, unserer Mission und alte Server-Maps zum Download.">
+    <meta name="description" content="Was ist Ludari? Infos zum Minecraft-Server und unserer Mission.">
     <title>Über den Server | Ludari.at</title>
     <meta property="og:title" content="Ludari Website">
     <meta property="og:description" content="Ludari - Tauche ein in eine Welt voller Fantasie - Ludari.at">
@@ -12,7 +12,7 @@
     <meta property="og:url" content="https://ludari.at">
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="/fonts/fonts.css?v=20261216b" />
-    <link rel="stylesheet" href="/styles.css?v=20261216c">
+    <link rel="stylesheet" href="/styles.css?v=20261217a">
     <link rel="icon" type="image/x-icon" href="/media/favicon.ico">
 </head>
 <body class="about-page">
@@ -25,9 +25,11 @@
             <li><a href="/regeln.html">Regeln</a></li>
             <li><a href="/ludwin.html">Ludwin Bot</a></li>
             <li><a href="/partner.html">Partner</a></li>
+            <li><a href="/maps/">Maps</a></li>
             <li><a href="/stats/">Stats</a></li>
         </ul>
     </nav>
+    <div class="nav-auth" id="nav-auth" hidden></div>
     <a class="nav-cta" href="https://discord.ludari.at" target="_blank" rel="noopener">Discord joinen</a>
     <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-menu">☰</button>
 </div>
@@ -50,21 +52,9 @@
         <p>Ludari dient dazu gemeinsam mit Freunden auf einem Server zusammenzukommen oder neue Freunde zu finden.</p>
     </div>
     <div class="glass-panel ludari-maps-section" id="maps">
-        <h2>Ludari Server Maps</h2>
-        <p>Hier findest du vergangene Server-Maps von Ludari zum Download. Tauche ein in die Geschichte unserer Welten!</p>
-        <div id="ludariMapDownloads" class="ludari-map-downloads-list">
-            <p>Lade unsere alten Server-Maps herunter und erkunde vergangene Abenteuer!</p>
-        </div>
-    </div>
-</div>
-<div id="ludariEmailModal" class="ludari-modal-overlay">
-    <div class="ludari-modal-content">
-        <span class="ludari-modal-close" onclick="closeLudariEmailModal()">&times;</span>
-        <h3>Download Bestätigung</h3>
-        <p>Um die Map herunterzuladen, gib bitte deine E-Mail-Adresse ein. Du erhältst dann einen Bestätigungslink per E-Mail.</p>
-        <input type="email" id="ludariDownloadEmailInput" placeholder="Deine E-Mail-Adresse">
-        <button onclick="requestLudariDownloadLink()">Link anfordern</button>
-        <p id="ludariEmailMessage" class="ludari-message-text"></p>
+        <h2>Alte Server-Maps</h2>
+        <p>Vergangene Ludari-Welten zum Download findest du jetzt auf einer eigenen Seite.</p>
+        <a class="btn btn-primary" href="/maps/">🗺️ Zu den Maps</a>
     </div>
 </div>
 <footer>
@@ -74,6 +64,7 @@
         <a href="/impressum/datenschutz.html">Datenschutz</a>
     </div>
 </footer>
-<script src="/script.js?v=20261216" defer></script>
+<script src="/auth.js?v=20261217a" defer></script>
+<script src="/script.js?v=20261217a" defer></script>
 </body>
 </html>

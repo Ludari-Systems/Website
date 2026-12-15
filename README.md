@@ -37,17 +37,20 @@
 ├── 📄 regeln.html         # Server-Regelwerk
 ├── 📄 partner.html        # Partner-Übersicht
 ├── 📄 ludwin.html         # Ludwin Bot Showcase (Features, Commands, Leaderboard)
+├── 📂 maps/               # Alte Server-Maps zum Download (nur mit Discord-Login)
 ├── 📄 404.html            # Custom 404 Fehlerseite
 ├── 📄 wartung.html        # Wartungsseite
 ├── 📂 impressum/          # Impressum & Datenschutz
 ├── 📄 script.js           # Live-Status, API-Fetches & Dynamics
+├── 📄 auth.js             # Login-Button / User-Menü oben rechts
+├── 📂 api/                # Discord-Login & Map-Downloads (PHP, OHNE Secrets, siehe api/README.md)
 ├── 📄 styles.css          # Styling & Design System
 ├── 📂 media/              # Bilder, Logos & Assets
 ├── 📂 deploy/             # Auto-Deploy Script für den Server
 └── 📂 .github/workflows/  # Sicherheitscheck gegen Zugangsdaten im Repo
 ```
 
-> 🔒 **Nicht im Repo:** `php/` (API-Endpoints mit Zugangsdaten), `cache/` und `stats/` liegen nur am Server
+> 🔒 **Nicht im Repo:** `php/` (alte API-Endpoints mit Zugangsdaten), `/etc/ludari/config.php` (Zugangsdaten für `api/`), `cache/` und `stats/` liegen nur am Server
 > und stehen in der `.gitignore`, damit sie nie aus Versehen committed werden.
 
 ---

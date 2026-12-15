@@ -1,0 +1,216 @@
+<?php
+// Gemeinsame Helfer für alles unter /api. Enthält keine Zugangsdaten:
+// die kommen aus /etc/ludari/config.php (Pfad per Umgebungsvariable LUDARI_CONFIG änderbar).
+declare(strict_types=1);
+
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
+    http_response_code(404);
+    exit;
+}
+
+const LUDARI_SESSION_LIFETIME = 60 * 60 * 24 * 30; // 30 Tage
+
+function ludari_config(): array
+{
+    static $config = null;
+    if ($config === null) {
+        $path = getenv('LUDARI_CONFIG') ?: '/etc/ludari/config.php';
+        if (!is_file($path)) {
+            error_log("Ludari: Konfiguration fehlt ($path)");
+            http_response_code(500);
+            exit('Serverkonfiguration fehlt.');
+        }
+        $config = require $path;
+    }
+    return $config;
+}
+
+function ludari_db(): PDO
+{
+    static $pdo = null;
+    if ($pdo === null) {
+        $c = ludari_config()['db'];
+        $dsn = "mysql:host={$c['host']};dbname={$c['name']};charset=utf8mb4";
+        $pdo = new PDO($dsn, $c['user'], $c['pass'], [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]);
+    }
+    return $pdo;
+}
+
+function ludari_session_start(): void
+{
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        return;
+    }
+    $config = ludari_config();
+    $path = $config['session_path'] ?? '';
+    if ($path !== '') {
+        if (!is_dir($path)) {
+            @mkdir($path, 0700, true);
+        }
+        session_save_path($path);
+        // Eigener Ordner -> PHP räumt selbst auf (Debians Cronjob kennt ihn nicht)
+        ini_set('session.gc_probability', '1');
+        ini_set('session.gc_divisor', '1000');
+    }
+    ini_set('session.gc_maxlifetime', (string) LUDARI_SESSION_LIFETIME);
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
+    session_name('ludari_sid');
+    session_set_cookie_params([
+        'lifetime' => LUDARI_SESSION_LIFETIME,
+        'path' => '/',
+        'secure' => (bool) ($config['cookie_secure'] ?? true),
+        'httponly' => true,
+        // Lax statt Strict: sonst fehlt das Cookie beim Rücksprung von Discord
+        'samesite' => 'Lax',
+    ]);
+    session_start();
+}
+
+function ludari_json(array $data, int $status = 200): void
+{
+    http_response_code($status);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+
+function ludari_redirect(string $location): void
+{
+    header('Cache-Control: no-store');
+    header('Location: ' . $location, true, 302);
+    exit;
+}
+
+// Nur interne Pfade wie "/maps/" zulassen, keine fremden Domains (kein Open Redirect)
+function ludari_safe_return(?string $path): string
+{
+    $path = (string) $path;
+    if ($path === '' || $path[0] !== '/' || str_starts_with($path, '//')
+        || str_contains($path, '\\') || preg_match('/[\x00-\x1F\x7F]/', $path)) {
+        return '/';
+    }
+    return $path;
+}
+
+function ludari_csrf_token(): string
+{
+    if (empty($_SESSION['csrf'])) {
+        $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf'];
+}
+
+function ludari_require_post_with_csrf(): void
+{
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+        ludari_json(['success' => false, 'message' => 'Nur POST erlaubt.'], 405);
+    }
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    if ($origin !== '' && $origin !== rtrim(ludari_config()['site_url'], '/')) {
+        ludari_json(['success' => false, 'message' => 'Ungültige Herkunft.'], 403);
+    }
+    $sent = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? ($_POST['csrf'] ?? '');
+    if (!is_string($sent) || empty($_SESSION['csrf']) || !hash_equals($_SESSION['csrf'], $sent)) {
+        ludari_json(['success' => false, 'message' => 'Sitzung abgelaufen, bitte Seite neu laden.'], 403);
+    }
+}
+
+// Eingeloggten User frisch aus der DB holen (Rolle/Sperre wirken so sofort)
+function ludari_current_user(): ?array
+{
+    static $user = false;
+    if ($user !== false) {
+        return $user;
+    }
+    $user = null;
+    $id = $_SESSION['user_id'] ?? null;
+    if (!is_int($id)) {
+        return null;
+    }
+    $stmt = ludari_db()->prepare(
+        'SELECT id, discord_id, discord_name, display_name, avatar_hash, role,
+                minecraft_name, is_banned
+         FROM users WHERE id = ?'
+    );
+    $stmt->execute([$id]);
+    $row = $stmt->fetch();
+    if (!$row || (int) $row['is_banned'] === 1) {
+        ludari_logout();
+        return null;
+    }
+    $user = $row;
+    return $user;
+}
+
+function ludari_logout(): void
+{
+    $_SESSION = [];
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        $p = session_get_cookie_params();
+        setcookie(session_name(), '', [
+            'expires' => time() - 3600,
+            'path' => $p['path'],
+            'secure' => $p['secure'],
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+        session_destroy();
+    }
+}
+
+function ludari_avatar_url(array $user): ?string
+{
+    if (empty($user['avatar_hash'])) {
+        return null;
+    }
+    $ext = str_starts_with($user['avatar_hash'], 'a_') ? 'gif' : 'png';
+    return sprintf('https://cdn.discordapp.com/avatars/%s/%s.%s?size=64',
+        $user['discord_id'], rawurlencode($user['avatar_hash']), $ext);
+}
+
+// Kleiner HTTP-Client für die Discord-API (curl)
+function ludari_http(string $method, string $url, array $headers = [], ?array $form = null): array
+{
+    $ch = curl_init($url);
+    $opts = [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 10,
+        CURLOPT_HTTPHEADER => array_merge(['Accept: application/json', 'User-Agent: LudariWebsite (https://ludari.at, 1.0)'], $headers),
+        CURLOPT_CUSTOMREQUEST => $method,
+    ];
+    if ($form !== null) {
+        $opts[CURLOPT_POSTFIELDS] = http_build_query($form);
+    }
+    curl_setopt_array($ch, $opts);
+    $body = curl_exec($ch);
+    $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    $error = curl_error($ch);
+    curl_close($ch);
+    if ($body === false) {
+        error_log("Ludari: HTTP-Fehler bei $url: $error");
+        return [0, null];
+    }
+    return [$status, json_decode($body, true)];
+}
+
+function ludari_discord_api(): string
+{
+    // Nur zum lokalen Testen überschreibbar
+    return rtrim(ludari_config()['discord']['api_base'] ?? 'https://discord.com/api/v10', '/');
+}
+
+function ludari_audit(?int $userId, string $action, ?string $target = null, ?array $details = null): void
+{
+    try {
+        $stmt = ludari_db()->prepare('INSERT INTO audit_log (user_id, action, target, details) VALUES (?, ?, ?, ?)');
+        $stmt->execute([$userId, $action, $target, $details === null ? null : json_encode($details, JSON_UNESCAPED_UNICODE)]);
+    } catch (Throwable $e) {
+        error_log('Ludari: Audit-Log fehlgeschlagen: ' . $e->getMessage());
+    }
+}
