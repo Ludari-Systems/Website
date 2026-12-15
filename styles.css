@@ -1,11 +1,11 @@
 :root {
     --bg-main: #0f0f13;
-    --glass-bg: rgba(25, 25, 30, 0.45);
+    --glass-bg: rgba(20, 20, 26, 0.58);
     --glass-border: rgba(255, 255, 255, 0.08);
     --accent-pink: #EF64EC;
     --accent-green: #4CAF50;
     --text-main: #ffffff;
-    --text-muted: #a0a0a5;
+    --text-muted: #b9b9c2;
     --blur-effect: blur(16px);
 }
 
@@ -51,12 +51,29 @@ body {
     overflow-x: hidden;
 }
 
-body.index-page { background: url('media/main.png') center/cover fixed no-repeat; }
-body.about-page { background: url('media/main5.png') center/cover fixed no-repeat; }
-body.error-page { background: url('media/main6.png') center/cover fixed no-repeat; }
-body.regeln-page { background: url('media/main3.png') center/cover fixed no-repeat; }
-body.ludwin-page { background: url('media/main7.png') center/cover fixed no-repeat; }
-body.partner-page { background: url('media/main4.png') center/cover fixed no-repeat; }
+/* Seitenhintergrund als fixierte Ebene: funktioniert auch auf iOS (dort ist background-attachment: fixed kaputt)
+   und hält die Bilder hinter langen Seiten. Mehrere URLs = Fallback, falls ein Bild fehlt. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--bg-main);
+    background-image:
+        linear-gradient(180deg, rgba(10, 10, 14, 0.25) 0%, rgba(10, 10, 14, 0.55) 60%, rgba(10, 10, 14, 0.75) 100%),
+        var(--page-bg, none);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+body.index-page   { --page-bg: url('media/main.png'); }
+body.about-page   { --page-bg: url('media/main5.png'), url('media/main.png'); }
+body.error-page   { --page-bg: url('media/main6.png'), url('media/main2.png'); }
+body.regeln-page  { --page-bg: url('media/main3.png'), url('media/main.png'); }
+body.ludwin-page  { --page-bg: url('media/main7.png'), url('media/main2.png'); }
+body.partner-page { --page-bg: url('media/main4.png'), url('media/main.png'); }
 
 h1, h2, h3 {
     font-family: 'Montserrat', sans-serif;
@@ -1867,4 +1884,95 @@ body.stats-page .stats-lb-card {
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 140px;
+}
+
+
+/* ==========================================================================
+   Polish-Layer (Dez 2026): Accessibility, Buttons, Reveal, kleine Helfer
+   ========================================================================== */
+
+p, li { font-weight: 400; }
+
+:focus-visible {
+    outline: 2px solid var(--accent-pink);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+button.hamburger {
+    padding: 0;
+    font: inherit;
+    font-size: 24px;
+    line-height: 1;
+    -webkit-backdrop-filter: var(--blur-effect);
+}
+
+.menu {
+    -webkit-backdrop-filter: var(--blur-effect);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.menu li a[aria-current="page"] {
+    color: var(--accent-pink);
+    background: rgba(239, 100, 236, 0.08);
+    box-shadow: inset 3px 0 0 var(--accent-pink);
+}
+
+/* Action-Buttons sind jetzt echte <a>/<button> Elemente */
+a.action-btn,
+button.action-btn {
+    font-family: inherit;
+    text-decoration: none;
+    line-height: 1.4;
+}
+
+a.action-btn.discord-btn { color: #7983f5; }
+.action-btn.discord-btn:hover { border-color: rgba(88, 101, 242, 0.6); }
+.action-btn.ip-btn:hover      { border-color: rgba(76, 175, 80, 0.6); }
+.action-btn.bot-btn:hover     { border-color: rgba(239, 100, 236, 0.6); }
+
+.main-dashboard p,
+.tools-panel > p,
+.section-sub {
+    font-size: 16px;
+}
+
+.section-panel { padding: 40px; }
+.section-panel > h2 { text-align: center; margin-bottom: 20px; }
+.section-sub { color: var(--text-muted); margin-bottom: 20px; text-align: center; }
+.page-title { font-size: 32px !important; color: var(--accent-pink); }
+.muted { color: var(--text-muted); }
+
+.news-item--tool { border-left-color: var(--accent-green); }
+
+footer {
+    -webkit-backdrop-filter: var(--blur-effect);
+}
+
+.footer-content a { margin: 0 4px; }
+
+/* Sanftes Einblenden beim Scrollen */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (max-width: 768px) {
+    .section-panel { padding: 24px 16px; }
+    .page-title { font-size: 26px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

@@ -32,12 +32,52 @@
 
 ```text
 .
-├── 📄 index.html      # Hauptseite / Landingpage
-├── 📄 about.html      # Über den Server & Team
-├── 📄 regeln.html     # Server-Regelwerk
-├── 📄 partner.html    # Partner-Übersicht
-├── 📄 contact.html    # Kontaktformular / Impressum
-├── 📄 404.html        # Custom 404 Fehlerseite
-├── 📄 script.js       # Live-Status, API-Fetches & Dynamics
-├── 📄 styles.css      # Styling & Design System
-└── 📂 media/          # Bilder, Logos & Assets
+├── 📄 index.html          # Hauptseite / Landingpage
+├── 📄 about.html          # Über den Server + alte Maps zum Download
+├── 📄 regeln.html         # Server-Regelwerk
+├── 📄 partner.html        # Partner-Übersicht
+├── 📄 ludwin.html         # Ludwin Bot Showcase (Features, Commands, Leaderboard)
+├── 📄 404.html            # Custom 404 Fehlerseite
+├── 📄 wartung.html        # Wartungsseite
+├── 📂 impressum/          # Impressum & Datenschutz
+├── 📄 script.js           # Live-Status, API-Fetches & Dynamics
+├── 📄 styles.css          # Styling & Design System
+├── 📂 media/              # Bilder, Logos & Assets
+└── 📂 .github/workflows/  # Auto-Deploy auf den Webserver
+```
+
+> 🔒 **Nicht im Repo:** `php/` (API-Endpoints mit Zugangsdaten), `cache/` und `stats/` liegen nur am Server
+> und stehen in der `.gitignore`, damit sie nie aus Versehen committed werden.
+
+---
+
+## 🚀 Auto-Deploy auf den nginx-Server
+
+Jeder Push auf `main` lädt die Website automatisch per **rsync über SSH** auf den Webserver
+(`.github/workflows/deploy.yml`). Es werden nur geänderte Dateien übertragen, und es wird **nichts gelöscht**:
+`php/`, `cache/`, `stats/` und alles andere, was nur am Server liegt, bleibt unangetastet.
+Manuell starten geht auch: *Actions → Deploy to Webserver → Run workflow*.
+
+### Einmaliges Setup
+
+1. **Deploy-Key am Server anlegen** (eigener User mit Schreibrechten nur aufs Web-Verzeichnis ist am sichersten):
+   ```bash
+   ssh-keygen -t ed25519 -f ~/.ssh/ludari_deploy -N "" -C "github-deploy"
+   cat ~/.ssh/ludari_deploy.pub >> ~/.ssh/authorized_keys
+   ```
+2. **Host-Fingerprint holen** (auf deinem PC):
+   ```bash
+   ssh-keyscan -p 22 DEIN-SERVER
+   ```
+3. **Secrets in GitHub eintragen** unter *Settings → Secrets and variables → Actions*:
+
+   | Secret | Inhalt |
+   |---|---|
+   | `DEPLOY_HOST` | Server-Adresse (IP oder Domain) |
+   | `DEPLOY_USER` | SSH-User |
+   | `DEPLOY_PATH` | Web-Root, z. B. `/var/www/ludari.at` |
+   | `DEPLOY_SSH_KEY` | Inhalt von `~/.ssh/ludari_deploy` (privater Key) |
+   | `DEPLOY_KNOWN_HOSTS` | Ausgabe von `ssh-keyscan` |
+   | `DEPLOY_PORT` | *(optional)* SSH-Port, Standard `22` |
+
+Solange die Secrets fehlen, wird der Deploy einfach übersprungen. Nichts geht kaputt.

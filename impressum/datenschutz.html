@@ -3,27 +3,32 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f0f13">
     <title>Datenschutz - Ludari.at</title>
     <meta name="description" content="Datenschutzerklärung für Ludari.at - Schutz Ihrer persönlichen Daten und Informationen zum Datenschutz." />
     <meta property="og:title" content="Datenschutz - Ludari.at" />
     <meta property="og:description" content="Datenschutzerklärung für Ludari.at - Schutz Ihrer persönlichen Daten und Informationen zum Datenschutz." />
-    <meta property="og:image" content="/media/header.png" />
+    <meta property="og:image" content="https://ludari.at/media/header.png" />
     <meta property="og:url" content="https://ludari.at/impressum/datenschutz.html" />
     <meta property="og:type" content="website" />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css" />
-    <link rel="icon" type="image/png" href="/media/favicon.png" />
+    <link rel="icon" type="image/x-icon" href="/media/favicon.ico" />
 </head>
 <body class="index-page container-background">
 
 <div class="menu-container">
-    <div class="hamburger" onclick="toggleMenu()" aria-label="Menü öffnen" role="button" tabindex="0">☰</div>
-    <nav class="menu">
+    <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-menu">☰</button>
+    <nav class="menu" id="main-menu" aria-label="Hauptmenü">
         <ul>
-            <li><a href="/index.html">Startseite</a></li>
+            <li><a href="/">Startseite</a></li>
             <li><a href="/about.html">Über den Server</a></li>
             <li><a href="/regeln.html">Regeln</a></li>
             <li><a href="/partner.html">Partner</a></li>
+            <li><a href="/ludwin.html">Ludwin Bot</a></li>
+            <li><a href="/stats/">Server Stats</a></li>
         </ul>
     </nav>
 </div>
@@ -31,7 +36,7 @@
 <div class="container-background">
     <header>
         <h1>Datenschutz</h1>
-        <a href="/index.html" class="header-link" aria-label="Zur Ludari Startseite">
+        <a href="/" class="header-link" aria-label="Zur Ludari Startseite">
             <img src="/media/header.png" alt="Ludari Header" class="header-image" />
         </a>
     </header>
@@ -127,13 +132,11 @@
 </div>
 
 <footer>
-     <div class="footer-content">
-        <div class="footer-left">
-            &copy; 2024-2026 Ludari Systems | Alle Rechte vorbehalten |
-            <a href="/impressum/">Impressum</a> |
-            <a href="/impressum/datenschutz.html">Datenschutz</a>
-        </div>
-     </div>
+    <div class="footer-content">
+        &copy; 2024-<span id="current-year"></span> Ludari Systems · Alle Rechte vorbehalten ·
+        <a href="/impressum/">Impressum</a> ·
+        <a href="/impressum/datenschutz.html">Datenschutz</a>
+    </div>
 </footer>
 <script src="/script.js" defer></script>
 </body>

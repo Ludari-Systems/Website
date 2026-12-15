@@ -4,7 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ludari.at | Wartungsarbeiten</title>
-    <link rel="icon" type="image/png" href="media/favicon.ico">
+    <meta name="theme-color" content="#0f0f13">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/x-icon" href="/media/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -27,7 +32,7 @@
             content: "";
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background-image: linear-gradient(rgba(15, 15, 19, 0.85), rgba(15, 15, 19, 0.95)), url('media/main.png');
+            background-image: linear-gradient(rgba(15, 15, 19, 0.85), rgba(15, 15, 19, 0.95)), url('/media/main.png');
             background-size: cover;
             background-position: center;
             z-index: -1;
@@ -108,13 +113,13 @@
 </head>
 <body>
     <div class="maintenance-container">
-        <img src="media/logo.png" alt="Ludari Logo" class="logo" onerror="this.style.display='none';">
+        <img src="/media/header.png" alt="Ludari Logo" class="logo" onerror="this.style.display='none';">
         <div>
             <i class="fa-solid fa-screwdriver-wrench gear-icon"></i>
         </div>
         <h1>Ludari<span>.at</span></h1>
         <p>Wir bauen das Netzwerk gerade komplett für euch um! Die Website ist gleich wieder mit fetten neuen Features am Start. Schau in der Zwischenzeit auf unserem Discord vorbei!</p>
-        <a href="https://discord.ludari.at/" target="_blank" class="discord-btn">
+        <a href="https://discord.ludari.at/" target="_blank" rel="noopener" class="discord-btn">
             <i class="fa-brands fa-discord"></i> Zum Discord Server
         </a>
         <div class="footer">

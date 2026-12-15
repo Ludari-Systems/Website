@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f0f13">
+    <meta name="description" content="Alle Features, Commands und Minigames von Ludwin – dem offiziellen Ludari Discord Bot.">
+    <title>Ludwin Bot | Ludari.at</title>
+    <meta property="og:title" content="Ludwin Bot Showcase">
+    <meta property="og:description" content="Alle Features, Commands und Minigames von Ludwin – dem ultimativen Ludari Discord Bot.">
+    <meta property="og:image" content="https://ludari.at/media/header.png">
+    <meta property="og:url" content="https://ludari.at/ludwin.html">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" type="image/x-icon" href="/media/favicon.ico">
+</head>
+<body class="ludwin-page">
+
+<div class="menu-container">
+    <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-menu">☰</button>
+    <nav class="menu" id="main-menu" aria-label="Hauptmenü">
+        <ul>
+            <li><a href="/">Startseite</a></li>
+            <li><a href="/about.html">Über den Server</a></li>
+            <li><a href="/regeln.html">Regeln</a></li>
+            <li><a href="/partner.html">Partner</a></li>
+            <li><a href="/ludwin.html">Ludwin Bot</a></li>
+            <li><a href="/stats/">Server Stats</a></li>
+        </ul>
+    </nav>
+</div>
+
+<header>
+    <a href="/">
+        <img src="/media/header.png" alt="Ludari Header" class="header-image">
+    </a>
+</header>
+
+<div class="dashboard-wrapper">
+
+    <div class="glass-panel main-dashboard">
+        <h2 class="page-title">🤖 Ludwin Bot</h2>
+        <p>Der offizielle Discord-Bot für das Ludari Netzwerk. Next-Level Economy, packende Minigames, smarte Dashboards und Minecraft-Integration – alles in einem sicken System vereint. Hol ihn dir auf deinen Server! 🚀</p>
+
+        <div class="action-grid">
+            <a class="action-btn bot-btn" href="https://discord.com/oauth2/authorize?client_id=1340709366663221440&amp;permissions=8&amp;scope=bot+applications.commands" target="_blank" rel="noopener">🔗 Ludwin Einladen</a>
+        </div>
+    </div>
+
+    <div class="glass-panel section-panel">
+        <h2>Was kann er? 👀</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>💰 Economy &amp; Bank</h3>
+                <p>Verdiene Coins, trade mit deinen Homies, klettere das Live-Leaderboard hoch und halte deine Kasse sicher.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎱 Bingo Minigame</h3>
+                <p>Zocke epische 3x3 Bingo-Matches gegen andere User, markiere gezogene Zahlen live und räum den fetten Pot ab!</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚙️ Smart Setup</h3>
+                <p>Vergiss komplizierte Befehle. Konfiguriere Kanäle, Broadcasts und die Minecraft-IP ganz entspannt über interaktive Dashboards.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-panel section-panel">
+        <h2>Wichtige Commands 💻</h2>
+        <div class="command-list">
+            <div class="command-item">
+                <span class="command-name">/setup</span>
+                <span class="command-desc">Öffnet das interaktive Dashboard zur Server-Konfiguration.</span>
+            </div>
+            <div class="command-item">
+                <span class="command-name">/bank</span>
+                <span class="command-desc">Check deinen Kontostand und verwalte deine Coins.</span>
+            </div>
+            <div class="command-item">
+                <span class="command-name">/ueberweisen</span>
+                <span class="command-desc">Schaufel Coins rüber an andere Spieler im Netzwerk.</span>
+            </div>
+            <div class="command-item">
+                <span class="command-name">/bingo</span>
+                <span class="command-desc">Starte eine spannende Bingo-Lobby mit anpassbarem Einsatz.</span>
+            </div>
+            <div class="command-item">
+                <span class="command-name">/status</span>
+                <span class="command-desc">Checkt das Ludari-Netzwerk und liefert Live-Serverinfos.</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="glass-panel section-panel" id="bot-servers-panel">
+        <h2>🛡️ Ludwin's Home</h2>
+        <p class="section-sub">Auf diesen Servern mischt der Bot gerade das Netz auf:</p>
+
+        <div id="bot-servers-list" class="server-grid">
+            <p class="muted">Lade Server-Daten... ⏳</p>
+        </div>
+    </section>
+
+    <div class="glass-panel leaderboard-panel">
+        <div class="lb-server-header" id="lb-server-header">
+            <img src="https://cdn.discordapp.com/icons/1019847255114653716/303fa7deeffd33ebd876ab7294651074.webp?size=80&amp;quality=lossless" alt="Server Icon" id="lb-server-icon" class="lb-server-logo">
+            <h3 id="lb-server-name">Ludari Discord</h3>
+        </div>
+
+        <div class="leaderboard-list" id="ludwin-leaderboard">
+            <p class="muted">Lade Top-Liste... ⏳</p>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <div class="footer-content">
+        &copy; 2024-<span id="current-year"></span> Ludari Systems · Alle Rechte vorbehalten ·
+        <a href="/impressum/">Impressum</a> ·
+        <a href="/impressum/datenschutz.html">Datenschutz</a>
+    </div>
+</footer>
+
+<script src="/script.js" defer></script>
+</body>
+</html>

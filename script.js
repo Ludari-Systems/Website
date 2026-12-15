@@ -1,23 +1,10 @@
 const PHP_BASE = "php/";
 
 document.addEventListener("DOMContentLoaded", function () {
-    const teamMembers = document.querySelectorAll(".team-member");
-    if (teamMembers.length > 0) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const delay = entry.target.getAttribute("data-delay");
-                    setTimeout(() => {
-                        entry.target.classList.add("visible");
-                    }, delay);
-                } else {
-                    entry.target.classList.remove("visible");
-                }
-            });
-        }, { threshold: 0.5 });
+    markActiveNavLink();
+    setupMenu();
+    setupReveal();
 
-        teamMembers.forEach(member => observer.observe(member));
-    }
 	 // COUNTDOWN
 	function startHypeCountdown() {
     const targetDateString = null; //YYYY-MM-DDTHH:MM:SS
@@ -37,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
             titleEl.style.letterSpacing = "2px";
         }
         if(hintEl) {
-            hintEl.innerText = "Aktuell wird im Hintergrund an neuen Projekt gearbeitet, noch kein Datum verfügbar!";
+            hintEl.innerText = "Aktuell wird im Hintergrund an einem neuen Projekt gearbeitet – noch kein Datum verfügbar!";
         }
         if(countdownEl) {
             countdownEl.style.display = "none";
@@ -183,8 +170,57 @@ async function fetchDiscordMembers() {
     }
 }
 
-function toggleMenu() {
-    document.querySelector(".menu").classList.toggle("active");
+function toggleMenu(forceOpen) {
+    const menu = document.querySelector(".menu");
+    const burger = document.querySelector(".hamburger");
+    if (!menu) return;
+    const open = menu.classList.toggle("active", forceOpen);
+    if (burger) {
+        burger.setAttribute("aria-expanded", String(open));
+        burger.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+    }
+}
+
+function setupMenu() {
+    document.addEventListener("click", (event) => {
+        const menu = document.querySelector(".menu");
+        if (!menu || !menu.classList.contains("active")) return;
+        if (!event.target.closest(".menu-container")) toggleMenu(false);
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") toggleMenu(false);
+    });
+}
+
+function markActiveNavLink() {
+    const normalize = (path) => path.replace(/\/index\.html$/, "/").replace(/\/$/, "") || "/";
+    const current = normalize(window.location.pathname);
+    document.querySelectorAll(".menu a").forEach((link) => {
+        const target = normalize(new URL(link.href, window.location.href).pathname);
+        if (target === current) link.setAttribute("aria-current", "page");
+    });
+}
+
+function setupReveal() {
+    const panels = document.querySelectorAll(".dashboard-wrapper > .glass-panel, .dashboard-wrapper > .stats-row");
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+
+    panels.forEach((panel) => {
+        // Nur Panels animieren, die beim Laden noch nicht sichtbar sind
+        if (panel.getBoundingClientRect().top > window.innerHeight) {
+            panel.classList.add("reveal");
+            observer.observe(panel);
+        }
+    });
 }
 
 function fetchServerStatus() {
@@ -245,14 +281,15 @@ function loadPartners() {
                 data.partners.forEach(partner => {
                     let listItem = document.createElement("li");
 
-                    let werbetextHTML = partner.werbetext
+                    // Erst escapen, dann Zeilenumbrüche & Links umwandeln -> kein HTML/JS-Injection möglich
+                    const werbetextHTML = escapeHtml(partner.werbetext)
                         .replace(/(?:\r\n|\r|\n)/g, '<br>')
-                        .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank">$1</a>');
+                        .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener nofollow">$1</a>');
 
                     listItem.innerHTML = `
-                        <strong>${partner.server_name}</strong> – Owner: ${partner.owner_name}<br>
+                        <strong>${escapeHtml(partner.server_name)}</strong> – Owner: ${escapeHtml(partner.owner_name)}<br>
                         ${werbetextHTML}<br>
-                        <em>Seit: ${partner.seit_wann_partner}</em>
+                        <em>Seit: ${escapeHtml(partner.seit_wann_partner)}</em>
                     `;
                     partnerList.appendChild(listItem);
                 });
@@ -290,7 +327,7 @@ async function loadLudariMaps() {
                             <span><strong>Größe:</strong> ${escapeHtml(map.file_size || 'N/A')}</span>
                         </div>
                         <p>${escapeHtml(map.description || 'Keine Beschreibung vorhanden.')}</p>
-                        <button onclick="openLudariEmailModal(${map.id})">Download</button>
+                        <button onclick="openLudariEmailModal(${Number(map.id) || 0})">Download</button>
                     `;
                     mapDownloadsDiv.appendChild(mapElement);
                 });
@@ -376,10 +413,23 @@ async function requestLudariDownloadLink() {
     }
 }
 
-function escapeHtml(str) {
-    const div = document.createElement('div');
-    div.appendChild(document.createTextNode(str));
-    return div.innerHTML;
+function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+// Nur http(s)-URLs als Bildquelle zulassen
+function safeUrl(url, fallback = '/media/favicon.ico') {
+    try {
+        const parsed = new URL(url, window.location.href);
+        return ['http:', 'https:'].includes(parsed.protocol) ? parsed.href : fallback;
+    } catch {
+        return fallback;
+    }
 }
 
 async function loadLeaderboard() {
@@ -396,28 +446,26 @@ async function loadLeaderboard() {
         if (data.success) {
             if(data.server) {
                 if(serverNameEl) serverNameEl.innerText = data.server.name;
-                if(serverIconEl) serverIconEl.src = data.server.icon;
+                if(serverIconEl && data.server.icon) serverIconEl.src = safeUrl(data.server.icon);
             }
 
             if (data.leaderboard.length > 0) {
-                lbContainer.innerHTML = ""; 
+                lbContainer.innerHTML = data.leaderboard.map(player => {
+                    const rank = Number(player.rank) || 0;
+                    const rankClass = rank >= 1 && rank <= 3 ? `rank-${rank}` : "rank-other";
+                    const rankDisplay = rank === 1 ? "👑" : `#${rank}`;
 
-                data.leaderboard.forEach(player => {
-                    let rankClass = player.rank <= 3 ? `rank-${player.rank}` : "rank-other";
-                    let rankDisplay = player.rank === 1 ? "👑" : `#${player.rank}`;
-
-                    let html = `
+                    return `
                         <div class="lb-item">
                             <div class="lb-rank ${rankClass}">${rankDisplay}</div>
-                            <img src="${player.avatar}" alt="Avatar" class="lb-avatar">
+                            <img src="${escapeHtml(safeUrl(player.avatar))}" alt="" class="lb-avatar" loading="lazy">
                             <div class="lb-info">
-                                <span class="lb-name">${player.name}</span>
+                                <span class="lb-name">${escapeHtml(player.name)}</span>
                             </div>
-                            <div class="lb-coins">${player.coins} 💰</div>
+                            <div class="lb-coins">${escapeHtml(player.coins)} 💰</div>
                         </div>
                     `;
-                    lbContainer.innerHTML += html;
-                });
+                }).join("");
             } else {
                 lbContainer.innerHTML = '<p style="color: var(--text-muted);">Noch keine Einträge in der Bank vorhanden.</p>';
             }
@@ -439,20 +487,15 @@ async function loadBotServers() {
         }
 
         const servers = await response.json();
-        container.innerHTML = ''; 
-
-        servers.forEach(server => {
-            const html = `
-                <div class="server-item">
-                    <img src="${server.icon}" alt="${server.name} Logo" class="server-icon">
-                    <div class="server-info">
-                        <span class="server-name">${server.name}</span>
-                        <span class="server-members">${server.member_count} Member</span>
-                    </div>
+        container.innerHTML = servers.map(server => `
+            <div class="server-item">
+                <img src="${escapeHtml(safeUrl(server.icon))}" alt="" class="server-icon" loading="lazy">
+                <div class="server-info">
+                    <span class="server-name">${escapeHtml(server.name)}</span>
+                    <span class="server-members">${escapeHtml(server.member_count)} Member</span>
                 </div>
-            `;
-            container.innerHTML += html;
-        });
+            </div>
+        `).join('');
     } catch (error) {
         console.error("Fehler beim Laden der Bot-Server:", error);
         container.innerHTML = '<p style="color: var(--text-muted);">Bot-Server werden aktuell synchronisiert... ⏳</p>';
