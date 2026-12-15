@@ -1,55 +1,6 @@
 const PHP_BASE = "php/";
 
 document.addEventListener("DOMContentLoaded", function () {
-    let canvas = document.createElement("canvas");
-    canvas.id = "backgroundCanvas";
-    document.body.prepend(canvas);
-
-    let ctx = canvas.getContext("2d");
-    let particles = [];
-
-    function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
-
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-
-    function createParticles() {
-        for (let i = 0; i < 30; i++) {
-            particles.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                radius: Math.random() * 5 + 2,
-                speedX: (Math.random() - 0.5) * 0.5,
-                speedY: (Math.random() - 0.5) * 0.5,
-                opacity: Math.random() * 0.5 + 0.3
-            });
-        }
-    }
-
-    function animateParticles() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
-            ctx.fill();
-
-            p.x += p.speedX;
-            p.y += p.speedY;
-
-            if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
-            if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
-        });
-
-        requestAnimationFrame(animateParticles);
-    }
-
-    createParticles();
-    animateParticles();
-
     const teamMembers = document.querySelectorAll(".team-member");
     if (teamMembers.length > 0) {
         const observer = new IntersectionObserver((entries) => {
@@ -67,7 +18,65 @@ document.addEventListener("DOMContentLoaded", function () {
 
         teamMembers.forEach(member => observer.observe(member));
     }
+	 // COUNTDOWN
+	function startHypeCountdown() {
+    const targetDateString = null; //YYYY-MM-DDTHH:MM:SS
 
+    const hypePanel = document.querySelector('.hype-panel');
+    const titleEl = document.querySelector('.glitch-text');
+    const hintEl = document.querySelector('.hype-hint');
+    const countdownEl = document.getElementById("hype-countdown");
+
+    if (!hypePanel) return;
+
+    if (!targetDateString) {
+        if(titleEl) {
+            titleEl.innerText = "STANDBY MODE";
+            titleEl.style.color = "var(--text-muted)";
+            titleEl.style.textShadow = "none";
+            titleEl.style.letterSpacing = "2px";
+        }
+        if(hintEl) {
+            hintEl.innerText = "Aktuell wird im Hintergrund an neuen Projekt gearbeitet, noch kein Datum verfügbar!";
+        }
+        if(countdownEl) {
+            countdownEl.style.display = "none";
+        }
+        return;
+    }
+
+    const targetDate = new Date(targetDateString).getTime();
+    
+    const cdInterval = setInterval(() => {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance < 0) {
+            clearInterval(cdInterval);
+            if (countdownEl) {
+                countdownEl.innerHTML = "<h3 style='color: var(--accent-green); font-size: 24px; font-weight: bold;'>ONLINE! Join NOW!</h3>";
+            }
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((distance % (1000 * 60)) / 1000);
+
+        const dEl = document.getElementById("cd-days");
+        const hEl = document.getElementById("cd-hours");
+        const mEl = document.getElementById("cd-mins");
+        const sEl = document.getElementById("cd-secs");
+
+        if(dEl) dEl.innerText = days.toString().padStart(2, '0');
+        if(hEl) hEl.innerText = hours.toString().padStart(2, '0');
+        if(mEl) mEl.innerText = mins.toString().padStart(2, '0');
+        if(sEl) sEl.innerText = secs.toString().padStart(2, '0');
+    }, 1000);
+}
+	
+	startHypeCountdown();
     typeText();
     setCurrentYear();
     fetchDiscordMembers();
@@ -76,6 +85,8 @@ document.addEventListener("DOMContentLoaded", function () {
     loadPartners();
     loadLudariMaps();
     setupEmailModalOutsideClick();
+	loadBotServers();
+	loadLeaderboard();
 });
 
 function setCurrentYear() {
@@ -177,60 +188,48 @@ function toggleMenu() {
 }
 
 function fetchServerStatus() {
-    const serverStatusElement = document.getElementById('server-status');
-    if (!serverStatusElement) return;
-
-    const playerCountElement = document.getElementById('player-count');
-    const versionElement = document.getElementById('server-version');
+    const statusDot = document.getElementById('mc-status-dot');
+    const statusText = document.getElementById('mc-status-text');
+    const playersEl = document.getElementById('mc-players');
+    const versionEl = document.getElementById('mc-version');
+    const motdEl = document.getElementById('mc-motd');
+    const iconEl = document.getElementById('mc-server-icon');
+    if (!statusDot) return;
 
     fetch(`${PHP_BASE}mcstatus.php`)
         .then(response => response.json())
         .then(data => {
             if (data.online) {
-                serverStatusElement.textContent = 'Server Online';
-                serverStatusElement.classList.add('online');
-                if (playerCountElement) {
-                    playerCountElement.textContent = `Aktive Spieler: ${data.players} / ${data.maxPlayers}`;
-                    playerCountElement.style.display = 'block';
+                statusDot.style.backgroundColor = '#4ade80';
+                statusDot.style.boxShadow = '0 0 12px rgba(74, 222, 128, 0.8)';
+                statusText.textContent = 'Online';
+                statusText.style.color = 'var(--text-main)';
+                
+                playersEl.textContent = `${data.players} / ${data.maxPlayers}`;
+                versionEl.textContent = data.version;
+                motdEl.textContent = data.motd;
+
+                if (iconEl && data.icon) {
+                    iconEl.src = data.icon;
                 }
-                if (versionElement) versionElement.textContent = `Version: ${data.version}`;
             } else {
-                serverStatusElement.textContent = 'Server aktuell offline oder in Wartung. Komm später wieder!';
-                serverStatusElement.classList.add('offline');
-                if (playerCountElement) {
-                    playerCountElement.textContent = '';
-                    playerCountElement.style.display = 'none';
-                }
-                if (versionElement) versionElement.textContent = '';
+                statusDot.style.backgroundColor = '#ff4444';
+                statusDot.style.boxShadow = '0 0 12px rgba(255, 68, 68, 0.8)';
+                statusText.textContent = 'Offline';
+                statusText.style.color = '#ff4444';
+                
+                playersEl.textContent = '- / -';
+                versionEl.textContent = 'Unknown';
+                motdEl.textContent = 'Server offline';
             }
         })
         .catch(() => {
-            serverStatusElement.textContent = 'Fehler beim Abrufen!';
-            serverStatusElement.className = 'status error';
-            if (playerCountElement) {
-                playerCountElement.textContent = '';
-                playerCountElement.style.display = 'none';
-            }
-            if (versionElement) versionElement.textContent = '';
+            statusDot.style.backgroundColor = '#ff4444';
+            statusText.textContent = 'API Fehler';
+            playersEl.textContent = 'N/A';
+            versionEl.textContent = 'N/A';
+            motdEl.textContent = 'Konnte keine Verbindung zur API herstellen.';
         });
-}
-
-function createConfetti() {
-    const confettiContainer = document.getElementById('confetti');
-    if (!confettiContainer) return;
-
-    for (let i = 0; i < 100; i++) {
-        const confetti = document.createElement('div');
-        confetti.classList.add('confetti');
-        confetti.style.left = `${Math.random() * 100}vw`;
-        confetti.style.animationDelay = `${Math.random() * 2}s`;
-        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
-        confettiContainer.appendChild(confetti);
-    }
-
-    setTimeout(() => {
-        confettiContainer.innerHTML = '';
-    }, 2000);
 }
 
 function loadPartners() {
@@ -286,7 +285,7 @@ async function loadLudariMaps() {
 
                     mapElement.innerHTML = `
                         <h4>${escapeHtml(map.map_name)}</h4>
-                        <div class="map-meta-info" style="font-size: 0.9em; color: #888; margin-bottom: 8px;">
+                        <div class="map-meta-info" style="font-size: 0.9em; color: var(--text-muted); margin-bottom: 8px;">
                             <span><strong>MC Version:</strong> ${escapeHtml(map.mc_version || 'N/A')}</span> | 
                             <span><strong>Größe:</strong> ${escapeHtml(map.file_size || 'N/A')}</span>
                         </div>
@@ -299,12 +298,10 @@ async function loadLudariMaps() {
                 mapDownloadsDiv.innerHTML = '<p>Aktuell sind keine Maps zum Download verfügbar.</p>';
             }
         } else {
-            mapDownloadsDiv.innerHTML = `<p style="color: red;">Fehler beim Laden der Maps: ${escapeHtml(result.message)}</p>`;
-            console.error('Fehler vom Server beim Laden der Maps:', result.message);
+            mapDownloadsDiv.innerHTML = `<p style="color: #ff4444;">Fehler beim Laden der Maps: ${escapeHtml(result.message)}</p>`;
         }
     } catch (error) {
-        console.error('Fehler beim Abrufen der Maps:', error);
-        mapDownloadsDiv.innerHTML = '<p style="color: red;">Es gab einen Netzwerkfehler beim Laden der Maps. Bitte versuche es später erneut.</p>';
+        mapDownloadsDiv.innerHTML = '<p style="color: #ff4444;">Netzwerkfehler. Bitte versuche es später erneut.</p>';
     }
 }
 
@@ -317,7 +314,6 @@ function openLudariEmailModal(mapId) {
 
     emailModal.style.display = 'block';
     emailMessage.textContent = '';
-    emailMessage.style.color = '';
     emailInput.value = '';
 }
 
@@ -343,14 +339,14 @@ async function requestLudariDownloadLink() {
     const email = emailInput.value.trim();
 
     if (!email || !currentLudariMapIdToDownload) {
-        emailMessage.style.color = 'red';
-        emailMessage.textContent = 'Bitte gib eine gültige E-Mail-Adresse ein.';
+        emailMessage.style.color = '#ff4444';
+        emailMessage.textContent = 'Bitte gib eine gültige E-Mail ein.';
         return;
     }
 
     if (!/\S+@\S+\.\S+/.test(email)) {
-        emailMessage.style.color = 'red';
-        emailMessage.textContent = 'Bitte gib eine gültige E-Mail-Adresse ein (z.B. user@example.com).';
+        emailMessage.style.color = '#ff4444';
+        emailMessage.textContent = 'Bitte gib eine gültige E-Mail ein (z.B. user@example.com).';
         return;
     }
 
@@ -368,16 +364,15 @@ async function requestLudariDownloadLink() {
         const result = await response.json();
 
         if (result.success) {
-            emailMessage.style.color = 'green';
+            emailMessage.style.color = 'var(--accent-green)';
             emailMessage.textContent = result.message;
         } else {
-            emailMessage.style.color = 'red';
+            emailMessage.style.color = '#ff4444';
             emailMessage.textContent = result.message;
         }
     } catch (error) {
-        console.error('Fehler beim Anfordern des Download-Links:', error);
-        emailMessage.style.color = 'red';
-        emailMessage.textContent = 'Es gab einen Netzwerkfehler beim Senden deiner Anfrage. Bitte versuche es später erneut.';
+        emailMessage.style.color = '#ff4444';
+        emailMessage.textContent = 'Netzwerkfehler beim Senden.';
     }
 }
 
@@ -385,4 +380,81 @@ function escapeHtml(str) {
     const div = document.createElement('div');
     div.appendChild(document.createTextNode(str));
     return div.innerHTML;
+}
+
+async function loadLeaderboard() {
+    const lbContainer = document.getElementById("ludwin-leaderboard");
+    const serverNameEl = document.getElementById("lb-server-name");
+    const serverIconEl = document.getElementById("lb-server-icon");
+
+    if(!lbContainer) return;
+
+    try {
+        const response = await fetch(`${PHP_BASE}get_leaderboard.php`);
+        const data = await response.json();
+
+        if (data.success) {
+            if(data.server) {
+                if(serverNameEl) serverNameEl.innerText = data.server.name;
+                if(serverIconEl) serverIconEl.src = data.server.icon;
+            }
+
+            if (data.leaderboard.length > 0) {
+                lbContainer.innerHTML = ""; 
+
+                data.leaderboard.forEach(player => {
+                    let rankClass = player.rank <= 3 ? `rank-${player.rank}` : "rank-other";
+                    let rankDisplay = player.rank === 1 ? "👑" : `#${player.rank}`;
+
+                    let html = `
+                        <div class="lb-item">
+                            <div class="lb-rank ${rankClass}">${rankDisplay}</div>
+                            <img src="${player.avatar}" alt="Avatar" class="lb-avatar">
+                            <div class="lb-info">
+                                <span class="lb-name">${player.name}</span>
+                            </div>
+                            <div class="lb-coins">${player.coins} 💰</div>
+                        </div>
+                    `;
+                    lbContainer.innerHTML += html;
+                });
+            } else {
+                lbContainer.innerHTML = '<p style="color: var(--text-muted);">Noch keine Einträge in der Bank vorhanden.</p>';
+            }
+        }
+    } catch (error) {
+        console.error("Leaderboard Error:", error);
+        lbContainer.innerHTML = '<p style="color: #ff4444;">Fehler beim Laden der Rangliste.</p>';
+    }
+}
+
+async function loadBotServers() {
+    const container = document.getElementById('bot-servers-list');
+    if (!container) return;
+
+    try {
+        const response = await fetch('/cache/bot_servers.json');
+        if (!response.ok) {
+            throw new Error(`Server antwortet mit Status: ${response.status}`);
+        }
+
+        const servers = await response.json();
+        container.innerHTML = ''; 
+
+        servers.forEach(server => {
+            const html = `
+                <div class="server-item">
+                    <img src="${server.icon}" alt="${server.name} Logo" class="server-icon">
+                    <div class="server-info">
+                        <span class="server-name">${server.name}</span>
+                        <span class="server-members">${server.member_count} Member</span>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += html;
+        });
+    } catch (error) {
+        console.error("Fehler beim Laden der Bot-Server:", error);
+        container.innerHTML = '<p style="color: var(--text-muted);">Bot-Server werden aktuell synchronisiert... ⏳</p>';
+    }
 }
