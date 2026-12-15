@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ludari.at</title>
     <meta property="og:title" content="Ludari Partner">
-    <meta property="og:description" content="Tauche ein in die Welt von Ludari! Erlebe Abenteuer, baue gigantische Strukturen und werde Teil unserer Community.">
+    <meta property="og:description" content="Ludari - Tauche ein in eine Welt voller Fantasie - Ludari.at">
     <meta property="og:image" content="https://ludari.at/media/header.png">
     <meta property="og:url" content="https://ludari.at">
     <meta property="og:type" content="website">
@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" type="image/png" href="media/favicon.ico">
 </head>
-<body class="about-page" style="background-image: url('media/main4.png'); background-size: cover; background-position: center;">
+<body class="partner-page">
 <div class="menu-container">
     <div class="hamburger" onclick="toggleMenu()">☰</div>
     <nav class="menu">
@@ -22,30 +22,29 @@
             <li><a href="about.html">Über den Server</a></li>
             <li><a href="regeln.html">Regeln</a></li>
             <li><a href="partner.html">Partner</a></li>
+			<li><a href="ludwin.html">Ludwin Showcase</a></li>
+			<li><a href="/stats/">Server Stats</a></li>
         </ul>
     </nav>
 </div>
-
-    <header>
-        <h1>Unsere Partner</h1>
-        <a href="/">
-			<img src="header.png" alt="Ludari Header" class="header-image">
-		</a>
-    </header>
-
-    <div class="container-background">
+<header>
+    <a href="/">
+        <img src="media/header.png" alt="Ludari Header" class="header-image">
+    </a>
+    <h1 style="margin-top: 10px;">Unsere Partner</h1>
+</header>
+<div class="dashboard-wrapper">
+    <div class="glass-panel main-dashboard">
         <p>Hier findest du eine Liste unserer Partner-Server. Diese Server unterstützen uns und wir sie im Gegenzug.</p>
-        
-        <ul id="partner-list">
-            </ul>
+        <ul id="partner-list"></ul>
     </div>
-
+</div>
 <footer>
     <div class="footer-content">
         <div class="footer-left">
             &copy; 2024-<span id="current-year"></span> Ludari Systems | Alle Rechte vorbehalten |
-			<a href="impressum/index.html">Impressum</a> |
-			<a href="impressum/datenschutz.html">Datenschutz</a>
+            <a href="impressum/index.html">Impressum</a> |
+            <a href="impressum/datenschutz.html">Datenschutz</a>
         </div>
     </div>
 </footer>
