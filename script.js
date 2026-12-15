@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
     markActiveNavLink();
     setupMenu();
     setupReveal();
+    setupRules();
 
     loadHomeContent();
     typeText();
@@ -511,4 +512,70 @@ async function loadBotServers() {
         console.error("Fehler beim Laden der Bot-Server:", error);
         container.innerHTML = '<p style="color: var(--text-muted);">Bot-Server werden aktuell synchronisiert... ⏳</p>';
     }
+}
+
+
+// Regeln-Seite: Suche, Alle auf-/zuklappen, Abschnitt per Link öffnen
+function setupRules() {
+    const boxes = Array.from(document.querySelectorAll(".rules-container details.rule-box"));
+    if (!boxes.length) return;
+
+    const search = document.getElementById("rules-search");
+    const toggle = document.getElementById("rules-toggle");
+    const empty = document.getElementById("rules-empty");
+    const allBoxes = Array.from(document.querySelectorAll(".rules-container .rule-box"));
+    const titles = Array.from(document.querySelectorAll(".rules-section-title"));
+
+    const updateToggle = () => {
+        if (toggle) toggle.textContent = boxes.every(b => b.open) ? "Alle zuklappen" : "Alle aufklappen";
+    };
+
+    if (toggle) {
+        toggle.addEventListener("click", () => {
+            const open = !boxes.every(b => b.open);
+            boxes.forEach(b => { b.open = open; });
+            updateToggle();
+        });
+    }
+    boxes.forEach(b => b.addEventListener("toggle", updateToggle));
+
+    const openFromHash = () => {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const target = id && document.getElementById(id);
+        if (target && target.tagName === "DETAILS") target.open = true;
+    };
+    window.addEventListener("hashchange", openFromHash);
+    openFromHash();
+
+    if (!search) return;
+    search.addEventListener("input", () => {
+        const q = search.value.trim().toLowerCase();
+        let hits = 0;
+        allBoxes.forEach(box => {
+            const items = Array.from(box.querySelectorAll("li"));
+            const title = (box.querySelector("h3") || {}).textContent || "";
+            const titleHit = q && title.toLowerCase().includes(q);
+            let boxHits = 0;
+            items.forEach(li => {
+                const hit = !q || titleHit || li.textContent.toLowerCase().includes(q);
+                li.hidden = !hit;
+                if (hit) boxHits++;
+            });
+            box.hidden = boxHits === 0;
+            if (q && box.tagName === "DETAILS") box.open = boxHits > 0;
+            hits += boxHits;
+        });
+        // Abschnittsüberschriften ohne Treffer ausblenden
+        titles.forEach(h2 => {
+            let el = h2.nextElementSibling, visible = false;
+            while (el && !el.classList.contains("rules-section-title")) {
+                if (el.classList.contains("rule-box") && !el.hidden) visible = true;
+                el = el.nextElementSibling;
+            }
+            h2.hidden = !visible;
+        });
+        if (empty) empty.hidden = hits > 0;
+        if (!q) boxes.forEach(b => { b.open = false; });
+        updateToggle();
+    });
 }

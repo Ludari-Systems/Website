@@ -12,7 +12,7 @@
     <meta property="og:url" content="https://ludari.at/regeln.html">
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="/fonts/fonts.css?v=20261218b" />
-    <link rel="stylesheet" href="/styles.css?v=20261218b">
+    <link rel="stylesheet" href="/styles.css?v=20261218c">
     <link rel="icon" type="image/x-icon" href="/media/favicon.ico">
 </head>
 <body class="regeln-page">
@@ -42,10 +42,50 @@
         Letzte Aktualisierung: Oktober 2025 · Bei Fragen: <a href="mailto:media@ludari.at">media@ludari.at</a>
     </p>
 </header>
-<div class="rules-container dashboard-wrapper">
+<div class="rules-layout">
+<aside class="rules-toc glass-panel" aria-label="Inhaltsverzeichnis">
+    <h2>📖 Inhalt</h2>
+    <ul>
+        <li><a href="#allgemein">📌 Allgemeine Regeln</a></li>
+        <li><a href="#minecraft">🧱 Minecraft-Regeln</a>
+            <ul>
+                <li><a href="#minecraft-1">1. Cheats & Modifikationen</a></li>
+                <li><a href="#minecraft-2">2. Spielverhalten</a></li>
+                <li><a href="#minecraft-3">3. Bauen & Gebiete</a></li>
+                <li><a href="#minecraft-4">4. Community & Meldungen</a></li>
+            </ul>
+        </li>
+        <li><a href="#discord">💬 Discord-Regeln</a>
+            <ul>
+                <li><a href="#discord-1">1. Verhalten & Kommunikation</a></li>
+                <li><a href="#discord-2">2. Voice & Technik</a></li>
+                <li><a href="#discord-3">3. Werbung & Inhalte</a></li>
+                <li><a href="#discord-4">4. Rechtliches & Datenschutz</a></li>
+            </ul>
+        </li>
+        <li><a href="#roleplay">🎭 Roleplay-Regeln</a>
+            <ul>
+                <li><a href="#roleplay-1">1. Grundprinzipien</a></li>
+                <li><a href="#roleplay-2">2. Konflikte & Gewalt</a></li>
+                <li><a href="#roleplay-3">3. Charakter & Verhalten</a></li>
+                <li><a href="#roleplay-4">4. Aufbau & Territorien</a></li>
+                <li><a href="#roleplay-5">5. Sonstiges</a></li>
+                <li><a href="#roleplay-6">6. Eigentum & Besitzverhältnisse</a></li>
+                <li><a href="#roleplay-7">7. Strafen & Sanktionen</a></li>
+            </ul>
+        </li>
+    </ul>
+</aside>
+<div class="rules-main">
+<div class="rules-toolbar glass-panel">
+    <input type="search" id="rules-search" class="rules-search" placeholder="🔍 Regel suchen, z. B. X-Ray, Werbung, PvP …" aria-label="Regeln durchsuchen">
+    <button type="button" class="btn btn-ghost rules-toggle" id="rules-toggle">Alle aufklappen</button>
+</div>
+<p class="rules-empty" id="rules-empty" hidden>Keine Regel gefunden 🤔 Probier ein anderes Wort.</p>
+<div class="rules-container">
     <div class="rules-column">
-        <h2>📌 Allgemeine Regeln</h2>
-        <div class="glass-panel rule-box">
+        <h2 id="allgemein" class="rules-section-title">📌 Allgemeine Regeln</h2>
+        <div class="glass-panel rule-box rule-box--open">
             <ul>
                 <li>Alle Mitglieder verhalten sich respektvoll und fair.</li>
                 <li>Beleidigungen, Hetze, Diskriminierung (Rassismus, Sexismus, etc.) sind streng verboten.</li>
@@ -58,17 +98,17 @@
                 <li>Weitere Regeln können jederzeit ergänzt werden.</li>
             </ul>
         </div>
-        <h2>🧱 Minecraft-Regeln</h2>
-        <div class="glass-panel rule-box">
-            <h3>1. Cheats & Modifikationen</h3>
+        <h2 id="minecraft" class="rules-section-title">🧱 Minecraft-Regeln</h2>
+        <details class="glass-panel rule-box" id="minecraft-1">
+            <summary><h3>1. Cheats & Modifikationen</h3></summary>
             <ul>
                 <li><strong>Verboten:</strong> Hacks (KillAura, Fly, Speed, X-Ray), AutoClicker, Scriptbots</li>
                 <li><strong>Erlaubt:</strong> OptiFine, LabyMod (nur Cosmetics), Minimap (ohne Entity-Radar)</li>
                 <li><strong>Texturepacks:</strong> Nur visuelle Änderungen, keine X-Ray Texturen</li>
             </ul>
-        </div>
-        <div class="glass-panel rule-box">
-            <h3>2. Spielverhalten</h3>
+        </details>
+        <details class="glass-panel rule-box" id="minecraft-2">
+            <summary><h3>2. Spielverhalten</h3></summary>
             <ul>
                 <li><strong>Griefing & Diebstahl:</strong> Nur in PvP-Zonen erlaubt</li>
                 <li><strong>PvP:</strong> Nur mit beidseitiger Zustimmung oder in PvP-Welten (/PVP während RP aktiv)</li>
@@ -76,9 +116,9 @@
                 <li><strong>AFK-Farmen:</strong> Nur, wenn Serverleistung nicht überlastet wird</li>
                 <li><strong>Chat:</strong> Keine NSFW Inhalte, zivilisiertes Verhalten im öffentlichen Chat</li>
             </ul>
-        </div>
-        <div class="glass-panel rule-box">
-            <h3>3. Bauen & Gebiete</h3>
+        </details>
+        <details class="glass-panel rule-box" id="minecraft-3">
+            <summary><h3>3. Bauen & Gebiete</h3></summary>
             <ul>
                 <li><strong>Baustil:</strong> Rücksicht auf Umgebung, kein Spam-Bauen</li>
                 <li><strong>Claims:</strong> Unbenutzte Claims können nach Rücksprache entfernt werden</li>
@@ -86,21 +126,21 @@
                 <li><strong>Scherze:</strong> Nur erlaubt, wenn kein Schaden entsteht</li>
                 <li><strong>Gebäude:</strong> Keine FSK-18 Gebäude (Strip Clubs, etc.)</li>
             </ul>
-        </div>
-        <div class="glass-panel rule-box">
-            <h3>4. Community & Meldungen</h3>
+        </details>
+        <details class="glass-panel rule-box" id="minecraft-4">
+            <summary><h3>4. Community & Meldungen</h3></summary>
             <ul>
                 <li>Zivilisiertes Verhalten im Chat, kein Spam, Flame oder Capslock</li>
                 <li>Regelverstöße diskret beim Team melden, nicht öffentlich anprangern</li>
                 <li>Bei Verstößen kann temporärer oder permanenter Bann folgen</li>
                 <li>Das Serverteam behält sich das Recht vor, private Nachrichten im Spiel ausschließlich bei Verdacht auf Regelverstöße einzusehen</li>
             </ul>
-        </div>
+        </details>
     </div>
     <div class="rules-column">
-        <h2>💬 Discord-Regeln</h2>
-        <div class="glass-panel rule-box">
-            <h3>1. Verhalten & Kommunikation</h3>
+        <h2 id="discord" class="rules-section-title">💬 Discord-Regeln</h2>
+        <details class="glass-panel rule-box" id="discord-1">
+            <summary><h3>1. Verhalten & Kommunikation</h3></summary>
             <ul>
                 <li>Respektvoller Umgang Pflicht, keine beleidigende Sprache</li>
                 <li>Spam, Capslock, Kettennachrichten, nervige Emojis vermeiden</li>
@@ -108,37 +148,37 @@
                 <li>Nickname, Profilbild & Status müssen angemessen sein</li>
                 <li>DM-Werbung oder Mod-DMs ohne Zustimmung verboten</li>
             </ul>
-        </div>
-        <div class="glass-panel rule-box">
-            <h3>2. Voice & Technik</h3>
+        </details>
+        <details class="glass-panel rule-box" id="discord-2">
+            <summary><h3>2. Voice & Technik</h3></summary>
             <ul>
                 <li>Soundboards nur in erlaubten Channels</li>
                 <li>Aufnahmen nur mit vorheriger Zustimmung aller Beteiligten</li>
                 <li>Keine absichtliche Störung von Gesprächen (Trolling, Musik-Spam)</li>
             </ul>
-        </div>
-        <div class="glass-panel rule-box">
-            <h3>3. Werbung & Inhalte</h3>
+        </details>
+        <details class="glass-panel rule-box" id="discord-3">
+            <summary><h3>3. Werbung & Inhalte</h3></summary>
             <ul>
                 <li>Eigenwerbung nur in freigegebenen Channels</li>
                 <li>Fremdwerbung nur mit Admin-Genehmigung</li>
                 <li>Spoiler nur mit Spoiler-Tags</li>
             </ul>
-        </div>
-        <div class="glass-panel rule-box">
-            <h3>4. Rechtliches & Datenschutz</h3>
+        </details>
+        <details class="glass-panel rule-box" id="discord-4">
+            <summary><h3>4. Rechtliches & Datenschutz</h3></summary>
             <ul>
                 <li>Team darf Inhalte löschen oder Nutzer entfernen</li>
                 <li>Nutzung = Zustimmung zur <a href="/impressum/datenschutz.html" target="_blank">Datenschutzerklärung</a></li>
                 <li>Minecraft- & Discord-Account können mit IP verknüpft werden</li>
                 <li>Es gelten <a href="https://discord.com/terms" target="_blank">Discord TOS</a> & <a href="https://www.minecraft.net/de-de/eula" target="_blank">Minecraft EULA</a></li>
             </ul>
-        </div>
+        </details>
     </div>
     <div class="rules-column">
-        <h2>🎭 Roleplay-Regeln</h2>
-        <div class="glass-panel rule-box">
-            <h3>1. Grundprinzipien</h3>
+        <h2 id="roleplay" class="rules-section-title">🎭 Roleplay-Regeln</h2>
+        <details class="glass-panel rule-box" id="roleplay-1">
+            <summary><h3>1. Grundprinzipien</h3></summary>
             <ul>
                 <li>RP basiert auf freiwilligem, respektvollem Miteinander</li>
                 <li>OOC bleibt strikt von IC getrennt</li>
@@ -146,36 +186,36 @@
                 <li>Power-RP untersagt</li>
                 <li>RP-Handlungen sollen logisch, nachvollziehbar und fair sein</li>
             </ul>
-        </div>
-        <div class="glass-panel rule-box">
-            <h3>2. Konflikte & Gewalt</h3>
+        </details>
+        <details class="glass-panel rule-box" id="roleplay-2">
+            <summary><h3>2. Konflikte & Gewalt</h3></summary>
             <ul>
                 <li>Gewalt im RP nur mit Zustimmung der Beteiligten</li>
                 <li>/pvp muss bei RP-Kämpfen aktiv sein</li>
                 <li>Random-Kills oder Provokationen ohne RP-Hintergrund verboten</li>
                 <li>RP-Kriege vorher absprachepflichtig</li>
             </ul>
-        </div>
-        <div class="glass-panel rule-box">
-            <h3>3. Charakter & Verhalten</h3>
+        </details>
+        <details class="glass-panel rule-box" id="roleplay-3">
+            <summary><h3>3. Charakter & Verhalten</h3></summary>
             <ul>
                 <li>Charakter soll konsistent mit Hintergrund sein</li>
                 <li>Mehrfachcharaktere nur ohne Missbrauch für Vorteile</li>
                 <li>Respektiere Grenzen anderer, keine erzwungenen Handlungen</li>
                 <li>RP mit sensiblen Inhalten nur nach OOC-Absprache</li>
             </ul>
-        </div>
-        <div class="glass-panel rule-box">
-            <h3>4. Aufbau & Territorien</h3>
+        </details>
+        <details class="glass-panel rule-box" id="roleplay-4">
+            <summary><h3>4. Aufbau & Territorien</h3></summary>
             <ul>
                 <li>Territorien müssen gekennzeichnet oder im Discord dokumentiert sein</li>
                 <li>Bau von RP-Gebieten nur nach Absprache mit Team/Fraktionsführern</li>
                 <li>Fremdes RP-Territorium nur mit Erlaubnis nutzen</li>
                 <li>Redstone darf andere Spieler nicht behindern oder Lags verursachen</li>
             </ul>
-        </div>
-        <div class="glass-panel rule-box">
-            <h3>5. Sonstiges</h3>
+        </details>
+        <details class="glass-panel rule-box" id="roleplay-5">
+            <summary><h3>5. Sonstiges</h3></summary>
             <ul>
                 <li>RP-Chats nicht für OOC nutzen</li>
                 <li>Technische Hilfen nur nach Absprache mit Admins</li>
@@ -183,9 +223,9 @@
                 <li>RP-Verstöße können IC & OOC Konsequenzen haben</li>
                 <li>Story-Events dürfen nicht sabotiert werden</li>
             </ul>
-        </div>
-        <div class="glass-panel rule-box">
-            <h3>6. Eigentum & Besitzverhältnisse</h3>
+        </details>
+        <details class="glass-panel rule-box" id="roleplay-6">
+            <summary><h3>6. Eigentum & Besitzverhältnisse</h3></summary>
             <ul>
                 <li>Privates Eigentum darf nur vom Besitzer betreten/verändert werden</li>
                 <li>Alles innerhalb privater Strukturen gilt als Eigentum</li>
@@ -194,17 +234,19 @@
                 <li>Unbenutzte Claims können vom Team übernommen oder gelöscht werden</li>
                 <li>Gebäude mit sensiblen Inhalten müssen klar RP-gekennzeichnet sein</li>
             </ul>
-        </div>
-        <div class="glass-panel rule-box">
-            <h3>7. Strafen & Sanktionen</h3>
+        </details>
+        <details class="glass-panel rule-box" id="roleplay-7">
+            <summary><h3>7. Strafen & Sanktionen</h3></summary>
             <ul>
                 <li>Verstöße werden geahndet: Verwarnung → temporärer Bann → permanenter Bann</li>
                 <li>Teamentscheidungen sind endgültig</li>
                 <li>Wiederholte Verstöße = sofortige Sanktionen</li>
                 <li>Belästigung, Sabotage oder RP-Zerstörung = dauerhafte Strafen möglich</li>
             </ul>
-        </div>
+        </details>
     </div>
+</div>
+</div>
 </div>
 <footer>
     <div class="footer-content">
@@ -214,6 +256,6 @@
     </div>
 </footer>
 <script src="/auth.js?v=20261217c" defer></script>
-<script src="/script.js?v=20261218a" defer></script>
+<script src="/script.js?v=20261218c" defer></script>
 </body>
 </html>
