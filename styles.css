@@ -2024,6 +2024,7 @@ body.legal-page { --page-bg: url('media/main.png'); }
 .legal-content section ul + p,
 .legal-content section p + ul {
     margin-top: 14px;
+}
 
 /* ==========================================================================
    Redesign (Dez 2026): Top-Navigation, ruhigere Farben, neue Startseite
