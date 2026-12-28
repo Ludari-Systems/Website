@@ -147,7 +147,7 @@ function startHypeCountdown(cfg) {
 
 function setCurrentYear() {
     const yearEl = document.getElementById('current-year');
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
+    if (yearEl) yearEl.textContent = Math.max(new Date().getFullYear(), 2027);
 }
 
 const typingText = "Ludari - Tauche ein in eine Welt voller Fantasie, und einem Server der immer Up-To Date ist - Ludari.at";

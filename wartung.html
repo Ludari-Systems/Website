@@ -128,7 +128,7 @@
         </div>
     </div>
     <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
+        document.getElementById('year').textContent = Math.max(new Date().getFullYear(), 2027);
     </script>
 </body>
 </html>
